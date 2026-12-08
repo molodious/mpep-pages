@@ -297,7 +297,7 @@
         <svg id="chart" viewBox="0 0 1000 800" font-family="Poppins, Segoe UI, Arial, sans-serif" role="img" aria-label="Psychrometric chart at sea level with state points A and B"></svg>
         <div class="chart-tip" id="chartTip" hidden></div>
       </div>
-      <div class="chart-meta"><span id="pressureMeta">Sea level &middot; 14.696 psia</span> &middot; <span id="rangeMeta">20&ndash;110 &deg;F</span> &middot; I-P units &middot; <span id="versionMeta">v1.0.0</span><span class="print-only"> &middot; Printed <span id="printDate"></span></span></div>
+      <div class="chart-meta"><span id="pressureMeta">Sea level &middot; 14.696 psia</span> &middot; <span id="rangeMeta">20&ndash;110 &deg;F</span> &middot; I-P units &middot; <span id="versionMeta">v1.0.1</span><span class="print-only"> &middot; Printed <span id="printDate"></span></span></div>
     </section>
 
     <aside class="panel">
@@ -417,7 +417,7 @@
     c11:1.2890360e-5, c12:-2.4780681e-9, c13:6.5459673
   };
   const P_STD = 14.696;
-  const TOOL_VERSION = '1.0.0';
+  const TOOL_VERSION = '1.0.1';
 
   function pws(t){
     const T = t + 459.67;
@@ -621,15 +621,7 @@
     });
   }
 
-  state.points.push(makePoint({label:'A', basis:'rh', db:75, value:50}));
-  state.points.push(makePoint({label:'B', basis:'rh', db:95, value:40}));
-
   let nextSegmentId = 1;
-  state.segments.push({
-    id: 's' + (nextSegmentId++),
-    fromId: state.points[0].id,
-    toId: state.points[1].id
-  });
 
   function getSegment(id){ return state.segments.find(s => s.id === id); }
   function activeSegments(){
@@ -1329,9 +1321,16 @@
       if (other) toSel.value = other.id;
     }
     document.getElementById('addConnectorBtn').disabled = pts.length < 2;
-    document.getElementById('connHint').hidden = pts.length >= 2;
-
+    const hint = document.getElementById('connHint');
     const list = document.getElementById('connectorList');
+
+    if (pts.length < 2){
+      hint.hidden = false;
+      list.innerHTML = '';
+      return;
+    }
+    hint.hidden = true;
+
     if (!state.segments.length){
       list.innerHTML = '<p class="hint">No connectors yet.</p>';
       return;
@@ -1928,5 +1927,6 @@
 </script>
 </body>
 </html>
+
 
 

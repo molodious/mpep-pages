@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "validate": "node psychrometrics/validate.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

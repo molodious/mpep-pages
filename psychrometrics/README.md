@@ -4,7 +4,7 @@ Single-file browser tool for PE Mechanical exam prep. Calculates moist-air state
 properties and plots state points, process connectors, and a full psychrometric chart
 at the entered pressure.
 
-Current version: **1.0.0**. Published at
+Current version: **1.0.1**. Published at
 `https://mechanicalpeexamprep.com/psychrometrics/` (WordPress page 3901).
 
 ## Source layout
@@ -42,7 +42,30 @@ Recommended process:
 4. Merge to `main`. Actions deploys in about a minute.
 5. Purge the Cloudflare cache for `/psychrometrics/` after publish. The deploy script
    clears Elementor cache, not Cloudflare.
-6. Tag releases such as `psychrometrics-v1.0.0` and update `CHANGELOG.md`.
+6. Tag releases such as `psychrometrics-vX.Y.Z` and update `CHANGELOG.md`.
+
+## Bug reports
+
+Use the **Psychrometrics bug** GitHub issue template. Include the version shown in the
+chart metadata, browser/OS, exact steps, expected vs actual, console errors, and a
+screenshot. Ask the reporter to try `?selftest=1` first.
+
+## Release checklist
+
+1. Edit `psychrometrics.html` on a branch.
+2. Bump `TOOL_VERSION` and the static `versionMeta` text, and add a `CHANGELOG.md` entry.
+3. Run the local checks:
+   ```bash
+   npm install
+   npx playwright install chromium
+   npm run validate
+   ```
+   Or open `psychrometrics.html?selftest=1` and confirm 0 failures.
+4. Open a PR. The **Validate psychrometrics** workflow runs the numeric self-test plus a
+   blank-start UI check and must pass.
+5. Merge. `Deploy to WordPress` updates page 3901.
+6. Purge Cloudflare for `/psychrometrics/` and verify the live URL, version string, and
+   a quick add-point/connector flow.
 
 The page is published. Future updates still deploy through this repo; the deploy updates
 its content but does not change its status.
