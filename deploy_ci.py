@@ -14,6 +14,8 @@ WP_BASE   = 'https://mechanicalpeexamprep.com/wp-json/wp/v2'
 WP_USER   = 'dan'
 WP_PASS   = os.environ['WP_PASSWORD']   # set as GitHub Secret
 CACHE_URL = 'https://mechanicalpeexamprep.com/wp-json/elementor/v1/cache'
+CF_TOKEN  = os.environ.get('CLOUDFLARE_API_TOKEN')
+CF_ZONE   = os.environ.get('CLOUDFLARE_ZONE_ID')
 HEADERS   = {
     # Cloudflare/ModSecurity returns 406 to python-requests' default UA.
     'User-Agent': ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) '
@@ -84,6 +86,23 @@ def clear_elementor_cache():
     r = requests.delete(CACHE_URL, auth=auth, headers=HEADERS)
     print(f'\n  Elementor cache cleared ({r.status_code})')
 
+def purge_cloudflare(urls):
+    if not (CF_TOKEN and CF_ZONE):
+        print('  Cloudflare purge skipped (CLOUDFLARE_API_TOKEN / CLOUDFLARE_ZONE_ID not set)')
+        return
+    r = requests.post(
+        f'https://api.cloudflare.com/client/v4/zones/{CF_ZONE}/purge_cache',
+        headers={
+            'Authorization': f'Bearer {CF_TOKEN}',
+            'Content-Type': 'application/json',
+        },
+        json={'files': urls},
+        timeout=30,
+    )
+    print(f'  Cloudflare purge ({r.status_code})')
+    if r.status_code != 200:
+        print(f'    {r.text[:400]}')
+
 # ── Main ──────────────────────────────────────────────────────────────────────
 def main():
     # Manual dispatch can force specific pages; otherwise detect changed HTML.
@@ -112,6 +131,9 @@ def main():
         results.append(deploy_page(filename))
 
     clear_elementor_cache()
+    purge_cloudflare([
+        f'https://mechanicalpeexamprep.com{PAGES[f]["url"]}' for f in changed
+    ])
 
     failed = results.count(False)
     if failed:
