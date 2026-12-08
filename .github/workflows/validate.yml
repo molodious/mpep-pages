@@ -1,0 +1,24 @@
+name: Validate psychrometrics
+
+on:
+  pull_request:
+    paths:
+      - 'psychrometrics.html'
+      - 'psychrometrics/validate.js'
+      - '.github/workflows/validate.yml'
+  workflow_dispatch:
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Playwright
+        run: npm install
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run numeric and UI checks
+        run: npm run validate

@@ -2,6 +2,11 @@
 
 All notable changes to the MPEP Psychrometric Chart & Calculator.
 
+## [1.0.1] - 2026-12-08
+
+- Start with a blank chart: no sample points and no connector on first load.
+- First point can be added immediately; connector controls prompt for two plotted points.
+
 ## [1.0.0] - 2026-12-07
 
 First complete release candidate.
