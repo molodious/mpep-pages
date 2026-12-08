@@ -29,7 +29,8 @@ This repository is the source of truth and the deploy mechanism.
 - `pages.json` maps `psychrometrics.html` to WordPress page 3901 and `/psychrometrics/`.
 - `deploy_ci.py` wraps the page in a `wp:html` block, sets the Elementor Canvas
   template, updates the page through the WordPress REST API, and clears the Elementor
-  cache.
+  cache. For this page it also base64-encodes the inline script, because WordPress
+  `convert_chars` rewrites `&&` to `&#038;&#038;` and breaks the JavaScript.
 - GitHub Actions deploys only changed HTML files when `main` is pushed.
 
 Recommended process:

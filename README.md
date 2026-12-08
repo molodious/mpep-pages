@@ -1,4 +1,4 @@
-# MPEP Pages
+﻿# MPEP Pages
 
 Source files and deploy tooling for [mechanicalpeexamprep.com](https://mechanicalpeexamprep.com) product pages.
 
@@ -24,9 +24,9 @@ Each file is a standalone HTML page. Pushing a change to `main` automatically de
 
 ## Workflow
 
-**Edit → Commit → Push → Live**
+**Edit â†’ Commit â†’ Push â†’ Live**
 
-1. Edit the HTML file directly (it's a self-contained page — open in a browser to preview)
+1. Edit the HTML file directly (it's a self-contained page â€” open in a browser to preview)
 2. Commit with a clear message: `git commit -m "TFS bundle: update testimonial"`
 3. Push to main: `git push`
 4. GitHub Actions detects which files changed and deploys only those (~60 seconds)
@@ -46,7 +46,7 @@ git log --oneline -- hvac-bundle.html
 # Restore a specific version
 git checkout abc1234 -- hvac-bundle.html
 
-# Commit and push — Actions will redeploy it
+# Commit and push â€” Actions will redeploy it
 git commit -m "Revert hvac-bundle to version before testimonial change"
 git push
 ```
@@ -61,11 +61,11 @@ The workflow file is at `.github/workflows/deploy.yml`. It requires one GitHub S
 |---|---|
 | `WP_PASSWORD` | WordPress application password for user `dan` |
 
-To add: GitHub repo → Settings → Secrets and variables → Actions → New repository secret.
+To add: GitHub repo â†’ Settings â†’ Secrets and variables â†’ Actions â†’ New repository secret.
 
 ### Manual deploy / retry
 
-Use **Actions → Deploy to WordPress → Run workflow** and set `pages` to a
+Use **Actions â†’ Deploy to WordPress â†’ Run workflow** and set `pages` to a
 comma-separated list, for example `psychrometrics.html`. Leave it blank for the normal
 changed-file behavior. `deploy_ci.py` sends a browser user-agent because Cloudflare
 returns 406 to the default `python-requests` user-agent.
@@ -121,7 +121,7 @@ In the bottom CTA section (dark/gradient background), the primary button inverts
 The accent color varies by page: `#dd2743` (red) for most, `#2d7a4f` (green) for CSE, `#4c1d95` (indigo) for FE.
 
 ### Dan's photo (circular crop)
-The border/circle shape lives on the wrapper div, not the img tag — this prevents WordPress theme CSS from distorting the image:
+The border/circle shape lives on the wrapper div, not the img tag â€” this prevents WordPress theme CSS from distorting the image:
 ```html
 <div style="flex-shrink:0;width:110px;height:110px;border-radius:50%;border:3px solid ACCENT_COLOR;overflow:hidden;">
     <img src="https://mechanicalpeexamprep.com/wp-content/uploads/2020/05/Dan-Profile.png"
@@ -134,8 +134,9 @@ The border/circle shape lives on the wrapper div, not the img tag — this preve
 
 ## WordPress Notes
 
-- **No transforms at deploy time.** `deploy_ci.py` wraps the file in a `<!-- wp:html -->` block and pushes it. Nothing else changes. What's in the file is what goes live.
+- **Deploy-time transform for psychrometrics only.** `deploy_ci.py` wraps pages in a `<!-- wp:html -->` block. For `psychrometrics.html` it also base64-encodes the inline script, because WordPress `convert_chars` rewrites `&&` to `&#038;&#038;` and breaks the JavaScript. Other pages are unchanged.
 - **Elementor cache is cleared automatically** after every deploy.
 - **`object-fit` must be an inline style**, not inside a `<style>` block. WordPress strips it from `<style>` blocks.
 - **Button link colors must be inline styles.** The WordPress theme overrides `<a>` colors. Always include `color:#fff!important;text-decoration:none!important;` on button links.
 - **No draft mode.** Changes go directly to the published page.
+
