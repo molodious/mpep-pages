@@ -4,7 +4,8 @@ Single-file browser tool for PE Mechanical exam prep. Calculates moist-air state
 properties and plots state points, process connectors, and a full psychrometric chart
 at the entered pressure.
 
-Current version: **1.0.0**. WordPress page **3901**, draft at `/psychrometrics/`.
+Current version: **1.0.0**. Published at
+`https://mechanicalpeexamprep.com/psychrometrics/` (WordPress page 3901).
 
 ## Source layout
 
@@ -43,8 +44,8 @@ Recommended process:
    clears Elementor cache, not Cloudflare.
 6. Tag releases such as `psychrometrics-v1.0.0` and update `CHANGELOG.md`.
 
-The page is currently a draft. The deploy updates its content but does not change its
-status; Dan publishes it when ready.
+The page is published. Future updates still deploy through this repo; the deploy updates
+its content but does not change its status.
 
 ### Rollback
 
@@ -88,8 +89,7 @@ The header "Explore MPEP courses" button points to
 - Free-text annotations are deferred.
 - Process presets (coil ADP, bypass factor, mixing mass balance) are post-v1.
 
-## Remaining before live
+## Remaining
 
-- Publish page 3901 in WordPress after previewing the draft.
-- Purge Cloudflare for the URL after publish.
 - Add links from course pages when requested.
+- Purge Cloudflare for `/psychrometrics/` after any future update (edge HTML TTL 2 h).

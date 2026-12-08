@@ -26,6 +26,7 @@ First complete release candidate.
 - PNG export with chart, point table, pressure/range metadata, and date.
 - Numeric self-test (`?selftest=1` or `window.MPEPSelfTest()`).
 - Embedded MPEP logo; single-file delivery.
+- Published at `/psychrometrics/` on 2026-12-08.
 
 ### Changed
 
