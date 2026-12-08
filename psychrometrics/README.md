@@ -40,8 +40,9 @@ Recommended process:
 2. Run `psychrometrics.html?selftest=1`; it must report 0 failures.
 3. Open a PR and review the diff.
 4. Merge to `main`. Actions deploys in about a minute.
-5. Purge the Cloudflare cache for `/psychrometrics/` after publish. The deploy script
-   clears Elementor cache, not Cloudflare.
+5. Purge the Cloudflare cache for `/psychrometrics/` after publish. This is automatic
+   when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ZONE_ID` are set; otherwise purge the URL
+   manually. The deploy script clears Elementor cache, not Cloudflare.
 6. Tag releases such as `psychrometrics-vX.Y.Z` and update `CHANGELOG.md`.
 
 ## Bug reports

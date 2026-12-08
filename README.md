@@ -60,6 +60,10 @@ The workflow file is at `.github/workflows/deploy.yml`. It requires one GitHub S
 | Secret | Value |
 |---|---|
 | `WP_PASSWORD` | WordPress application password for user `dan` |
+| `CLOUDFLARE_API_TOKEN` | Optional: token with Zone → Cache Purge permission |
+| `CLOUDFLARE_ZONE_ID` | Optional: Cloudflare zone ID for mechanicalpeexamprep.com |
+
+When both Cloudflare secrets are present, `deploy_ci.py` purges the deployed URLs after the WordPress update.
 
 To add: GitHub repo â†’ Settings â†’ Secrets and variables â†’ Actions â†’ New repository secret.
 
