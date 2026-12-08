@@ -5,7 +5,7 @@ Runs in GitHub Actions. Detects which HTML files changed in the last commit
 and deploys only those to WordPress.
 """
 
-import json, os, re, subprocess, sys
+import json, os, re, subprocess, sys, base64
 import requests
 from requests.auth import HTTPBasicAuth
 
@@ -26,13 +26,27 @@ with open('pages.json') as f:
     PAGES = json.load(f)
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
-def build_wp_content(html: str) -> str:
+def protect_inline_scripts(html: str) -> str:
+    """Base64 inline scripts so WordPress convert_chars cannot rewrite && to &#038;."""
+    pattern = re.compile(
+        r'<script(?![^>]*\bsrc=)([^>]*)>(.*?)</script>',
+        re.DOTALL | re.IGNORECASE,
+    )
+    def repl(m):
+        attrs, js = m.group(1), m.group(2)
+        b64 = base64.b64encode(js.encode('utf-8')).decode('ascii')
+        return f'<script{attrs} src="data:text/javascript;charset=utf-8;base64,{b64}"></script>'
+    return pattern.sub(repl, html)
+
+def build_wp_content(html: str, filename: str) -> str:
     """Convert standalone HTML file to WordPress wp:html block content."""
     head_m = re.search(r'<head>(.*?)</head>', html, re.DOTALL)
     body_m = re.search(r'<body>(.*?)</body>', html, re.DOTALL)
     head   = head_m.group(1) if head_m else ''
     body   = body_m.group(1) if body_m else html
     head_tags = '\n'.join(re.findall(r'<(?:link|style)[^>]*>(?:.*?</style>)?', head, re.DOTALL))
+    if filename == 'psychrometrics.html':
+        body = protect_inline_scripts(body)
     return f'<!-- wp:html -->\n{head_tags}\n{body}\n<!-- /wp:html -->'
 
 def deploy_page(filename: str) -> bool:
@@ -44,7 +58,7 @@ def deploy_page(filename: str) -> bool:
     with open(filename, encoding='utf-8') as f:
         html = f.read()
 
-    content = build_wp_content(html)
+    content = build_wp_content(html, filename)
     r = requests.post(
         f'{WP_BASE}/pages/{wp_id}',
         json={
