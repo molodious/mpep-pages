@@ -1,0 +1,1932 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psychrometric Chart &amp; Calculator | Mechanical PE Exam Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#203364;
+    --red:#dd2743;
+    --ink:#203364;
+    --muted:#69727d;
+    --line:#e2e5e9;
+    --soft:#f4f5f7;
+    --panel:#ffffff;
+    --rh:#93a1b0;
+    --wb:#6f7d8d;
+    --enthalpy:#7f8b98;
+    --volume:#b8c0c9;
+  }
+  *{box-sizing:border-box}
+  :focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:Poppins,"Segoe UI",Arial,sans-serif;
+    background:var(--soft);
+    color:var(--ink);
+    font-size:14px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+  .topbar{height:4px;background:var(--red)}
+  .site-header{background:#fff;border-bottom:1px solid var(--line)}
+  .header-inner{
+    max-width:2000px;margin:0 auto;padding:10px 24px;
+    display:flex;align-items:center;gap:16px;
+  }
+  .logo{height:36px;width:auto;display:block}
+  .page-title{
+    font-family:Oswald,"Segoe UI",Arial,sans-serif;
+    font-size:22px;line-height:1.1;margin:0;font-weight:600;
+    letter-spacing:.2px;color:var(--navy);flex:1;min-width:0;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .header-actions{display:flex;align-items:center;gap:8px;flex:none}
+  .header-actions .btn{padding:7px 10px;font-size:11.5px}
+  .segmented{
+    display:inline-flex;background:#e9ecf0;border-radius:6px;padding:2px;gap:2px;
+  }
+  .segmented button{
+    border:0;background:transparent;font:inherit;font-size:12px;
+    padding:5px 10px;border-radius:4px;color:var(--muted);cursor:pointer;
+  }
+  .segmented button.active{
+    background:#fff;color:var(--navy);
+    box-shadow:0 1px 2px rgba(16,24,40,.12);font-weight:600;
+  }
+  .btn{
+    font:inherit;font-size:12.5px;font-weight:600;border-radius:6px;
+    padding:8px 12px;border:1px solid transparent;cursor:pointer;white-space:nowrap;
+  }
+  .btn.primary{background:var(--red);color:#fff}
+  .btn.primary:hover{background:#c31f3a}
+  .btn.ghost{background:#fff;border-color:#d5d9de;color:var(--navy)}
+  .btn.ghost:hover{border-color:var(--navy)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+
+  .app{max-width:2000px;margin:12px auto 20px;padding:0 24px}
+  .work{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 440px;
+    gap:14px;align-items:start;
+    max-width:calc((100vh - 120px)*1.25 + 440px + 14px);
+    margin:0 auto;
+  }
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:8px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .chart-card{padding:8px 8px 2px}
+  .chart-wrap{width:100%;position:relative}
+  .chart-wrap svg{display:block;width:100%;height:auto;cursor:crosshair}
+  .chart-meta{
+    font-size:10.5px;color:var(--muted);text-align:right;
+    padding:3px 4px 2px;white-space:nowrap;
+  }
+  .chart-tip{
+    position:absolute;pointer-events:none;background:#fff;border:1px solid #d5d9de;
+    border-radius:6px;box-shadow:0 4px 14px rgba(16,24,40,.14);
+    padding:7px 9px;font-size:10.5px;line-height:1.5;color:var(--navy);
+    min-width:210px;z-index:6;
+  }
+  .chart-tip .tip-row{display:flex;justify-content:space-between;gap:12px;white-space:nowrap}
+  .chart-tip .tip-row span:first-child{color:var(--muted)}
+  .chart-tip .tip-row b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+
+  .panel{display:flex;flex-direction:column;gap:8px}
+  .panel .card{padding:10px 12px}
+  .panel h3{
+    font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 7px;
+  }
+  .field-row{display:flex;gap:8px;align-items:flex-end}
+  .field{flex:1;min-width:0}
+  .field label{
+    display:block;font-size:10.5px;font-weight:600;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:4px;
+  }
+  .input-wrap{position:relative}
+  .input-wrap input{
+    width:100%;height:36px;border:1px solid #d5d9de;border-radius:6px;
+    background:#fff;color:var(--navy);font:inherit;font-size:14px;
+    padding:0 38px 0 10px;font-variant-numeric:tabular-nums;
+  }
+  .input-wrap input:focus{outline:2px solid rgba(221,39,67,.28);border-color:var(--red)}
+  .input-wrap .unit{
+    position:absolute;right:10px;top:50%;transform:translateY(-50%);
+    font-size:11px;color:var(--muted);pointer-events:none;
+  }
+  .hint{margin:7px 0 0;font-size:11px;color:var(--muted)}
+  .state-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .state-buttons{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .check{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}
+  .check input{accent-color:var(--red);width:14px;height:14px}
+  .press-error,.state-error{
+    margin:7px 0 0;font-size:11px;color:#b42318;background:#fef3f2;
+    border:1px solid #fecdca;border-radius:5px;padding:5px 7px;
+  }
+  .range-checks{display:flex;gap:14px;flex-wrap:wrap}
+  .btn.danger{color:#b42318;border-color:#f0b4ae;background:#fff}
+  .btn.danger:hover{background:#fef3f2}
+
+  .table-scroll{overflow-x:auto;margin:0 -4px}
+  .points-table{width:100%;min-width:400px;border-collapse:collapse;font-size:11.5px}
+  .points-table th{
+    font-size:9px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);
+    font-weight:600;padding:0 4px 6px;border-bottom:1px solid var(--line);
+    text-align:right;white-space:nowrap;
+  }
+  .points-table th:nth-child(1),.points-table th:nth-child(2){text-align:left}
+  .points-table td{
+    padding:8px 4px;border-bottom:1px solid #f0f2f4;text-align:right;
+    white-space:nowrap;font-variant-numeric:tabular-nums;
+  }
+  .points-table td:nth-child(1),.points-table td:nth-child(2){text-align:left}
+  .points-table tr:last-child td{border-bottom:0}
+  .points-table tbody tr{cursor:pointer}
+  .points-table tbody tr.selected{background:#fdf2f4}
+  .points-table tbody tr.selected td{border-bottom-color:#f4d3d9}
+  .pt-cell{display:flex;align-items:center;gap:6px;min-width:0}
+  .pt-cell .basis{min-width:0}
+  .adv-toggle{
+    margin-left:auto;border:0;background:transparent;color:var(--muted);
+    cursor:pointer;font-size:11px;padding:0 2px;line-height:1;
+  }
+  .adv-toggle:hover{color:var(--red)}
+  .points-table tr.adv-row{cursor:default;background:#fafbfc}
+  .points-table tr.adv-row td{padding:0 4px 8px}
+  .adv-row .adv-grid{margin:0;padding:8px 4px;border-top:0;grid-template-columns:1fr 1fr}
+  .pt-badge{
+    min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:10.5px;font-weight:700;flex:none;
+  }
+  .pt-warn{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:13px;height:13px;border-radius:50%;background:#fdecef;color:#b42318;
+    font-size:9px;font-weight:700;margin-left:4px;
+  }
+  .basis{display:block;font-size:9px;color:var(--muted);font-weight:400;margin-top:1px}
+  .sub{display:block;font-size:9px;color:var(--muted);font-weight:400}
+  .count{margin-left:6px;font-weight:500;text-transform:none;letter-spacing:0;color:#a0a7b0}
+
+  .connector-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .connector-path{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:12px}
+  .connector-path .arrow{color:var(--muted);font-size:13px}
+  .connector-add{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .connector-add select{
+    flex:1;min-width:0;height:32px;border:1px solid #d5d9de;border-radius:6px;
+    background:#fff;color:var(--navy);font:inherit;font-size:11.5px;padding:0 6px;
+  }
+  .connector-add .btn{padding:6px 9px;font-size:11.5px}
+  .connector-list{margin-top:6px}
+  .connector-item{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    padding:6px 0;border-top:1px solid #f0f2f4;
+  }
+  .connector-item .chips{flex:1;min-width:150px}
+  .connector-item .arrow{color:var(--muted);font-size:12px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+  .chip{
+    font-size:10.5px;color:var(--muted);background:#f5f6f8;border:1px solid #e6e9ed;
+    border-radius:999px;padding:3px 8px;white-space:nowrap;
+  }
+  .chip b{color:var(--navy);font-weight:600;font-variant-numeric:tabular-nums}
+  .icon-btn{
+    border:1px solid #d5d9de;background:#fff;border-radius:6px;width:28px;height:28px;
+    display:inline-flex;align-items:center;justify-content:center;color:var(--muted);
+    cursor:pointer;font-size:14px;
+  }
+  .icon-btn:hover{border-color:var(--navy);color:var(--navy)}
+
+  details summary{
+    cursor:pointer;font-size:11.5px;font-weight:600;color:var(--navy);
+    list-style:none;display:flex;justify-content:space-between;align-items:center;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary span{font-size:10.5px;color:var(--muted);font-weight:500}
+  .adv-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;margin-top:10px;
+    padding-top:9px;border-top:1px solid #f0f2f4;
+  }
+  .adv-item{font-size:10.5px;color:var(--muted)}
+  .adv-item b{display:block;color:var(--navy);font-weight:600;font-size:11.5px;font-variant-numeric:tabular-nums}
+  .btn.cta{background:var(--red);color:#fff;font-size:11.5px;padding:8px 12px;text-decoration:none;border-radius:6px;font-weight:600}
+  .btn.cta:hover{background:#c31f3a}
+
+  .print-only{display:none}
+  .print-pressure{display:none}
+
+  @media (max-width:1100px){
+    .work{grid-template-columns:minmax(0,1fr)}
+    .chart-card{order:1}
+    .panel{order:2}
+  }
+
+  @media print{
+    @page{size:letter landscape;margin:.35in}
+    body{background:#fff;font-size:10px}
+    .topbar,.header-actions,.print-hide{display:none!important}
+    .site-header{border:0}
+    .header-inner{padding:0 0 6px;max-width:none}
+    .logo{height:28px}
+    .page-title{font-size:18px}
+    .app{margin:0;padding:0;max-width:none}
+    .work{display:block}
+    .card{box-shadow:none;border:1px solid #bbb;border-radius:4px}
+    .chart-card{padding:6px;margin-bottom:4px}
+    .chart-wrap{text-align:center}
+    .chart-wrap svg{width:auto;max-width:100%;max-height:5.2in;margin:0 auto;display:block}
+    .print-many .chart-wrap svg{max-height:4.45in}
+    .chart-meta{font-size:7.5px;padding:2px 4px 0}
+    .panel{display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:5px;align-items:start}
+    .panel .card{padding:8px}
+    .pressure-card{grid-column:1;grid-row:1}
+    .connectors-card{grid-column:2;grid-row:1}
+    .points-card{grid-column:3;grid-row:1}
+    .pressure-card .segmented,.pressure-card .field-row,.pressure-card .hint{display:none!important}
+    .range-card{display:none!important}
+    .connector-add{display:none!important}
+    .connector-item{padding:1px 0}
+    .print-pressure{display:block!important;font-size:8px;margin:0;color:#203364}
+    .panel h3{font-size:7.5px;margin-bottom:3px}
+    .points-table{min-width:0;font-size:8px}
+    .points-table th{font-size:6.5px;padding:0 3px 2px}
+    .points-table td{padding:1px 3px}
+    .points-table tr.selected{background:#fff!important}
+    .points-table tr.selected td{border-bottom-color:#eee!important}
+    .adv-row,.adv-toggle{display:none!important}
+    .press-error{display:none!important}
+    .pt-badge{min-width:14px;height:14px;padding:0 4px;font-size:7px}
+    .basis{font-size:6.5px}
+    .sub{font-size:6.5px}
+    .chip{font-size:6.5px;padding:1px 5px}
+    .connector-path{font-size:8px}
+    .icon-btn,.btn,.segmented,.hint,.check{display:none!important}
+    details{display:none!important}
+    .chart-tip{display:none!important}
+    #cursorLayer{display:none!important}
+    .print-only{display:inline}
+  }
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <img src="data:image/png;base64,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" alt="Mechanical PE Exam Prep" class="logo">
+    <h1 class="page-title">Psychrometric Chart &amp; Calculator</h1>
+    <div class="header-actions">
+      <button type="button" class="btn ghost" onclick="window.print()">Print</button>
+      <button type="button" class="btn ghost" id="exportPngBtn" title="Download chart and point table as PNG">Export PNG</button>
+      <a class="btn cta" href="https://mechanicalpeexamprep.com/courses/">Explore MPEP courses</a>
+    </div>
+  </div>
+</header>
+
+<main class="app">
+  <div class="work" id="work">
+
+    <section class="card chart-card">
+      <div class="chart-wrap">
+        <svg id="chart" viewBox="0 0 1000 800" font-family="Poppins, Segoe UI, Arial, sans-serif" role="img" aria-label="Psychrometric chart at sea level with state points A and B"></svg>
+        <div class="chart-tip" id="chartTip" hidden></div>
+      </div>
+      <div class="chart-meta"><span id="pressureMeta">Sea level &middot; 14.696 psia</span> &middot; <span id="rangeMeta">20&ndash;110 &deg;F</span> &middot; I-P units &middot; <span id="versionMeta">v1.0.0</span><span class="print-only"> &middot; Printed <span id="printDate"></span></span></div>
+    </section>
+
+    <aside class="panel">
+
+      <section class="card pressure-card">
+        <h3>Barometric pressure</h3>
+        <div class="segmented" id="pressureModes" style="width:100%" role="group" aria-label="Pressure basis">
+          <button type="button" data-mode="elevation" class="active" style="flex:1">Elevation</button>
+          <button type="button" data-mode="psia" style="flex:1">psia</button>
+          <button type="button" data-mode="inhg" style="flex:1">in Hg</button>
+        </div>
+        <div class="field-row" style="margin-top:9px">
+          <div class="field">
+            <label for="pressureInput" id="pressureLabel">Elevation</label>
+            <div class="input-wrap">
+              <input id="pressureInput" value="0" inputmode="decimal">
+              <span class="unit" id="pressureUnit">ft</span>
+            </div>
+          </div>
+        </div>
+        <p class="hint" id="pressureHint">14.696 psia at sea level. Chart redraws at this pressure.</p>
+        <p class="press-error" id="pressureError" aria-live="polite" hidden></p>
+        <p class="print-pressure" id="printPressure">Elevation: 0 ft &middot; 14.696 psia</p>
+      </section>
+
+      <section class="card range-card">
+        <h3>Chart range</h3>
+        <div class="range-checks">
+          <label class="check"><input type="checkbox" id="rangeLow"> Low (&minus;20 &deg;F)</label>
+          <label class="check"><input type="checkbox" id="rangeHigh"> High (150 &deg;F)</label>
+        </div>
+      </section>
+
+      <section class="card print-hide">
+        <h3 id="stateTitle">Add a state point</h3>
+        <div class="segmented" id="basisModes" style="width:100%" role="group" aria-label="Humidity basis">
+          <button type="button" data-basis="rh" class="active" style="flex:1">RH</button>
+          <button type="button" data-basis="wb" style="flex:1">Wet bulb</button>
+          <button type="button" data-basis="dp" style="flex:1">Dew point</button>
+          <button type="button" data-basis="w" style="flex:1">W</button>
+        </div>
+        <div class="field-row" style="margin-top:9px">
+          <div class="field">
+            <label for="db">Dry bulb</label>
+            <div class="input-wrap"><input id="db" value="75" inputmode="decimal"><span class="unit">&deg;F</span></div>
+          </div>
+          <div class="field">
+            <label for="stateValue" id="stateValueLabel">Relative humidity</label>
+            <div class="input-wrap"><input id="stateValue" value="50" inputmode="decimal"><span class="unit" id="stateValueUnit">%</span></div>
+          </div>
+        </div>
+        <div class="field-row" style="margin-top:8px">
+          <div class="field">
+            <label for="pointLabel">Label</label>
+            <div class="input-wrap"><input id="pointLabel" maxlength="12" placeholder="A"></div>
+          </div>
+        </div>
+        <p class="state-error" id="stateError" aria-live="polite" hidden></p>
+        <div class="state-actions">
+          <label class="check"><input type="checkbox" id="plotCheckbox" checked> Plot on chart</label>
+          <div class="state-buttons">
+            <button type="button" class="btn ghost" id="cancelEditBtn" hidden>Cancel</button>
+            <button type="button" class="btn ghost" id="deletePointBtn" hidden>Delete</button>
+            <button type="button" class="btn primary" id="addPointBtn">Add point</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card points-card">
+        <h3>State points <span class="count" id="pointCount">2 of 8</span></h3>
+        <div class="table-scroll">
+          <table class="points-table">
+            <thead>
+              <tr>
+                <th title="Plot on chart">Plot</th>
+                <th>Point</th>
+                <th>DB &deg;F</th>
+                <th>WB &deg;F</th>
+                <th>DP &deg;F</th>
+                <th>RH %</th>
+                <th>W lb/lb</th>
+                <th>h Btu/lb</th>
+                <th>v ft&sup3;/lb</th>
+              </tr>
+            </thead>
+            <tbody id="pointsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card connectors-card">
+        <h3>Connectors</h3>
+        <div class="connector-add">
+          <select id="connFromSel" aria-label="Connector from point"></select>
+          <span class="arrow">&rarr;</span>
+          <select id="connToSel" aria-label="Connector to point"></select>
+          <button type="button" class="btn ghost" id="addConnectorBtn">Add</button>
+        </div>
+        <p class="state-error" id="connError" aria-live="polite" hidden></p>
+        <div id="connectorList" class="connector-list"></div>
+        <p class="hint" id="connHint" hidden>Add two plotted points to connect.</p>
+      </section>
+
+    </aside>
+  </div>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- constants and core engine ---------- */
+  const C = {
+    c1:-10214.165, c2:-4.8932428, c3:-0.0053765794, c4:1.9202377e-7,
+    c5:3.5575832e-10, c6:-9.0344688e-14, c7:4.1635019,
+    c8:-10440.397, c9:-11.294650, c10:-0.027022355,
+    c11:1.2890360e-5, c12:-2.4780681e-9, c13:6.5459673
+  };
+  const P_STD = 14.696;
+  const TOOL_VERSION = '1.0.0';
+
+  function pws(t){
+    const T = t + 459.67;
+    let ln;
+    if (t < 32){
+      ln = C.c1/T + C.c2 + C.c3*T + C.c4*T*T + C.c5*T*T*T
+         + C.c6*Math.pow(T,4) + C.c7*Math.log(T);
+    } else {
+      ln = C.c8/T + C.c9 + C.c10*T + C.c11*T*T + C.c12*T*T*T
+         + C.c13*Math.log(T);
+    }
+    return Math.exp(ln);
+  }
+  const wFromPw = (p, pw) => 0.621945*pw/(p - pw);
+  const pwFromW = (p, w) => p*w/(0.621945 + w);
+  const ws = (t, p) => wFromPw(p, pws(t));
+
+  function psychW(tdb, twb, wsw){
+    return ((1093 - 0.556*twb)*wsw - 0.240*(tdb - twb))
+         / (1093 + 0.444*tdb - twb);
+  }
+
+  function wbFromW(tdb, w, p){
+    if (w >= ws(tdb, p) - 1e-9) return tdb;
+    const f = twb => psychW(tdb, twb, ws(twb, p)) - w;
+    let lo = -148, hi = tdb;
+    if (f(lo) > 0) return lo;
+    for (let i = 0; i < 90; i++){
+      const mid = (lo + hi)/2;
+      if (f(mid) > 0) hi = mid; else lo = mid;
+    }
+    return (lo + hi)/2;
+  }
+
+  function dpFromPw(pw, tdb, rh){
+    if (rh <= 1e-9 || pw <= 0) return -459.67;
+    if (rh >= 0.99999) return tdb;
+    const a = Math.log(pw);
+    let td = 100.45 + 33.193*a + 2.319*a*a + 0.17074*a*a*a
+           + 1.2063*Math.pow(pw, 0.1984);
+    if (td < 32) td = 90.12 + 26.142*a + 0.8927*a*a;
+    return td;
+  }
+
+  const enthalpy = (t, w) => 0.240*t + w*(1061.06 + 0.444*t);
+  const specVol = (t, w, p) => 0.370486*(t + 459.67)*(1 + 1.607858*w)/p;
+
+  function cpa(t){
+    const T = t + 459.67;
+    return (3.653 - 0.7428e-3*T + 1.017e-6*T*T - 0.328e-9*T*T*T
+          + 0.02632e-12*Math.pow(T,4))*53.350/778.169;
+  }
+  function cpw(t){
+    const T = t + 459.67;
+    return (4.070 - 0.616e-3*T + 1.281e-6*T*T - 0.508e-9*T*T*T
+          + 0.0769e-12*Math.pow(T,4))*85.80344253/778.169;
+  }
+
+  function computeState(o){
+    const p = o.p, db = o.db;
+    const pwsDb = pws(db);
+    let w, pw, rh;
+
+    if (o.basis === 'rh'){
+      rh = o.value/100;
+      pw = rh*pwsDb;
+      w = wFromPw(p, pw);
+    } else if (o.basis === 'wb'){
+      w = psychW(db, o.value, ws(o.value, p));
+      pw = pwFromW(p, w);
+      rh = Math.max(0, Math.min(1, pw/pwsDb));
+    } else if (o.basis === 'dp'){
+      pw = pws(o.value);
+      w = wFromPw(p, pw);
+      rh = Math.max(0, Math.min(1, pw/pwsDb));
+    } else {
+      w = o.value;
+      pw = pwFromW(p, w);
+      rh = Math.max(0, Math.min(1, pw/pwsDb));
+    }
+
+    const wb = (o.basis === 'wb') ? o.value : wbFromW(db, w, p);
+    const dp = (o.basis === 'dp') ? o.value : dpFromPw(pw, db, rh);
+    const wsDb = ws(db, p);
+    const mu = wsDb > 0 ? w/wsDb : 0;
+    const v = specVol(db, w, p);
+    const rho = (1 + w)/v;
+    const q = w/(1 + w);
+    const xw = w/(w + 0.621945);
+    const mw = xw*18.015268 + (1 - xw)*28.966;
+    const R = 1545.3488/mw;
+    const cp = (1 - q)*cpa(db) + q*cpw(db);
+    const cv = cp - R/778.169;
+    const k = cp/cv;
+
+    return {db, w, wb, dp, rh, h:enthalpy(db,w), v, rho, mu, q, xw, mw, R, cp, cv, k, pw};
+  }
+
+  /* ---------- application state ---------- */
+  const BASIS = {
+    rh:{label:'Relative humidity', unit:'%', def:50},
+    wb:{label:'Wet bulb', unit:'\u00B0F', def:62},
+    dp:{label:'Dew point', unit:'\u00B0F', def:55},
+    w:{label:'Humidity ratio', unit:'lb/lb', def:0.009}
+  };
+
+  const state = {
+    p: P_STD,
+    pressureMode: 'elevation',
+    pressureValue: 0,
+    rangeLow: false,
+    rangeHigh: false,
+    points: [],
+    segments: [],
+    selectedId: null,
+    editingId: null,
+    expandedAdvId: null,
+    editorBasis: 'rh'
+  };
+
+  function stateLabel(pt){
+    if (pt.basis === 'rh') return 'RH ' + pt.value.toFixed(0) + '%';
+    if (pt.basis === 'wb') return 'WB ' + pt.value.toFixed(1);
+    if (pt.basis === 'dp') return 'DP ' + pt.value.toFixed(1);
+    return 'W ' + pt.value.toFixed(4);
+  }
+
+  function pressureFrom(mode, value){
+    if (mode === 'elevation') return 14.696*Math.pow(1 - 6.87535e-6*value, 5.2559);
+    if (mode === 'psia') return value;
+    return value*0.491154;
+  }
+
+  function elevationFromPressure(p){
+    return (1 - Math.pow(p/14.696, 1/5.2559))/6.87535e-6;
+  }
+
+  function pressureValid(mode, value){
+    if (!isFinite(value)) return false;
+    if (mode === 'elevation') return value >= -1000 && value <= 30000;
+    if (mode === 'psia') return value >= 2 && value <= 20;
+    return value >= 4 && value <= 40;
+  }
+
+  function pressureSummary(){
+    if (state.pressureMode === 'elevation'){
+      const z = state.pressureValue;
+      const where = Math.abs(z) < 0.5 ? 'Sea level' : Math.round(z).toLocaleString() + ' ft';
+      return where + ' &middot; ' + state.p.toFixed(3) + ' psia';
+    }
+    return state.p.toFixed(3) + ' psia';
+  }
+
+  function validatePoint(pt, p){
+    if (!isFinite(pt.db)) return 'Enter a dry-bulb temperature.';
+    if (pt.db < -148 || pt.db > 392) return 'Dry bulb must be between -148 and 392 F.';
+    if (!isFinite(pt.value)) return 'Enter a humidity value.';
+    if (pws(pt.db) >= p) return 'Dry bulb is above the boiling point at this pressure.';
+    const wsDb = ws(pt.db, p);
+    if (!(wsDb > 0)) return 'Saturation humidity ratio is invalid at this pressure.';
+    if (pt.basis === 'rh'){
+      if (pt.value < 0 || pt.value > 100) return 'Relative humidity must be between 0 and 100%.';
+      return '';
+    }
+    if (pt.basis === 'wb'){
+      if (pt.value > pt.db) return 'Wet bulb cannot exceed dry bulb.';
+      if (pws(pt.value) >= p) return 'Wet bulb is above the boiling point at this pressure.';
+      const w = psychW(pt.db, pt.value, ws(pt.value, p));
+      if (!isFinite(w) || w < 0) return 'Wet bulb is too low for this dry bulb.';
+      if (w > wsDb + 1e-9) return 'Wet bulb produces a humidity ratio above saturation.';
+      return '';
+    }
+    if (pt.basis === 'dp'){
+      if (pt.value > pt.db) return 'Dew point cannot exceed dry bulb.';
+      if (pws(pt.value) >= p) return 'Dew point is above the boiling point at this pressure.';
+      const w = wFromPw(p, pws(pt.value));
+      if (!isFinite(w) || w < 0) return 'Dew point is invalid at this pressure.';
+      if (w > wsDb + 1e-9) return 'Dew point is above saturation.';
+      return '';
+    }
+    if (pt.value < 0) return 'Humidity ratio cannot be negative.';
+    if (pt.value > wsDb + 1e-9) return 'Humidity ratio exceeds saturation at this dry bulb and pressure.';
+    return '';
+  }
+
+  function computePoint(pt){
+    pt.error = validatePoint(pt, state.p);
+    pt.computed = computeState({db:pt.db, basis:pt.basis, value:pt.value, p:state.p});
+    return pt;
+  }
+
+  let nextPointId = 1;
+  function makePoint(o){
+    return computePoint({
+      id: 'p' + (nextPointId++),
+      label: o.label,
+      basis: o.basis,
+      db: o.db,
+      value: o.value,
+      plotted: o.plotted !== false
+    });
+  }
+
+  state.points.push(makePoint({label:'A', basis:'rh', db:75, value:50}));
+  state.points.push(makePoint({label:'B', basis:'rh', db:95, value:40}));
+
+  let nextSegmentId = 1;
+  state.segments.push({
+    id: 's' + (nextSegmentId++),
+    fromId: state.points[0].id,
+    toId: state.points[1].id
+  });
+
+  function getSegment(id){ return state.segments.find(s => s.id === id); }
+  function activeSegments(){
+    return state.segments.filter(sg => {
+      const a = getPoint(sg.fromId), b = getPoint(sg.toId);
+      return a && b && a.plotted && b.plotted && !a.error && !b.error;
+    });
+  }
+  function pruneSegments(id){
+    state.segments = state.segments.filter(sg => sg.fromId !== id && sg.toId !== id);
+  }
+
+  function getPoint(id){ return state.points.find(p => p.id === id); }
+  function plottedPoints(){ return state.points.filter(p => p.plotted && !p.error); }
+  function nextLabel(){
+    const used = new Set(state.points.map(p => p.label));
+    for (const ch of 'ABCDEFGH') if (!used.has(ch)) return ch;
+    return 'X';
+  }
+  function recomputeAll(){
+    for (const pt of state.points) computePoint(pt);
+  }
+
+
+  /* ---------- chart geometry ---------- */
+  const SVG_W = 1000, SVG_H = 800;
+  const ML = 44, MR = 128, MT = 30, MB = 58;
+  const PW = SVG_W - ML - MR;
+  const PH = SVG_H - MT - MB;
+  let X0 = 20, X1 = 110, Y0 = 0, Y1 = 0.030;
+
+  const xPix = t => ML + ((t - X0)/(X1 - X0))*PW;
+  const yPix = w => MT + (1 - ((w - Y0)/(Y1 - Y0)))*PH;
+
+  const COLORS = {
+    rh:'#93a1b0', wb:'#6f7d8d', enthalpy:'#7f8b98', volume:'#b8c0c9',
+    sat:'#203364', grid:'#e3e7eb', gridMinor:'#f0f3f6', axis:'#c9d0d7',
+    text:'#69727d', labelRh:'#5c6b7a', labelWb:'#3f4d5c',
+    labelEnthalpy:'#4f5c6a', labelVolume:'#8b95a0'
+  };
+
+  /* slanted enthalpy scale: straight line above the saturation curve */
+  let ENT = { t0:20, w0:0.0045, t1:86, w1:0.030 };
+
+  function computeEnt(){
+    const t0 = state.rangeLow ? -20 : 20;
+    let lo = -100, hi = 200;
+    for (let i = 0; i < 80; i++){
+      const mid = (lo + hi)/2;
+      if (ws(mid, state.p) < Y1) lo = mid; else hi = mid;
+    }
+    const tTop = (lo + hi)/2;
+    const t1 = Math.min(X1, Math.max(t0 + 15, tTop - 2));
+    ENT = { t0: t0, w0: 0.0045, t1: t1, w1: Y1 };
+  }
+
+  function applyRange(){
+    X0 = state.rangeLow ? -20 : 20;
+    X1 = state.rangeHigh ? 150 : 110;
+    Y0 = 0;
+    Y1 = 0.03;
+  }
+
+  function lerpW(a, b, w){
+    const f = (w - a.w)/(b.w - a.w);
+    return {t:a.t + (b.t - a.t)*f, w:w};
+  }
+
+  function clipCurve(pts, yMax){
+    const out = [];
+    let cur = [];
+    for (let i = 0; i < pts.length; i++){
+      const p = pts[i];
+      const inside = isFinite(p.w) && p.w >= 0 && p.w <= yMax;
+      if (inside){
+        if (!cur.length && i > 0){
+          const a = pts[i-1];
+          if (isFinite(a.w)){
+            if (a.w > yMax) cur.push(lerpW(a, p, yMax));
+            else if (a.w < 0) cur.push(lerpW(a, p, 0));
+          }
+        }
+        cur.push(p);
+      } else if (cur.length){
+        const a = pts[i-1];
+        if (isFinite(a.w) && isFinite(p.w)){
+          const bound = p.w > yMax ? yMax : 0;
+          if ((a.w - bound)*(p.w - bound) <= 0) cur.push(lerpW(a, p, bound));
+        }
+        out.push(cur);
+        cur = [];
+      }
+    }
+    if (cur.length) out.push(cur);
+    return out.filter(s => s.length > 1);
+  }
+
+  function buildChart(){
+    const svg = document.getElementById('chart');
+    const P = state.p;
+    const parts = [];
+    const topLabels = [], bottomLabels = [], rightLabels = [], wbCurveLabels = [];
+
+    parts.push(
+      '<defs>' +
+      '<clipPath id="plotClip"><rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'"/></clipPath>' +
+      '<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
+      '<path d="M0,0 L10,5 L0,10 z" fill="#203364"/></marker>' +
+      '</defs>'
+    );
+
+    parts.push('<rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'" fill="#fff"/>');
+
+    /* minor grid */
+    for (let t = X0; t <= X1 + 1e-9; t += 1){
+      const x = xPix(t);
+      parts.push('<line x1="'+x+'" y1="'+MT+'" x2="'+x+'" y2="'+(MT+PH)+'" stroke="'+COLORS.gridMinor+'" stroke-width="1"/>');
+    }
+    for (let w = Y0; w <= Y1 + 1e-9; w += 0.001){
+      const y = yPix(w);
+      parts.push('<line x1="'+ML+'" y1="'+y+'" x2="'+(ML+PW)+'" y2="'+y+'" stroke="'+COLORS.gridMinor+'" stroke-width="1"/>');
+    }
+
+    /* major vertical grid and bottom ticks */
+    for (let t = X0; t <= X1; t += 10){
+      const x = xPix(t);
+      parts.push('<line x1="'+x+'" y1="'+MT+'" x2="'+x+'" y2="'+(MT+PH)+'" stroke="'+COLORS.grid+'" stroke-width="1"/>');
+      parts.push('<line x1="'+x+'" y1="'+(MT+PH)+'" x2="'+x+'" y2="'+(MT+PH+6)+'" stroke="'+COLORS.axis+'" stroke-width="1"/>');
+      parts.push('<text x="'+x+'" y="'+(SVG_H-MB+20)+'" text-anchor="middle" font-size="11" fill="'+COLORS.text+'">'+t+'</text>');
+    }
+    for (let t = X0; t <= X1; t += 1){
+      if (t % 10 === 0) continue;
+      const x = xPix(t);
+      const len = t % 5 === 0 ? 4 : 2.5;
+      parts.push('<line x1="'+x+'" y1="'+(MT+PH)+'" x2="'+x+'" y2="'+(MT+PH+len)+'" stroke="'+COLORS.axis+'" stroke-width="1"/>');
+    }
+
+    /* major horizontal grid */
+    for (let w = Y0; w <= Y1 + 1e-9; w += 0.005){
+      const y = yPix(w);
+      parts.push('<line x1="'+ML+'" y1="'+y+'" x2="'+(ML+PW)+'" y2="'+y+'" stroke="'+COLORS.grid+'" stroke-width="1"/>');
+    }
+
+    /* right-side ticks, humidity ratio, and grains */
+    for (let w = Y0; w <= Y1 + 1e-9; w += 0.0005){
+      const y = yPix(w);
+      const idx = Math.round(w*2000);
+      const len = idx % 4 === 0 ? 14 : (idx % 2 === 0 ? 10 : 6);
+      parts.push('<line x1="'+(ML+PW)+'" y1="'+y+'" x2="'+(ML+PW+len)+'" y2="'+y+'" stroke="'+COLORS.axis+'" stroke-width="1"/>');
+    }
+    for (let w = Y0; w <= Y1 + 1e-9; w += 0.002){
+      const y = yPix(w);
+      parts.push('<text x="'+(ML+PW+18)+'" y="'+(y+3.5)+'" text-anchor="start" font-size="9.5" fill="'+COLORS.text+'">'+w.toFixed(3)+'</text>');
+    }
+    const grainLabels = [];
+    for (let g = 0; g <= 200; g += 20) grainLabels.push(g);
+    grainLabels.push(210);
+    for (const g of grainLabels){
+      const y = yPix(g/7000);
+      parts.push('<line x1="'+(ML+PW+71)+'" y1="'+y+'" x2="'+(ML+PW+76)+'" y2="'+y+'" stroke="'+COLORS.axis+'" stroke-width="1"/>');
+      parts.push('<text x="'+(ML+PW+79)+'" y="'+(y+3.5)+'" text-anchor="start" font-size="9.5" fill="'+COLORS.text+'">'+g+'</text>');
+    }
+
+    parts.push('<rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'" fill="none" stroke="'+COLORS.axis+'" stroke-width="1"/>');
+
+    /* axis titles */
+    parts.push('<text x="'+(ML+PW/2)+'" y="'+(SVG_H-14)+'" text-anchor="middle" font-size="11" font-weight="500" fill="'+COLORS.text+'">Dry-bulb temperature (&deg;F)</text>');
+    parts.push('<text x="'+(SVG_W-72)+'" y="'+(MT+PH/2)+'" text-anchor="middle" transform="rotate(90 '+(SVG_W-72)+' '+(MT+PH/2)+')" font-size="10" font-weight="500" fill="'+COLORS.text+'">Humidity ratio (lb H&#8322;O / lb da)</text>');
+    parts.push('<text x="'+(SVG_W-10)+'" y="'+(MT+PH/2)+'" text-anchor="middle" transform="rotate(90 '+(SVG_W-10)+' '+(MT+PH/2)+')" font-size="9.5" font-weight="500" fill="'+COLORS.text+'">gr H&#8322;O / lb da</text>');
+
+    function addCurve(fn, t0, t1, color, width, opacity, dash){
+      const raw = [];
+      const n = 640;
+      for (let i = 0; i <= n; i++){
+        const t = t0 + (t1 - t0)*i/n;
+        raw.push({t:t, w:fn(t)});
+      }
+      const segs = clipCurve(raw, Y1);
+      for (const seg of segs){
+        let d = '';
+        for (let i = 0; i < seg.length; i++){
+          d += (i ? 'L' : 'M') + xPix(seg[i].t).toFixed(2) + ' ' + yPix(seg[i].w).toFixed(2) + ' ';
+        }
+        parts.push('<path d="'+d.trim()+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" opacity="'+opacity+'" stroke-linecap="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>');
+      }
+      return segs;
+    }
+
+    function collectExitLabel(segs, text, color){
+      if (!segs.length) return;
+      const seg = segs[segs.length-1];
+      if (seg.length < 2) return;
+      const last = seg[seg.length-1], prev = seg[seg.length-2];
+      if (Math.abs(last.w - Y1) < 0.0005){
+        const target = Y1*0.87;
+        let best = seg[0], bi = 0;
+        for (let i = 0; i < seg.length; i++){
+          if (Math.abs(seg[i].w - target) < Math.abs(best.w - target)){ best = seg[i]; bi = i; }
+        }
+        const a = seg[Math.max(0, bi - 3)];
+        const b = seg[Math.min(seg.length - 1, bi + 3)];
+        let ang = Math.atan2(yPix(b.w) - yPix(a.w), xPix(b.t) - xPix(a.t))*180/Math.PI;
+        if (ang > 90) ang -= 180;
+        else if (ang < -90) ang += 180;
+        topLabels.push({x:xPix(best.t), y:yPix(best.w), text:text, color:color, ang:ang});
+      } else if (last.w < 0.0005){
+        let ang = Math.atan2(yPix(last.w) - yPix(prev.w), xPix(last.t) - xPix(prev.t))*180/Math.PI;
+        if (ang > 90) ang -= 180;
+        else if (ang < -90) ang += 180;
+        ang = Math.max(-80, Math.min(80, ang));
+        bottomLabels.push({x:xPix(last.t), text:text, color:color, ang:ang});
+      } else {
+        let ang = Math.atan2(yPix(last.w) - yPix(prev.w), xPix(last.t) - xPix(prev.t))*180/Math.PI;
+        if (ang > 90) ang -= 180;
+        else if (ang < -90) ang += 180;
+        ang = Math.max(-62, Math.min(62, ang));
+        rightLabels.push({y:yPix(last.w), text:text, color:color, ang:ang});
+      }
+    }
+
+    parts.push('<g clip-path="url(#plotClip)">');
+
+    /* specific volume lines */
+    for (let v = 12.5; v <= 15.01; v += 0.5){
+      const segs = addCurve(
+        t => (v*P/(0.370486*(t + 459.67)) - 1)/1.607858,
+        X0, X1, COLORS.volume, 1, 0.8, '4 3'
+      );
+      if (v === 13 || v === 14) collectExitLabel(segs, 'v=' + v.toFixed(1), COLORS.labelVolume);
+    }
+
+    /* enthalpy lines: dynamic scale range, 1 Btu minors, 5 Btu majors */
+    const entY = t => ENT.w0 + (t - ENT.t0)*(ENT.w1 - ENT.w0)/(ENT.t1 - ENT.t0);
+    const entW = (t, h) => (h - 0.240*t)/(1061.06 + 0.444*t);
+    const hAt = t => 0.240*t + entY(t)*(1061.06 + 0.444*t);
+    const hMin = hAt(ENT.t0);
+    const hMax = hAt(ENT.t1);
+    const hTopMax = 0.240*X1 + Y1*(1061.06 + 0.444*X1);
+    const hStart = Math.ceil(hMin);
+    const hEnd = Math.floor(hMax);
+    const hTopEnd = Math.floor(hTopMax);
+
+    function drawEntLine(h, tStart, tEnd){
+      if (tEnd <= tStart) return;
+      const major = h % 5 === 0;
+      const n = major ? 280 : 220;
+      const raw = [];
+      for (let i = 0; i <= n; i++){
+        const t = tStart + (tEnd - tStart)*i/n;
+        raw.push({t:t, w:entW(t, h)});
+      }
+      let d = '';
+      for (let i = 0; i < raw.length; i++){
+        d += (i ? 'L' : 'M') + xPix(raw[i].t).toFixed(2) + ' ' + yPix(raw[i].w).toFixed(2) + ' ';
+      }
+      parts.push('<path d="'+d.trim()+'" fill="none" stroke="'+COLORS.enthalpy+'" stroke-width="'+(major?1.1:0.9)+'" opacity="'+(major?0.65:0.4)+'" stroke-linecap="round"/>');
+    }
+
+    for (let h = hStart; h <= hEnd; h += 1){
+      let lo = ENT.t0, hi = ENT.t1;
+      for (let i = 0; i < 60; i++){
+        const mid = (lo + hi)/2;
+        if (entW(mid, h) > entY(mid)) lo = mid; else hi = mid;
+      }
+      const tAxis = (lo + hi)/2;
+      let tEnd = X1;
+      if (entW(X1, h) < 0){
+        let a = tAxis, b = X1;
+        for (let i = 0; i < 60; i++){
+          const mid = (a + b)/2;
+          if (entW(mid, h) < 0) b = mid; else a = mid;
+        }
+        tEnd = (a + b)/2;
+      }
+      drawEntLine(h, tAxis, tEnd);
+    }
+
+    /* above the scale, enthalpy lines enter from the top edge and are labelled there */
+    for (let h = Math.ceil(hMax + 0.001); h <= hTopEnd; h += 1){
+      if (entW(X0, h) <= Y1) continue;
+      let a = X0, b = X1;
+      for (let i = 0; i < 60; i++){
+        const mid = (a + b)/2;
+        if (entW(mid, h) > Y1) a = mid; else b = mid;
+      }
+      const tTop = (a + b)/2;
+      drawEntLine(h, tTop, X1);
+      if (h % 5 === 0){
+        const dWdt = -(0.240 + 0.444*Y1)/(1061.06 + 0.444*tTop);
+        const lineAng = Math.atan2((-PH/(Y1 - Y0))*dWdt, PW/(X1 - X0))*180/Math.PI;
+        const tx = xPix(tTop);
+        parts.push('<line x1="'+tx+'" y1="'+MT+'" x2="'+tx+'" y2="'+(MT+4)+'" stroke="'+COLORS.labelEnthalpy+'" stroke-width="1"/>');
+        parts.push('<text x="'+tx+'" y="'+(MT+15)+'" text-anchor="middle" transform="rotate('+lineAng+' '+tx+' '+(MT+15)+')" font-size="9" font-weight="600" fill="'+COLORS.labelEnthalpy+'" stroke="#fff" stroke-width="2.8" paint-order="stroke" stroke-linejoin="round">h='+h+'</text>');
+      }
+    }
+
+    /* wet bulb lines */
+    for (let twb = 30; twb <= 100.01; twb += 5){
+      const t0 = Math.max(X0, twb);
+      if (X1 - t0 < 2) continue;
+      addCurve(
+        t => psychW(t, twb, ws(twb, P)),
+        t0, X1, COLORS.wb, 1, 0.7
+      );
+    }
+
+    /* relative humidity lines */
+    for (let rh = 10; rh <= 90; rh += 10){
+      const phi = rh/100;
+      const segs = addCurve(
+        t => wFromPw(P, phi*pws(t)),
+        X0, X1, COLORS.rh, 1.1, 0.95
+      );
+      if (rh % 10 === 0) collectExitLabel(segs, rh + '%', COLORS.labelRh);
+    }
+
+    /* saturation curve */
+    const satSegs = addCurve(t => ws(t, P), X0, X1, COLORS.sat, 2.2, 1);
+    collectExitLabel(satSegs, '100%', COLORS.sat);
+
+    /* wet bulb scale: 1 F ticks on the curve, labels every 5 F outside */
+    for (let t = 20; t <= 85; t += 1){
+      const w = ws(t, P);
+      if (w > Y1 - 0.0001) break;
+      const eps = 0.5;
+      const dx = xPix(t + eps) - xPix(t - eps);
+      const dy = yPix(ws(t + eps, P)) - yPix(ws(t - eps, P));
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = dy/len, ny = -dx/len;
+      const x = xPix(t), y = yPix(w);
+      const tick = (t % 5 === 0) ? 5 : 2.5;
+      parts.push('<line x1="'+x+'" y1="'+y+'" x2="'+(x + tick*nx)+'" y2="'+(y + tick*ny)+'" stroke="'+COLORS.labelWb+'" stroke-width="1"/>');
+    }
+
+    for (let twb = 30; twb <= 80; twb += 5){
+      const w0 = ws(twb, P);
+      if (w0 > Y1 - 0.0002) continue;
+      const w1 = psychW(twb + 1, twb, ws(twb, P));
+      const ang = Math.atan2(yPix(w1) - yPix(w0), xPix(twb + 1) - xPix(twb))*180/Math.PI;
+      const rad = ang*Math.PI/180;
+      const ux = Math.cos(rad), uy = Math.sin(rad);
+      wbCurveLabels.push({
+        x:xPix(twb) - 4*ux,
+        y:yPix(w0) - 4*uy,
+        text:String(twb),
+        ang:ang,
+        anchor:'end'
+      });
+    }
+
+    /* slanted enthalpy scale, close to the curve, 1 Btu ticks, 5 Btu labels */
+    (function drawEnthalpyAxis(){
+      const t0 = ENT.t0, t1 = ENT.t1;
+      const w0 = ENT.w0, w1 = ENT.w1;
+      const yAt = t => w0 + (t - t0)*(w1 - w0)/(t1 - t0);
+      const hAt = t => 0.240*t + yAt(t)*(1061.06 + 0.444*t);
+      const ax = xPix(t0), ay = yPix(w0), bx = xPix(t1), by = yPix(w1);
+      const axisAng = Math.atan2(by - ay, bx - ax)*180/Math.PI;
+      const axN = Math.sin(axisAng*Math.PI/180), ayN = -Math.cos(axisAng*Math.PI/180);
+      parts.push('<line x1="'+ax+'" y1="'+ay+'" x2="'+bx+'" y2="'+by+'" stroke="'+COLORS.labelEnthalpy+'" stroke-width="1.3" opacity="0.9"/>');
+
+      const aMin = hAt(t0), aMax = hAt(t1);
+      for (let h = Math.ceil(aMin); h <= Math.floor(aMax); h += 1){
+        if (h < aMin || h > aMax) continue;
+        let lo = t0, hi = t1;
+        for (let i = 0; i < 60; i++){
+          const mid = (lo + hi)/2;
+          if (hAt(mid) < h) lo = mid; else hi = mid;
+        }
+        const t = (lo + hi)/2;
+        const w = yAt(t);
+        const px = xPix(t), py = yPix(w);
+        const major = h % 5 === 0;
+        const tick = major ? 7.5 : 4.5;
+        parts.push('<line x1="'+px+'" y1="'+py+'" x2="'+(px + tick*axN)+'" y2="'+(py + tick*ayN)+'" stroke="'+COLORS.labelEnthalpy+'" stroke-width="1.2"/>');
+
+        if (major){
+          const dWdt = -(0.240 + 0.444*w)/(1061.06 + 0.444*t);
+          const lineAng = Math.atan2((-PH/(Y1 - Y0))*dWdt, PW/(X1 - X0))*180/Math.PI;
+          parts.push('<text x="'+px+'" y="'+py+'" text-anchor="middle" transform="rotate('+lineAng+' '+px+' '+py+')" font-size="9.5" font-weight="600" fill="'+COLORS.labelEnthalpy+'" stroke="#fff" stroke-width="2.8" paint-order="stroke" stroke-linejoin="round">'+h+'</text>');
+        }
+      }
+    })();
+
+    parts.push('</g>');
+
+    /* edge labels */
+    topLabels.sort((a,b) => a.x - b.x);
+    for (const l of topLabels){
+      parts.push('<text x="'+l.x+'" y="'+l.y+'" text-anchor="middle" transform="rotate('+l.ang+' '+l.x+' '+l.y+')" font-size="9.5" font-weight="600" fill="'+l.color+'" stroke="#fff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">'+l.text+'</text>');
+    }
+
+    bottomLabels.sort((a,b) => a.x - b.x);
+    for (let i = 0; i < bottomLabels.length; i++){
+      const l = bottomLabels[i];
+      const x = Math.max(ML + 18, Math.min(ML + PW - 18, l.x));
+      const y = MT + PH - 8 - (i % 2)*12;
+      parts.push('<text x="'+x+'" y="'+y+'" text-anchor="middle" transform="rotate('+l.ang+' '+x+' '+y+')" font-size="10.5" font-weight="600" fill="'+l.color+'" stroke="#fff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">'+l.text+'</text>');
+    }
+
+    rightLabels.sort((a,b) => a.y - b.y);
+    let lastY = -999;
+    for (const l of rightLabels){
+      if (l.y - lastY < 11) l.y = lastY + 11;
+      lastY = l.y;
+    }
+    for (const l of rightLabels){
+      const y = Math.min(MT + PH - 5, l.y);
+      parts.push('<text x="'+(ML+PW-14)+'" y="'+y+'" text-anchor="end" transform="rotate('+l.ang+' '+(ML+PW-14)+' '+y+')" font-size="10.5" font-weight="600" fill="'+l.color+'" stroke="#fff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">'+l.text+'</text>');
+    }
+
+    for (const l of wbCurveLabels){
+      parts.push('<text x="'+l.x+'" y="'+l.y+'" text-anchor="'+(l.anchor || 'middle')+'" transform="rotate('+l.ang+' '+l.x+' '+l.y+')" font-size="9.5" font-weight="600" fill="'+COLORS.labelWb+'" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">'+l.text+'</text>');
+    }
+
+    /* crosshair layer, under the points */
+    parts.push(
+      '<g id="cursorLayer" clip-path="url(#plotClip)" pointer-events="none" style="display:none">' +
+      '<path id="chRh" fill="none" stroke="#2f6fb0" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.85"/>' +
+      '<path id="chWb" fill="none" stroke="#c27a2c" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.9"/>' +
+      '<path id="chH" fill="none" stroke="#2f8f5b" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.85"/>' +
+      '<path id="chVol" fill="none" stroke="#7b4fa0" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.85"/>' +
+      '<line id="chDb" x1="0" y1="'+MT+'" x2="0" y2="'+(MT+PH)+'" stroke="#dd2743" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.8"/>' +
+      '<line id="chW" x1="'+ML+'" y1="0" x2="'+(ML+PW)+'" y2="0" stroke="#dd2743" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.8"/>' +
+      '<circle id="chDp" cx="0" cy="0" r="3" fill="#c27a2c" opacity="0.95"/>' +
+      '<circle id="chDot" cx="0" cy="0" r="3.2" fill="#dd2743" opacity="0.9"/>' +
+      '</g>'
+    );
+
+    const visible = pt => pt && pt.plotted && !pt.error &&
+      pt.db >= X0 && pt.db <= X1 && pt.computed.w >= Y0 && pt.computed.w <= Y1;
+
+    /* connectors */
+    for (const sg of activeSegments()){
+      const a = getPoint(sg.fromId), b = getPoint(sg.toId);
+      if (!visible(a) || !visible(b)) continue;
+      const ax = xPix(a.db), ay = yPix(a.computed.w);
+      const bx = xPix(b.db), by = yPix(b.computed.w);
+      parts.push('<line x1="'+ax+'" y1="'+ay+'" x2="'+bx+'" y2="'+by+'" stroke="#203364" stroke-width="2" marker-end="url(#arrow)"/>');
+    }
+
+    /* points */
+    const shown = state.points.filter(visible);
+    for (const pt of shown){
+      const x = xPix(pt.db), y = yPix(pt.computed.w);
+      parts.push('<circle cx="'+x+'" cy="'+y+'" r="11" fill="#dd2743" opacity="0.12" data-point="'+pt.id+'"/>');
+      parts.push('<circle cx="'+x+'" cy="'+y+'" r="6.2" fill="#dd2743" stroke="#fff" stroke-width="2.4" data-point="'+pt.id+'" style="cursor:pointer"/>');
+      parts.push('<text x="'+(x+10)+'" y="'+(y-9)+'" font-size="15" font-weight="700" fill="#203364" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" data-point="'+pt.id+'" style="cursor:pointer">'+esc(pt.label)+'</text>');
+    }
+
+    svg.innerHTML = parts.join('');
+    initCursor();
+  }
+
+  function initCursor(){
+    const P = state.p;
+    const svgEl = document.getElementById('chart');
+    const layer = document.getElementById('cursorLayer');
+    const tip = document.getElementById('chartTip');
+    if (!svgEl || !layer || !tip) return;
+
+    const chDb = document.getElementById('chDb');
+    const chW  = document.getElementById('chW');
+    const chRh = document.getElementById('chRh');
+    const chWb = document.getElementById('chWb');
+    const chH  = document.getElementById('chH');
+    const chVol = document.getElementById('chVol');
+    const chDp = document.getElementById('chDp');
+    const chDot = document.getElementById('chDot');
+
+    function pathFor(fn, t0, t1){
+      const raw = [];
+      const n = 240;
+      for (let i = 0; i <= n; i++){
+        const t = t0 + (t1 - t0)*i/n;
+        raw.push({t:t, w:fn(t)});
+      }
+      const segs = clipCurve(raw, Y1);
+      let d = '';
+      for (const seg of segs){
+        for (let i = 0; i < seg.length; i++){
+          d += (i ? 'L' : 'M') + xPix(seg[i].t).toFixed(2) + ' ' + yPix(seg[i].w).toFixed(2) + ' ';
+        }
+      }
+      return d.trim();
+    }
+
+    function enthalpyLinePath(h){
+      const entY = t => ENT.w0 + (t - ENT.t0)*(ENT.w1 - ENT.w0)/(ENT.t1 - ENT.t0);
+      const entW = t => (h - 0.240*t)/(1061.06 + 0.444*t);
+      const hAt = t => 0.240*t + entY(t)*(1061.06 + 0.444*t);
+      const hMax = hAt(ENT.t1);
+      let tAxis;
+      if (h > hMax){
+        let a = X0, b = X1;
+        for (let i = 0; i < 60; i++){
+          const mid = (a + b)/2;
+          if (entW(mid) > Y1) a = mid; else b = mid;
+        }
+        tAxis = (a + b)/2;
+      } else {
+        let lo = ENT.t0, hi = ENT.t1;
+        for (let i = 0; i < 60; i++){
+          const mid = (lo + hi)/2;
+          if (entW(mid) > entY(mid)) lo = mid; else hi = mid;
+        }
+        tAxis = (lo + hi)/2;
+      }
+      let tEnd = X1;
+      if (entW(X1) < 0){
+        let a = tAxis, b = X1;
+        for (let i = 0; i < 60; i++){
+          const mid = (a + b)/2;
+          if (entW(mid) < 0) b = mid; else a = mid;
+        }
+        tEnd = (a + b)/2;
+      }
+      if (tEnd <= tAxis) return '';
+      return pathFor(entW, tAxis, tEnd);
+    }
+
+    svgEl.onmousemove = ev => {
+      const rect = svgEl.getBoundingClientRect();
+      const sx = (ev.clientX - rect.left)*(SVG_W/rect.width);
+      const sy = (ev.clientY - rect.top)*(SVG_H/rect.height);
+      if (sx < ML || sx > ML + PW || sy < MT || sy > MT + PH){
+        layer.style.display = 'none';
+        tip.hidden = true;
+        return;
+      }
+
+      const db = X0 + (sx - ML)/PW*(X1 - X0);
+      const w = Math.max(0, Math.min(Y1, Y1 - (sy - MT)/PH*(Y1 - Y0)));
+      const wsDb = ws(db, P);
+      const above = w > wsDb + 1e-9;
+      const rh = Math.min(1, w/wsDb);
+      const wb = above ? null : (w >= wsDb - 1e-9 ? db : wbFromW(db, w, P));
+      const h = enthalpy(db, w);
+      const v = specVol(db, w, P);
+      const pw = pwFromW(P, w);
+      const dp = above ? null : dpFromPw(pw, db, rh);
+      const px = xPix(db), py = yPix(w);
+
+      layer.style.display = '';
+
+      chDb.setAttribute('x1', px);
+      chDb.setAttribute('x2', px);
+      chW.setAttribute('y1', py);
+      chW.setAttribute('y2', py);
+
+      chRh.setAttribute('d', above ? '' : pathFor(t => wFromPw(P, rh*pws(t)), X0, X1));
+      chWb.setAttribute('d', above ? '' : pathFor(t => psychW(t, wb, ws(wb, P)), Math.max(X0, wb), X1));
+      chH.setAttribute('d', enthalpyLinePath(h));
+      chVol.setAttribute('d', pathFor(t => (v*P/(0.370486*(t + 459.67)) - 1)/1.607858, X0, X1));
+
+      if (dp !== null && dp >= X0 && dp <= X1){
+        chDp.setAttribute('cx', xPix(dp));
+        chDp.setAttribute('cy', yPix(ws(dp, P)));
+        chDp.style.display = '';
+      } else {
+        chDp.style.display = 'none';
+      }
+
+      chDot.setAttribute('cx', px);
+      chDot.setAttribute('cy', py);
+
+      tip.innerHTML =
+        '<div class="tip-row"><span>Dry bulb</span><b>'+db.toFixed(1)+' &deg;F</b></div>' +
+        '<div class="tip-row"><span>Humidity ratio</span><b>'+w.toFixed(4)+' lb/lb &middot; '+Math.round(w*7000)+' gr</b></div>' +
+        '<div class="tip-row"><span>Relative humidity</span><b>'+(above ? 'above saturation' : (rh*100).toFixed(1) + '%')+'</b></div>' +
+        '<div class="tip-row"><span>Wet bulb</span><b>'+(wb === null ? '&mdash;' : wb.toFixed(1) + ' &deg;F')+'</b></div>' +
+        '<div class="tip-row"><span>Dew point</span><b>'+(dp === null ? '&mdash;' : dp.toFixed(1) + ' &deg;F')+'</b></div>' +
+        '<div class="tip-row"><span>Enthalpy</span><b>'+h.toFixed(1)+' Btu/lb</b></div>' +
+        '<div class="tip-row"><span>Specific volume</span><b>'+v.toFixed(2)+' ft&sup3;/lb</b></div>';
+      tip.hidden = false;
+
+      const tipW = tip.offsetWidth, tipH = tip.offsetHeight;
+      let left = ev.clientX - rect.left + 14;
+      let top = ev.clientY - rect.top + 14;
+      if (left + tipW > rect.width - 6) left = ev.clientX - rect.left - tipW - 14;
+      if (top + tipH > rect.height - 6) top = ev.clientY - rect.top - tipH - 14;
+      tip.style.left = Math.max(6, left) + 'px';
+      tip.style.top = Math.max(6, top) + 'px';
+    };
+
+    svgEl.onmouseleave = () => {
+      layer.style.display = 'none';
+      tip.hidden = true;
+    };
+
+    svgEl.onclick = ev => {
+      const marker = ev.target.closest('[data-point]');
+      if (marker){
+        selectPoint(marker.getAttribute('data-point'));
+        return;
+      }
+
+      const rect = svgEl.getBoundingClientRect();
+      const sx = (ev.clientX - rect.left)*(SVG_W/rect.width);
+      const sy = (ev.clientY - rect.top)*(SVG_H/rect.height);
+      if (sx < ML || sx > ML + PW || sy < MT || sy > MT + PH) return;
+
+      const err = document.getElementById('stateError');
+      let db = X0 + (sx - ML)/PW*(X1 - X0);
+      let w = Y1 - (sy - MT)/PH*(Y1 - Y0);
+      db = Math.max(X0, Math.min(X1, Math.round(db)));
+      w = Math.max(0, Math.min(Y1, Math.round(w/0.0002)*0.0002));
+      w = Number(w.toFixed(5));
+
+      if (w > ws(db, P) + 1e-12){
+        err.textContent = 'Place points at or below saturation.';
+        err.hidden = false;
+        return;
+      }
+      if (state.points.length >= 8){
+        err.textContent = 'Maximum of 8 points. Delete one before adding another.';
+        err.hidden = false;
+        return;
+      }
+
+      const pt = makePoint({label:nextLabel(), basis:'w', db:db, value:w, plotted:true});
+      state.points.push(pt);
+      state.selectedId = pt.id;
+      tip.hidden = true;
+      selectPoint(pt.id);
+      buildChart();
+    };
+  }
+
+  /* ---------- rendering and interaction ---------- */
+  function fmt(v, d){
+    return isFinite(v) ? Number(v).toFixed(d) : '\u2014';
+  }
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, c => (
+      {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]
+    ));
+  }
+
+  function renderTable(){
+    const body = document.getElementById('pointsBody');
+    body.innerHTML = state.points.map(pt => {
+      const c = pt.computed || {};
+      const selected = pt.id === state.selectedId ? ' selected' : '';
+      const off = pt.db < X0 || pt.db > X1 || c.w < Y0 || c.w > Y1;
+      const note = off ? ' \u00B7 off chart' : '';
+      const warn = pt.error
+        ? ' <span class="pt-warn" title="'+esc(pt.error)+'">!</span>'
+        : '';
+      const expanded = state.expandedAdvId === pt.id;
+      const row = '<tr data-id="'+pt.id+'" tabindex="0" aria-label="Point '+esc(pt.label)+'" class="'+selected.trim()+'">' +
+        '<td><input type="checkbox" data-plot="'+pt.id+'" aria-label="Plot point '+esc(pt.label)+'" '+(pt.plotted ? 'checked' : '')+' style="accent-color:#dd2743;width:14px;height:14px"></td>' +
+        '<td><div class="pt-cell"><span class="pt-badge">'+esc(pt.label)+'</span><span><span class="basis">'+stateLabel(pt)+note+warn+'</span></span>' +
+          '<button type="button" class="adv-toggle" data-adv="'+pt.id+'" aria-expanded="'+expanded+'" title="Advanced properties">'+(expanded ? '\u25BE' : '\u25B8')+'</button>' +
+        '</div></td>' +
+        '<td>'+fmt(pt.db, 1)+'</td>' +
+        '<td>'+fmt(c.wb, 1)+'</td>' +
+        '<td>'+fmt(c.dp, 1)+'</td>' +
+        '<td>'+fmt(c.rh*100, 0)+'</td>' +
+        '<td>'+fmt(c.w, 4)+'<span class="sub">'+(isFinite(c.w) ? Math.round(c.w*7000)+' gr' : '')+'</span></td>' +
+        '<td>'+fmt(c.h, 2)+'</td>' +
+        '<td>'+fmt(c.v, 2)+'</td>' +
+      '</tr>';
+      const advRow = expanded
+        ? '<tr class="adv-row"><td colspan="9">'+advancedGridHTML(pt)+'</td></tr>'
+        : '';
+      return row + advRow;
+    }).join('');
+    document.getElementById('pointCount').textContent = state.points.length + ' of 8';
+
+    const addBtn = document.getElementById('addPointBtn');
+    if (!state.editingId){
+      addBtn.disabled = state.points.length >= 8;
+      addBtn.title = addBtn.disabled ? 'Maximum of 8 points' : '';
+    } else {
+      addBtn.disabled = false;
+      addBtn.title = '';
+    }
+  }
+
+  function renderConnectors(){
+    const pts = state.points.filter(p => p.plotted && !p.error);
+    const fromSel = document.getElementById('connFromSel');
+    const toSel = document.getElementById('connToSel');
+    const prevFrom = fromSel.value;
+    const prevTo = toSel.value;
+    const options = pts.map(p => '<option value="'+p.id+'">'+esc(p.label)+'</option>').join('');
+    fromSel.innerHTML = options;
+    toSel.innerHTML = options;
+    if (prevFrom && pts.some(p => p.id === prevFrom)) fromSel.value = prevFrom;
+    if (prevTo && pts.some(p => p.id === prevTo)) toSel.value = prevTo;
+    if (!fromSel.value && pts[0]) fromSel.value = pts[0].id;
+    if (!toSel.value && pts[1]) toSel.value = pts[1].id;
+    if (toSel.value === fromSel.value && pts.length > 1){
+      const other = pts.find(p => p.id !== fromSel.value);
+      if (other) toSel.value = other.id;
+    }
+    document.getElementById('addConnectorBtn').disabled = pts.length < 2;
+    document.getElementById('connHint').hidden = pts.length >= 2;
+
+    const list = document.getElementById('connectorList');
+    if (!state.segments.length){
+      list.innerHTML = '<p class="hint">No connectors yet.</p>';
+      return;
+    }
+
+    list.innerHTML = state.segments.map(sg => {
+      const a = getPoint(sg.fromId), b = getPoint(sg.toId);
+      if (!a || !b) return '';
+      const inChart = pt => pt.plotted && !pt.error && pt.db >= X0 && pt.db <= X1 &&
+        pt.computed.w >= Y0 && pt.computed.w <= Y1;
+      const off = !inChart(a) || !inChart(b);
+      const dT = b.db - a.db;
+      const dW = b.computed.w - a.computed.w;
+      const dh = b.computed.h - a.computed.h;
+      const sgn = v => (v >= 0 ? '+' : '');
+      return '<div class="connector-item" data-seg="'+sg.id+'">' +
+        '<span class="pt-badge" style="height:18px;font-size:9.5px">'+esc(a.label)+'</span>' +
+        '<span class="arrow">&rarr;</span>' +
+        '<span class="pt-badge" style="height:18px;font-size:9.5px">'+esc(b.label)+'</span>' +
+        '<div class="chips">' +
+          '<span class="chip">&Delta;T <b>'+sgn(dT)+dT.toFixed(1)+' &deg;F</b></span>' +
+          '<span class="chip">&Delta;W <b>'+sgn(dW)+dW.toFixed(4)+'</b></span>' +
+          '<span class="chip">&Delta;h <b>'+sgn(dh)+dh.toFixed(2)+' Btu/lb</b></span>' +
+          (off ? '<span class="chip">off chart</span>' : '') +
+        '</div>' +
+        '<button type="button" class="icon-btn" data-swap="'+sg.id+'" title="Swap direction">&rightleftarrows;</button>' +
+        '<button type="button" class="icon-btn" data-remove="'+sg.id+'" title="Remove connector">&times;</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  function advancedGridHTML(pt){
+    if (!pt) return '';
+    if (pt.error){
+      return '<div class="adv-grid"><div class="adv-item" style="grid-column:1 / -1">'+esc(pt.error)+'</div></div>';
+    }
+    const c = pt.computed;
+    const items = [
+      ['Density', c.rho.toFixed(4) + ' lb/ft\u00B3'],
+      ['Degree of saturation', (c.mu*100).toFixed(1) + ' %'],
+      ['Specific humidity', c.q.toFixed(5) + ' lb/lb'],
+      ['Absolute humidity', (c.w/c.v).toFixed(5) + ' lb/ft\u00B3'],
+      ['cp', c.cp.toFixed(3) + ' Btu/lb\u00B7\u00B0R'],
+      ['cv', c.cv.toFixed(3) + ' Btu/lb\u00B7\u00B0R'],
+      ['k', c.k.toFixed(2)],
+      ['Molecular weight', c.mw.toFixed(2)]
+    ];
+    return '<div class="adv-grid">' + items.map(i =>
+      '<div class="adv-item">'+i[0]+'<b>'+i[1]+'</b></div>'
+    ).join('') + '</div>';
+  }
+
+  function pressureInputDisplay(){
+    if (state.pressureMode === 'elevation') return String(Math.round(state.pressureValue));
+    return state.pressureValue.toFixed(3);
+  }
+
+  function renderPressureUI(){
+    const label = document.getElementById('pressureLabel');
+    const unit = document.getElementById('pressureUnit');
+    const input = document.getElementById('pressureInput');
+    const hint = document.getElementById('pressureHint');
+
+    if (state.pressureMode === 'elevation'){
+      label.textContent = 'Elevation';
+      unit.textContent = 'ft';
+      hint.textContent = state.p.toFixed(3) + ' psia at ' +
+        Math.round(state.pressureValue).toLocaleString() + ' ft.';
+    } else if (state.pressureMode === 'psia'){
+      label.textContent = 'Pressure';
+      unit.textContent = 'psia';
+      hint.textContent = state.p.toFixed(3) + ' psia, about ' +
+        Math.round(elevationFromPressure(state.p)).toLocaleString() + ' ft.';
+    } else {
+      label.textContent = 'Pressure';
+      unit.textContent = 'in Hg';
+      hint.textContent = state.p.toFixed(3) + ' psia.';
+    }
+
+    if (document.activeElement !== input) input.value = pressureInputDisplay();
+
+    document.getElementById('printPressure').textContent =
+      'Elevation: ' + Math.round(elevationFromPressure(state.p)).toLocaleString() +
+      ' ft \u00B7 ' + state.p.toFixed(3) + ' psia';
+    document.getElementById('pressureMeta').innerHTML = pressureSummary();
+    document.getElementById('rangeMeta').textContent = X0 + '\u2013' + X1 + ' \u00B0F';
+    document.getElementById('versionMeta').textContent = 'v' + TOOL_VERSION;
+    document.getElementById('chart').setAttribute(
+      'aria-label',
+      'Psychrometric chart at ' + pressureSummary().replace(/&middot;/g, '\u00B7')
+    );
+  }
+
+  function renderAll(){
+    computeEnt();
+    document.body.classList.toggle('print-many', state.points.length > 4 || state.segments.length > 3);
+    renderTable();
+    renderConnectors();
+    renderPressureUI();
+    buildChart();
+  }
+
+  /* ---------- editor ---------- */
+  function setBasis(basis){
+    const oldBasis = state.editorBasis;
+    state.editorBasis = basis;
+    document.querySelectorAll('#basisModes button').forEach(b =>
+      b.classList.toggle('active', b.dataset.basis === basis)
+    );
+    const meta = BASIS[basis];
+    document.getElementById('stateValueLabel').textContent = meta.label;
+    document.getElementById('stateValueUnit').textContent = meta.unit;
+    const input = document.getElementById('stateValue');
+    const pt = getPoint(state.editingId);
+    if (pt){
+      const dbVal = parseFloat(document.getElementById('db').value);
+      const oldVal = parseFloat(input.value);
+      let src = null;
+      if (isFinite(dbVal) && isFinite(oldVal)){
+        const test = {db:dbVal, basis:oldBasis, value:oldVal};
+        if (!validatePoint(test, state.p)) src = computeState({db:dbVal, basis:oldBasis, value:oldVal, p:state.p});
+      }
+      if (!src) src = pt.computed;
+      input.value = basis === 'rh' ? (src.rh*100).toFixed(1)
+                  : basis === 'wb' ? src.wb.toFixed(1)
+                  : basis === 'dp' ? src.dp.toFixed(1)
+                  : src.w.toFixed(5);
+    } else {
+      input.value = meta.def;
+    }
+    document.getElementById('stateError').hidden = true;
+  }
+
+  function basisDisplayValue(basis, value){
+    if (basis === 'rh') return Number(value).toFixed(0);
+    if (basis === 'wb' || basis === 'dp') return Number(value).toFixed(1);
+    return Number(value).toFixed(5);
+  }
+
+  function resetEditor(){
+    state.editingId = null;
+    state.selectedId = null;
+    state.editorBasis = 'rh';
+    document.getElementById('db').value = '75';
+    document.getElementById('stateValue').value = '50';
+    document.getElementById('pointLabel').value = '';
+    document.getElementById('plotCheckbox').checked = true;
+    document.getElementById('stateTitle').textContent = 'Add a state point';
+    document.getElementById('addPointBtn').textContent = 'Add point';
+    document.getElementById('cancelEditBtn').hidden = true;
+    document.getElementById('deletePointBtn').hidden = true;
+    document.getElementById('stateError').hidden = true;
+    setBasis('rh');
+    document.getElementById('stateValue').value = '50';
+    document.getElementById('pointLabel').placeholder = nextLabel();
+  }
+
+  function selectPoint(id){
+    const pt = getPoint(id);
+    if (!pt) return;
+    state.selectedId = id;
+    state.editingId = id;
+    state.editorBasis = pt.basis;
+    document.querySelectorAll('#basisModes button').forEach(b =>
+      b.classList.toggle('active', b.dataset.basis === pt.basis)
+    );
+    const meta = BASIS[pt.basis];
+    document.getElementById('stateValueLabel').textContent = meta.label;
+    document.getElementById('stateValueUnit').textContent = meta.unit;
+    document.getElementById('db').value = pt.db;
+    document.getElementById('stateValue').value = basisDisplayValue(pt.basis, pt.value);
+    document.getElementById('pointLabel').value = pt.label;
+    document.getElementById('plotCheckbox').checked = pt.plotted;
+    document.getElementById('stateTitle').textContent = 'Edit state point';
+    document.getElementById('addPointBtn').textContent = 'Update point';
+    document.getElementById('cancelEditBtn').hidden = false;
+    document.getElementById('deletePointBtn').hidden = false;
+    document.getElementById('stateError').hidden = true;
+    renderTable();
+  }
+
+  function savePoint(){
+    const errEl = document.getElementById('stateError');
+    const error = msg => { errEl.textContent = msg; errEl.hidden = false; };
+
+    const db = parseFloat(document.getElementById('db').value);
+    const value = parseFloat(document.getElementById('stateValue').value);
+    if (!isFinite(db) || !isFinite(value)){
+      error('Enter numeric dry bulb and humidity values.');
+      return;
+    }
+
+    const editing = getPoint(state.editingId);
+    let label = document.getElementById('pointLabel').value.trim();
+    if (!label) label = editing ? editing.label : nextLabel();
+    if (label.length > 12){
+      error('Label must be 12 characters or fewer.');
+      return;
+    }
+    const duplicate = state.points.some(p =>
+      p.id !== state.editingId && p.label.toLowerCase() === label.toLowerCase()
+    );
+    if (duplicate){
+      error('That label is already used.');
+      return;
+    }
+
+    const basis = state.editorBasis;
+    const test = {basis:basis, db:db, value:value};
+    const problem = validatePoint(test, state.p);
+    if (problem){
+      error(problem);
+      return;
+    }
+
+    const plotted = document.getElementById('plotCheckbox').checked;
+    let savedId = null;
+
+    if (editing){
+      editing.label = label;
+      editing.basis = basis;
+      editing.db = db;
+      editing.value = value;
+      editing.plotted = plotted;
+      computePoint(editing);
+      savedId = editing.id;
+    } else {
+      if (state.points.length >= 8){
+        error('Maximum of 8 points. Delete one before adding another.');
+        return;
+      }
+      const pt = makePoint({label:label, basis:basis, db:db, value:value, plotted:plotted});
+      state.points.push(pt);
+      savedId = pt.id;
+    }
+
+    resetEditor();
+    state.selectedId = savedId;
+    renderAll();
+  }
+
+  function renumberPoints(){
+    const allLetters = state.points.every(p => /^[A-H]$/.test(p.label));
+    if (!allLetters) return;
+    state.points.forEach((p, i) => {
+      p.label = String.fromCharCode(65 + i);
+    });
+  }
+
+  function deleteSelected(){
+    if (!state.editingId) return;
+    const id = state.editingId;
+    state.points = state.points.filter(p => p.id !== id);
+    if (state.expandedAdvId === id) state.expandedAdvId = null;
+    pruneSegments(id);
+    renumberPoints();
+    resetEditor();
+    renderAll();
+  }
+
+  function togglePlot(id, checked){
+    const pt = getPoint(id);
+    if (!pt) return;
+    pt.plotted = checked;
+    if (!checked) pruneSegments(id);
+    if (state.editingId === id){
+      document.getElementById('plotCheckbox').checked = checked;
+    }
+    renderAll();
+  }
+
+  /* ---------- pressure interaction ---------- */
+  let pressureTimer = null;
+
+  function setPressureMode(mode){
+    if (mode === state.pressureMode) return;
+    const p = state.p;
+    state.pressureMode = mode;
+    state.pressureValue = mode === 'elevation' ? elevationFromPressure(p)
+                       : mode === 'psia' ? p
+                       : p/0.491154;
+    document.querySelectorAll('#pressureModes button').forEach(b =>
+      b.classList.toggle('active', b.dataset.mode === mode)
+    );
+    const input = document.getElementById('pressureInput');
+    input.value = mode === 'elevation'
+      ? String(Math.round(state.pressureValue))
+      : state.pressureValue.toFixed(3);
+    applyPressureInput();
+  }
+
+  function applyPressureInput(){
+    const input = document.getElementById('pressureInput');
+    const err = document.getElementById('pressureError');
+    const value = parseFloat(input.value);
+    if (!pressureValid(state.pressureMode, value)){
+      err.textContent = state.pressureMode === 'elevation'
+        ? 'Elevation must be between -1,000 and 30,000 ft.'
+        : state.pressureMode === 'psia'
+          ? 'Pressure must be between 2 and 20 psia.'
+          : 'Pressure must be between 4 and 40 in Hg.';
+      err.hidden = false;
+      return;
+    }
+    err.hidden = true;
+    state.pressureValue = value;
+    state.p = pressureFrom(state.pressureMode, value);
+    recomputeAll();
+    renderAll();
+  }
+
+  /* ---------- PNG export ---------- */
+  async function exportPng(){
+    const btn = document.getElementById('exportPngBtn');
+    const oldText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Exporting...';
+    try {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+
+      const svg = document.getElementById('chart');
+      const clone = svg.cloneNode(true);
+      const cursor = clone.querySelector('#cursorLayer');
+      if (cursor) cursor.remove();
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      clone.setAttribute('width', 2000);
+      clone.setAttribute('height', 1600);
+      const xml = new XMLSerializer().serializeToString(clone);
+      const svgUrl = URL.createObjectURL(new Blob([xml], {type:'image/svg+xml;charset=utf-8'}));
+      const img = new Image();
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = reject;
+        img.src = svgUrl;
+      });
+
+      const W = 2000, H = 1600;
+      const points = state.points;
+      const tableTop = 90 + H + 20;
+      const rowH = 46;
+      const tableH = points.length ? 50 + points.length*rowH + 20 : 0;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = tableTop + tableH + 48;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.textBaseline = 'middle';
+
+      ctx.fillStyle = '#203364';
+      ctx.font = '600 30px Poppins, Segoe UI, Arial, sans-serif';
+      ctx.fillText('MPEP Psychrometric Chart & Calculator', 48, 38);
+      ctx.fillStyle = '#69727d';
+      ctx.font = '400 17px Poppins, Segoe UI, Arial, sans-serif';
+      const meta = pressureSummary().replace(/&middot;/g, '\u00B7') + ' \u00B7 ' +
+        X0 + '\u2013' + X1 + ' \u00B0F \u00B7 I-P units \u00B7 v' + TOOL_VERSION;
+      ctx.fillText(meta, 48, 68);
+
+      ctx.drawImage(img, 0, 90, W, H);
+
+      if (points.length){
+        const cols = [
+          ['Point', 60], ['DB \u00B0F', 300], ['WB \u00B0F', 540], ['DP \u00B0F', 780],
+          ['RH %', 1020], ['W lb/lb', 1220], ['h Btu/lb', 1520], ['v ft\u00B3/lb', 1780]
+        ];
+        ctx.fillStyle = '#69727d';
+        ctx.font = '600 17px Poppins, Segoe UI, Arial, sans-serif';
+        for (const [label, x] of cols) ctx.fillText(label, x, tableTop + 18);
+        ctx.strokeStyle = '#e2e5e9';
+        ctx.beginPath();
+        ctx.moveTo(48, tableTop + 34);
+        ctx.lineTo(W - 48, tableTop + 34);
+        ctx.stroke();
+
+        let y = tableTop + 34;
+        ctx.font = '400 18px Poppins, Segoe UI, Arial, sans-serif';
+        for (let i = 0; i < points.length; i++){
+          const pt = points[i], c = pt.computed;
+          y += rowH;
+          if (i % 2 === 1){
+            ctx.fillStyle = '#fafbfc';
+            ctx.fillRect(48, y - rowH + 3, W - 96, rowH - 6);
+          }
+          ctx.fillStyle = '#203364';
+          ctx.fillText(pt.label, 60, y + 2);
+          ctx.fillText(fmt(pt.db, 1), 300, y + 2);
+          ctx.fillText(fmt(c.wb, 1), 540, y + 2);
+          ctx.fillText(fmt(c.dp, 1), 780, y + 2);
+          ctx.fillText(fmt(c.rh*100, 0), 1020, y + 2);
+          ctx.fillText(fmt(c.w, 4), 1220, y + 2);
+          ctx.fillText(fmt(c.h, 2), 1520, y + 2);
+          ctx.fillText(fmt(c.v, 2), 1780, y + 2);
+        }
+        ctx.strokeStyle = '#e2e5e9';
+        ctx.beginPath();
+        ctx.moveTo(48, y + rowH/2);
+        ctx.lineTo(W - 48, y + rowH/2);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#69727d';
+      ctx.font = '400 13px Poppins, Segoe UI, Arial, sans-serif';
+      ctx.fillText('Mechanical PE Exam Prep \u00B7 mechanicalpeexamprep.com', 48, canvas.height - 24);
+      ctx.textAlign = 'right';
+      ctx.fillText(new Date().toLocaleDateString(), canvas.width - 48, canvas.height - 24);
+      ctx.textAlign = 'left';
+
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      if (!blob) throw new Error('No PNG blob');
+      const pngUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = pngUrl;
+      a.download = 'mpep-psychrometrics-' + new Date().toISOString().slice(0, 10) + '.png';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(pngUrl), 2000);
+      URL.revokeObjectURL(svgUrl);
+    } catch (err) {
+      console.error(err);
+      alert('PNG export failed. Use Print instead.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = oldText;
+    }
+  }
+
+  /* ---------- wire up ---------- */
+  document.getElementById('exportPngBtn').onclick = exportPng;
+
+  document.querySelectorAll('#pressureModes button').forEach(btn => {
+    btn.onclick = () => setPressureMode(btn.dataset.mode);
+  });
+  document.getElementById('rangeLow').addEventListener('change', ev => {
+    state.rangeLow = ev.target.checked;
+    applyRange();
+    renderAll();
+  });
+  document.getElementById('rangeHigh').addEventListener('change', ev => {
+    state.rangeHigh = ev.target.checked;
+    applyRange();
+    renderAll();
+  });
+  document.getElementById('pressureInput').addEventListener('input', () => {
+    clearTimeout(pressureTimer);
+    pressureTimer = setTimeout(applyPressureInput, 200);
+  });
+  document.getElementById('pressureInput').addEventListener('change', () => {
+    clearTimeout(pressureTimer);
+    applyPressureInput();
+  });
+
+  document.querySelectorAll('#basisModes button').forEach(btn => {
+    btn.onclick = () => setBasis(btn.dataset.basis);
+  });
+
+  document.getElementById('addPointBtn').onclick = savePoint;
+  document.getElementById('cancelEditBtn').onclick = () => {
+    resetEditor();
+    renderTable();
+  };
+  document.getElementById('deletePointBtn').onclick = deleteSelected;
+
+  document.getElementById('addConnectorBtn').onclick = () => {
+    const from = document.getElementById('connFromSel').value;
+    const to = document.getElementById('connToSel').value;
+    const err = document.getElementById('connError');
+    if (!from || !to){
+      err.textContent = 'Choose two plotted points.';
+      err.hidden = false;
+      return;
+    }
+    if (from === to){
+      err.textContent = 'Choose two different points.';
+      err.hidden = false;
+      return;
+    }
+    const exists = state.segments.some(sg =>
+      (sg.fromId === from && sg.toId === to) || (sg.fromId === to && sg.toId === from)
+    );
+    if (exists){
+      err.textContent = 'That connector already exists.';
+      err.hidden = false;
+      return;
+    }
+    state.segments.push({id: 's' + (nextSegmentId++), fromId: from, toId: to});
+    err.hidden = true;
+    renderConnectors();
+    buildChart();
+  };
+
+  document.getElementById('connectorList').addEventListener('click', ev => {
+    const swap = ev.target.closest('[data-swap]');
+    if (swap){
+      const sg = getSegment(swap.dataset.swap);
+      if (sg){
+        const from = sg.fromId;
+        sg.fromId = sg.toId;
+        sg.toId = from;
+        document.getElementById('connError').hidden = true;
+        renderConnectors();
+        buildChart();
+      }
+      return;
+    }
+    const remove = ev.target.closest('[data-remove]');
+    if (remove){
+      state.segments = state.segments.filter(s => s.id !== remove.dataset.remove);
+      document.getElementById('connError').hidden = true;
+      renderConnectors();
+      buildChart();
+    }
+  });
+
+  document.getElementById('pointsBody').addEventListener('click', ev => {
+    const adv = ev.target.closest('[data-adv]');
+    if (adv){
+      state.expandedAdvId = state.expandedAdvId === adv.dataset.adv ? null : adv.dataset.adv;
+      renderTable();
+      return;
+    }
+    if (ev.target.matches('input')) return;
+    const tr = ev.target.closest('tr[data-id]');
+    if (tr) selectPoint(tr.dataset.id);
+  });
+  document.getElementById('pointsBody').addEventListener('change', ev => {
+    const cb = ev.target.closest('input[data-plot]');
+    if (cb) togglePlot(cb.dataset.plot, cb.checked);
+  });
+  document.getElementById('pointsBody').addEventListener('keydown', ev => {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    if (!ev.target.matches('tr[data-id]')) return;
+    ev.preventDefault();
+    selectPoint(ev.target.dataset.id);
+  });
+
+  ['db', 'stateValue', 'pointLabel'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      document.getElementById('stateError').hidden = true;
+    });
+  });
+
+  document.getElementById('printDate').textContent =
+    new Date().toLocaleDateString(undefined, {year:'numeric', month:'short', day:'numeric'});
+
+  /* ---------- validation ---------- */
+  function runSelfTest(){
+    const p5000 = 14.696*Math.pow(1 - 6.87535e-6*5000, 5.2559);
+    const cases = [
+      {name:'75F 50% sea', db:75, basis:'rh', value:50, p:14.696,
+       expect:{w:0.0092357, wb:62.553, dp:55.182, h:28.107, v:13.679}},
+      {name:'95F 40% sea', db:95, basis:'rh', value:40, p:14.696,
+       expect:{w:0.0141316, wb:75.076, dp:66.928, h:38.391, v:14.301}},
+      {name:'20F 50% ice', db:20, basis:'rh', value:50, p:14.696,
+       expect:{w:0.0010702, wb:16.623, dp:6.023, h:5.945, v:12.113}},
+      {name:'100F 20%', db:100, basis:'rh', value:20, p:14.696,
+       expect:{w:0.0081490, wb:69.117, dp:51.816, h:33.008, v:14.294}},
+      {name:'60F 100%', db:60, basis:'rh', value:100, p:14.696,
+       expect:{w:0.011041, wb:60.000, dp:60.000, h:26.410, v:13.333}},
+      {name:'70F 0%', db:70, basis:'rh', value:0, p:14.696,
+       expect:{w:0.000000, wb:43.494, dp:-459.67, h:16.800, v:13.353}},
+      {name:'75F 50% 5000ft', db:75, basis:'rh', value:50, p:p5000,
+       expect:{w:0.0111332, wb:61.761, dp:55.182, h:30.184, v:16.490}},
+      {name:'95F 40% 5000ft', db:95, basis:'rh', value:40, p:p5000,
+       expect:{w:0.0170623, wb:74.106, dp:66.928, h:41.624, v:17.267}}
+    ];
+    const rows = [];
+    let pass = 0, fail = 0;
+    for (const c of cases){
+      const s = computeState({db:c.db, basis:c.basis, value:c.value, p:c.p});
+      const checks = [
+        ['w', s.w, c.expect.w, 2e-5],
+        ['wb', s.wb, c.expect.wb, 0.15],
+        ['dp', s.dp, c.expect.dp, 0.15],
+        ['h', s.h, c.expect.h, 0.06],
+        ['v', s.v, c.expect.v, 0.04]
+      ];
+      for (const [key, got, want, tol] of checks){
+        const ok = Math.abs(got - want) <= tol;
+        ok ? pass++ : fail++;
+        rows.push({case:c.name, value:key, got:Number(got.toFixed(5)), expected:want, pass:ok ? 'PASS' : 'FAIL'});
+      }
+    }
+    console.table(rows);
+    console.log('MPEP psychrometric self-test: ' + pass + ' passed, ' + fail + ' failed');
+    return {pass:pass, fail:fail, rows:rows};
+  }
+  window.MPEPSelfTest = runSelfTest;
+  if (new URLSearchParams(location.search).get('selftest') === '1') runSelfTest();
+
+  resetEditor();
+  applyRange();
+  renderAll();
+})();
+
+</script>
+</body>
+</html>
+
+

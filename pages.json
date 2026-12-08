@@ -6,5 +6,6 @@
   "hvac-ebook.html":   { "wp_id": 3640, "url": "/hvac-practice-problems-ebook/",                 "title": "HVAC Practice Problems eBook" },
   "tfs-ebook.html":    { "wp_id": 3641, "url": "/tfs-practice-problems-ebook/",                  "title": "TFS Practice Problems eBook" },
   "fundamentals.html": { "wp_id": 3639, "url": "/mechanical-pe-fundamentals/",                   "title": "Mechanical PE Fundamentals" },
-  "dip.html":          { "wp_id": 3634, "url": "/daily-insights-premium/",                       "title": "Daily Insights Premium" }
+  "dip.html":          { "wp_id": 3634, "url": "/daily-insights-premium/",                       "title": "Daily Insights Premium" },
+  "psychrometrics.html": { "wp_id": 3901, "url": "/psychrometrics/", "title": "Psychrometric Chart & Calculator" }
 }
