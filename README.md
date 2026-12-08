@@ -63,6 +63,13 @@ The workflow file is at `.github/workflows/deploy.yml`. It requires one GitHub S
 
 To add: GitHub repo → Settings → Secrets and variables → Actions → New repository secret.
 
+### Manual deploy / retry
+
+Use **Actions → Deploy to WordPress → Run workflow** and set `pages` to a
+comma-separated list, for example `psychrometrics.html`. Leave it blank for the normal
+changed-file behavior. `deploy_ci.py` sends a browser user-agent because Cloudflare
+returns 406 to the default `python-requests` user-agent.
+
 ---
 
 ## Shared Patterns

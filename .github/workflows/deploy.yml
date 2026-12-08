@@ -5,6 +5,12 @@ on:
     branches: [main]
     paths:
       - '**.html'
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: 'Comma-separated HTML files to deploy; blank = changed files'
+        required: false
+        default: ''
 
 jobs:
   deploy:
@@ -22,4 +28,5 @@ jobs:
       - name: Deploy changed pages
         env:
           WP_PASSWORD: ${{ secrets.WP_PASSWORD }}
+          DEPLOY_PAGES: ${{ github.event.inputs.pages }}
         run: python deploy_ci.py

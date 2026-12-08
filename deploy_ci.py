@@ -14,6 +14,13 @@ WP_BASE   = 'https://mechanicalpeexamprep.com/wp-json/wp/v2'
 WP_USER   = 'dan'
 WP_PASS   = os.environ['WP_PASSWORD']   # set as GitHub Secret
 CACHE_URL = 'https://mechanicalpeexamprep.com/wp-json/elementor/v1/cache'
+HEADERS   = {
+    # Cloudflare/ModSecurity returns 406 to python-requests' default UA.
+    'User-Agent': ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) '
+                   'AppleWebKit/537.36 (KHTML, like Gecko) '
+                   'Chrome/120.0.0.0 Safari/537.36'),
+    'Accept': 'application/json',
+}
 
 with open('pages.json') as f:
     PAGES = json.load(f)
@@ -49,26 +56,37 @@ def deploy_page(filename: str) -> bool:
             }
         },
         auth=auth,
+        headers=HEADERS,
     )
     ok = r.status_code == 200
     status = '✅' if ok else f'❌ (HTTP {r.status_code})'
     print(f'  {status} {title} → mechanicalpeexamprep.com{info["url"]}')
+    if not ok:
+        print(f'    {r.text[:400]}')
     return ok
 
 def clear_elementor_cache():
     auth = HTTPBasicAuth(WP_USER, WP_PASS)
-    r = requests.delete(CACHE_URL, auth=auth)
+    r = requests.delete(CACHE_URL, auth=auth, headers=HEADERS)
     print(f'\n  Elementor cache cleared ({r.status_code})')
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 def main():
-    # Detect which HTML files changed in the last commit
-    result = subprocess.run(
-        ['git', 'diff', '--name-only', 'HEAD~1', 'HEAD'],
-        capture_output=True, text=True
-    )
-    changed = [f for f in result.stdout.strip().splitlines()
-               if f.endswith('.html') and f in PAGES]
+    # Manual dispatch can force specific pages; otherwise detect changed HTML.
+    forced = [p.strip() for p in os.environ.get('DEPLOY_PAGES', '').split(',') if p.strip()]
+    if forced:
+        missing = [p for p in forced if p not in PAGES]
+        if missing:
+            print(f'Unknown page(s): {", ".join(missing)}')
+            sys.exit(1)
+        changed = forced
+    else:
+        result = subprocess.run(
+            ['git', 'diff', '--name-only', 'HEAD~1', 'HEAD'],
+            capture_output=True, text=True
+        )
+        changed = [f for f in result.stdout.strip().splitlines()
+                   if f.endswith('.html') and f in PAGES]
 
     if not changed:
         print('No HTML page files changed in this commit. Nothing to deploy.')
