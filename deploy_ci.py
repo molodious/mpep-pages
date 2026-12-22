@@ -28,17 +28,48 @@ with open('pages.json') as f:
     PAGES = json.load(f)
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
+# Types that must stay as inline text — base64-ing them would destroy the payload.
+NON_JS_TYPES = {
+    'application/ld+json', 'application/json', 'text/template', 'text/x-template',
+    'text/html', 'text/plain',
+}
+
+
 def protect_inline_scripts(html: str) -> str:
-    """Base64 inline scripts so WordPress convert_chars cannot rewrite && to &#038;."""
+    """Base64 inline scripts so WordPress convert_chars cannot rewrite && to &#038;.
+
+    Only applies to executable script blocks: anything with an explicit non-JS
+    type (JSON-LD, templates) is left alone, and empty blocks are skipped.
+    """
     pattern = re.compile(
         r'<script(?![^>]*\bsrc=)([^>]*)>(.*?)</script>',
         re.DOTALL | re.IGNORECASE,
     )
+
     def repl(m):
         attrs, js = m.group(1), m.group(2)
+        t = re.search(r'\btype\s*=\s*["\']([^"\']+)', attrs, re.IGNORECASE)
+        if t and t.group(1).strip().lower() in NON_JS_TYPES:
+            return m.group(0)
+        if not js.strip():
+            return m.group(0)
         b64 = base64.b64encode(js.encode('utf-8')).decode('ascii')
         return f'<script{attrs} src="data:text/javascript;charset=utf-8;base64,{b64}"></script>'
+
     return pattern.sub(repl, html)
+
+
+def is_app_page(html: str) -> bool:
+    """A self-contained tool: inline scripts, no external <script src>.
+
+    The marketing pages all pull in an external script, so they are untouched.
+    Any new tool under tools/ matches automatically — no flag to forget.
+    """
+    has_external = re.search(r'<script[^>]*\bsrc=', html, re.IGNORECASE) is not None
+    has_inline = re.search(
+        r'<script(?![^>]*\bsrc=)[^>]*>\s*\S', html, re.IGNORECASE) is not None
+    return has_inline and not has_external
+
 
 def build_wp_content(html: str, filename: str) -> str:
     """Convert standalone HTML file to WordPress wp:html block content."""
@@ -47,7 +78,7 @@ def build_wp_content(html: str, filename: str) -> str:
     head   = head_m.group(1) if head_m else ''
     body   = body_m.group(1) if body_m else html
     head_tags = '\n'.join(re.findall(r'<(?:link|style)[^>]*>(?:.*?</style>)?', head, re.DOTALL))
-    if filename == 'psychrometrics.html':
+    if is_app_page(html):
         body = protect_inline_scripts(body)
     return f'<!-- wp:html -->\n{head_tags}\n{body}\n<!-- /wp:html -->'
 

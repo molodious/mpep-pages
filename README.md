@@ -138,7 +138,7 @@ The border/circle shape lives on the wrapper div, not the img tag â€” this 
 
 ## WordPress Notes
 
-- **Deploy-time transform for psychrometrics only.** `deploy_ci.py` wraps pages in a `<!-- wp:html -->` block. For `psychrometrics.html` it also base64-encodes the inline script, because WordPress `convert_chars` rewrites `&&` to `&#038;&#038;` and breaks the JavaScript. Other pages are unchanged.
+- **Deploy-time transform for self-contained app pages.** `deploy_ci.py` wraps pages in a `<!-- wp:html -->` block. Any page that has inline scripts and no external `<script src>` (psychrometrics, and each tool built under `mpep-tools-suite/tools/dist/`) also gets its inline scripts base64-encoded, because WordPress `convert_chars` rewrites `&&` to `&#038;&#038;` and breaks the JavaScript. Marketing pages load an external script, so they are untouched. Non-executable script blocks (JSON-LD, templates) and empty blocks are left as-is.
 - **Elementor cache is cleared automatically** after every deploy.
 - **`object-fit` must be an inline style**, not inside a `<style>` block. WordPress strips it from `<style>` blocks.
 - **Button link colors must be inline styles.** The WordPress theme overrides `<a>` colors. Always include `color:#fff!important;text-decoration:none!important;` on button links.
