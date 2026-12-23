@@ -15,7 +15,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
-  font-family:Poppins,"Segoe UI",Arial,sans-serif;background:var(--soft);color:var(--ink);
+  font-family:Poppins,"Segoe UI",Arial,sans-serif;background:var(--soft)!important;color:var(--ink);
   font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;
   height:100vh;overflow:hidden;display:flex;flex-direction:column;
 }
@@ -67,7 +67,8 @@ body{
 .static-line b{color:var(--navy);font-weight:600}
 .lnk{border:0;background:none;font:inherit;font-size:10px;color:#8a939d;cursor:pointer;
   text-decoration:underline;padding:0}
-.lnk:hover{color:var(--red)}
+.lnk:hover{color:var(--red);background:none}
+.btn:focus-visible,.lnk:focus-visible,.tools-inner a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .opt{text-transform:none;letter-spacing:0;font-weight:500;color:#a8b0ba;margin-left:4px}
 .input-wrap input.computed{background:#f2f3f5;border-color:transparent;color:var(--navy);
   font-weight:600;cursor:default}
@@ -204,7 +205,7 @@ footer.tools{border-top:1px solid var(--line);margin-top:12px;background:#fff;fl
 }
 @media print{
   @page{size:letter landscape;margin:.35in}
-  body{height:auto;overflow:visible;display:block;background:#fff;font-size:10px}
+  body{height:auto;overflow:visible;display:block;background:#fff!important;font-size:10px}
   .topbar,.header-actions,footer.tools,.lnk{display:none!important}
   .app{margin:0;padding:0;display:block}
   .work{display:flex;gap:8px;align-items:flex-start}
