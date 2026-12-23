@@ -19,6 +19,9 @@ Each file is a standalone HTML page. Pushing a change to `main` automatically de
 | `fundamentals.html` | Mechanical PE Fundamentals | [/mechanical-pe-fundamentals/](https://mechanicalpeexamprep.com/mechanical-pe-fundamentals/) | 3639 |
 | `dip.html` | Daily Insights Premium | [/daily-insights-premium/](https://mechanicalpeexamprep.com/daily-insights-premium/) | 3634 |
 | `psychrometrics.html` | Psychrometric Chart & Calculator | [/psychrometrics/](https://mechanicalpeexamprep.com/psychrometrics/) | 3901 |
+| `moody.html` | Moody Diagram & Friction Factor Calculator | [/moody-diagram/](https://mechanicalpeexamprep.com/moody-diagram/) | 3918 |
+
+Free tools (`psychrometrics.html`, `moody.html`, and the rest of the five-tool suite) are built in `mpep-tools-suite/tools/` (`python build.py` → `dist/<tool>.html`). Copy the built `dist/<tool>.html` here unchanged; do not edit it here.
 
 ---
 
