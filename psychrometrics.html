@@ -218,6 +218,16 @@
   .btn.cta{background:var(--red);color:#fff;font-size:11.5px;padding:8px 12px;text-decoration:none;border-radius:6px;font-weight:600}
   .btn.cta:hover{background:#c31f3a}
 
+  footer.tools{border-top:1px solid var(--line);margin-top:12px;background:#fff}
+  .tools-inner{max-width:2000px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;
+    gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+  .tools-inner .lbl{font-weight:600;color:#8a939d;letter-spacing:.04em;text-transform:uppercase;
+    font-size:9.5px;margin-right:4px}
+  .tools-inner a{color:var(--navy);text-decoration:none;border-bottom:1px solid #dfe3e8;padding-bottom:1px}
+  .tools-inner a:hover{border-color:var(--red);color:var(--red)}
+  .tools-inner .sep{color:#c8ced6}
+  .tools-inner .cur{color:#a0a7b0}
+
   .print-only{display:none}
   .print-pressure{display:none}
 
@@ -230,7 +240,7 @@
   @media print{
     @page{size:letter landscape;margin:.35in}
     body{background:#fff;font-size:10px}
-    .topbar,.header-actions,.print-hide{display:none!important}
+    .topbar,.header-actions,.print-hide,footer.tools{display:none!important}
     .site-header{border:0}
     .header-inner{padding:0 0 6px;max-width:none}
     .logo{height:28px}
@@ -404,6 +414,16 @@
     </aside>
   </div>
 </main>
+
+<footer class="tools">
+  <div class="tools-inner">
+    <!-- Link only live tools; add each one as it ships. -->
+    <span class="lbl">More tools</span>
+    <span class="cur">Psychrometric Chart</span><span class="sep">&middot;</span>
+    <a href="https://mechanicalpeexamprep.com/moody-diagram/">Moody Diagram</a><span class="sep">&middot;</span>
+    <a href="https://mechanicalpeexamprep.com/steam-tables/">Steam Tables</a>
+  </div>
+</footer>
 
 <script>
 (function(){
