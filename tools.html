@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools | Mechanical PE Exam Prep</title>
+<meta name="description" content="Mechanical PE exam tools: psychrometric chart and calculator, Moody diagram and friction factor, and IAPWS-IF97 steam tables with T-s, P-h and h-s diagrams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#203364;--red:#dd2743;--ink:#203364;--muted:#69727d;--line:#e2e5e9;--soft:#f4f5f7;--panel:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Poppins,"Segoe UI",Arial,sans-serif;background:var(--soft)!important;color:var(--ink);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+.topbar{height:4px;background:var(--red);flex:none}
+.site-header{background:#fff;border-bottom:1px solid var(--line);flex:none}
+.header-inner{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:16px}
+.logo{height:44px;width:auto;display:block}
+.h-spacer{flex:1}
+.cta{background:var(--red);color:#fff;font-weight:600;font-size:12.5px;padding:10px 16px;border-radius:6px;text-decoration:none;white-space:nowrap}
+main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:30px 24px 36px}
+.hero{text-align:center;max-width:780px;margin:0 auto 24px}
+h1{font-family:Oswald,"Segoe UI",Arial,sans-serif;font-weight:600;font-size:38px;line-height:1.1;letter-spacing:.3px;color:var(--navy);margin:0 0 8px}
+.hero p{margin:0 auto;color:#4d5764;font-size:14.5px;max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tool{display:flex;flex-direction:column;background:var(--panel);border:1px solid rgba(32,51,100,.12);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 8px rgba(16,24,40,.06);transition:transform .15s ease,box-shadow .15s ease}
+.tool:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(16,24,40,.12)}
+.thumb{height:150px;background:#f7f8fb;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:10px 14px}
+.thumb svg{width:100%;height:100%;display:block}
+.tool-body{padding:15px 18px 16px;display:flex;flex-direction:column;flex:1}
+.tool h2{font-family:Poppins,"Segoe UI",Arial,sans-serif;font-size:16.5px;font-weight:600;line-height:1.3;margin:0 0 6px;color:var(--navy)}
+.tool p{margin:0 0 14px;color:#5c6673;font-size:12.8px;line-height:1.6;flex:1}
+.open{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;color:var(--red)}
+.open .arrow{font-size:15px;line-height:1}
+.tool:hover .open{text-decoration:underline}
+.coming{margin:26px auto 0;text-align:center;font-size:12px;color:#7b8390}
+
+footer.site{background:#000;color:#fff;text-align:left;flex:none}
+.foot-inner{max-width:1180px;margin:0 auto;padding:16px 24px 14px}
+.flinks{font-size:13.5px;line-height:1.9;color:#fff}
+.flinks a{color:#fff;text-decoration:none}
+.flinks .sep{color:#8b8b8b;padding:0 4px}
+.copyright{margin:6px 0 0;font-size:13px;color:#fff}
+@media (max-width:900px){
+  .grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  h1{font-size:32px}
+  main{padding:22px 16px 30px}
+  .header-inner{padding:10px 16px}
+  .logo{height:36px}
+  .cta{padding:8px 14px;font-size:12px}
+  .foot-inner{padding:14px 16px 12px}
+  .flinks{font-size:12.5px}
+}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <img class="logo" src="data:image/png;base64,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" alt="Mechanical PE Exam Prep">
+    <div class="h-spacer"></div>
+    <a class="cta" href="https://mechanicalpeexamprep.com/courses/">Explore MPEP courses</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Tools</h1>
+    <p>Calculators, charts, and property tables for the Mechanical PE exam.</p>
+  </section>
+
+  <div class="grid">
+    <a class="tool" href="https://mechanicalpeexamprep.com/psychrometrics/">
+      <div class="thumb">
+        <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- chart sheet: bottom, right and partial top/left edges only; the saturation
+               curve is the bite out of the top-left corner (no frame lines in the bite) -->
+          <path d="M24 132 L296 132 L296 16 L238 16 C 226 27, 214 39, 196 56 C 152 96, 90 118, 24 122 Z"
+                fill="#e9eff6" stroke="none"/>
+          <g fill="none" stroke-linecap="round">
+            <!-- RH curves follow the saturation curve's convex shape -->
+            <path d="M24 128 C 116 128, 222 100, 286 22" stroke="#7f9ab8" stroke-width="1.6"/>
+            <path d="M24 130 C 116 130, 216 118, 296 68" stroke="#9db4cc" stroke-width="1.5"/>
+            <path d="M24 131 C 112 131, 208 126, 296 98" stroke="#b9c9db" stroke-width="1.4"/>
+            <!-- constant wet-bulb / enthalpy slants -->
+            <path d="M82 114 L 200 130 M 136 96 L 270 112 M 175 73 L 296 90" stroke="#c9d4e1" stroke-width="1.2"/>
+          </g>
+          <path d="M238 16 L296 16 L296 132 L24 132 L24 122" fill="none" stroke="#203364" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 122 C 90 118, 152 96, 196 56 C 214 39, 226 27, 238 16" fill="none" stroke="#203364" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="104" y1="115" x2="224" y2="70" stroke="#dd2743" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="104" cy="115" r="5.5" fill="#dd2743" stroke="#fff" stroke-width="1.8"/>
+          <circle cx="224" cy="70" r="5.5" fill="#dd2743" stroke="#fff" stroke-width="1.8"/>
+        </svg>
+      </div>
+      <div class="tool-body">
+        <h2>Psychrometric Chart &amp; Calculator</h2>
+        <p>Plot up to eight state points, connect any two to read &Delta;T, &Delta;W and &Delta;h, and see properties at any barometric pressure or altitude.</p>
+        <span class="open">Open tool <span class="arrow">&rarr;</span></span>
+      </div>
+    </a>
+
+    <a class="tool" href="https://mechanicalpeexamprep.com/moody-diagram/">
+      <div class="thumb">
+        <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M22 132 V12 M22 132 H302" fill="none" stroke="#203364" stroke-width="1.8" stroke-linecap="round"/>
+          <g fill="none" stroke-linecap="round">
+            <path d="M27 16 L 62 128" stroke="#203364" stroke-width="2.4"/>
+            <path d="M66 22 C 82 80, 114 108, 190 120" stroke="#203364" stroke-width="2.1"/>
+            <path d="M74 16 C 92 68, 126 96, 208 114" stroke="#7f9ab8" stroke-width="1.6"/>
+            <path d="M92 14 C 110 62, 144 88, 226 108" stroke="#7f9ab8" stroke-width="1.6"/>
+            <path d="M120 14 C 138 56, 168 82, 246 104" stroke="#9db4cc" stroke-width="1.5"/>
+            <path d="M158 16 C 174 52, 200 78, 266 100" stroke="#9db4cc" stroke-width="1.5"/>
+            <path d="M202 20 C 214 50, 236 74, 288 94" stroke="#b9c9db" stroke-width="1.4"/>
+          </g>
+          <circle cx="176" cy="78" r="5.5" fill="#dd2743" stroke="#fff" stroke-width="1.8"/>
+        </svg>
+      </div>
+      <div class="tool-body">
+        <h2>Moody Diagram &amp; Friction Factor</h2>
+        <p>Read friction factor from the Moody chart, solve head loss or pipe diameter, and check roughness for any Newtonian fluid.</p>
+        <span class="open">Open tool <span class="arrow">&rarr;</span></span>
+      </div>
+    </a>
+
+    <a class="tool" href="https://mechanicalpeexamprep.com/steam-tables/">
+      <div class="thumb">
+        <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M22 132 V12 M22 132 H302" fill="none" stroke="#203364" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M24 128 C 66 100, 106 30, 153 30 C 200 30, 240 98, 286 124 Z" fill="#edf2f8" stroke="none"/>
+          <path d="M24 128 C 66 100, 106 30, 153 30 C 200 30, 240 98, 286 124" fill="none" stroke="#203364" stroke-width="2.6" stroke-linecap="round"/>
+          <g fill="none" stroke-linecap="round">
+            <path d="M106 60 H 196 C 212 50, 232 34, 248 16" stroke="#9db4cc" stroke-width="1.6"/>
+            <path d="M48 106 H 234 C 250 100, 266 92, 282 80" stroke="#9db4cc" stroke-width="1.6"/>
+          </g>
+          <path d="M70 86 H 202 C 222 74, 242 52, 260 20" fill="none" stroke="#dd2743" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="202" cy="86" r="5.5" fill="#dd2743" stroke="#fff" stroke-width="1.8"/>
+        </svg>
+      </div>
+      <div class="tool-body">
+        <h2>Steam Tables &amp; Steam Property Diagrams</h2>
+        <p>IAPWS-IF97 steam tables with a state solver and T&ndash;s, P&ndash;h and h&ndash;s (Mollier) diagrams, in I-P or SI units.</p>
+        <span class="open">Open tool <span class="arrow">&rarr;</span></span>
+      </div>
+    </a>
+  </div>
+
+  <p class="coming">More tools are on the way&hellip;</p>
+</main>
+
+<footer class="site">
+  <div class="foot-inner">
+    <div class="flinks"><a href="https://mechanicalpeexamprep.com/about/">About</a> <span class="sep">|</span>
+      <a href="https://mechanicalpeexamprep.com/courses/">Courses</a> <span class="sep">|</span>
+      <a href="https://mechanicalpeexamprep.com/reviews/">Reviews</a> <span class="sep">|</span>
+      <a href="https://mechanicalpeexamprep.com/faq/">FAQs</a> <span class="sep">|</span>
+      <a href="https://mechanicalpeexamprep.com/contact/">Contact</a> <span class="sep">|</span>
+      <a href="https://mechanicalpeexamprep.com/tools/">Tools</a> <span class="sep">|</span>
+      <a href="https://www.youtube.com/channel/UCI0twE6lRXqBhOcNPzy7o7A">Youtube</a> <span class="sep">|</span>
+      <a href="https://mechanicalpeexamprep.com/mechanical-pe-group-pricing/">Group Pricing</a> <span class="sep">|</span>
+      <a href="https://mechanicalpeexamprep.com/employer-sponsored-pe-prep/">Employer Sponsorship</a> <span class="sep">|</span>
+      <a href="https://mechanicalpeexamprep.com/critical-systems-engineering/">Critical System Engineering</a> <span class="sep">|</span>
+      <a href="https://mechanicalpeexamprep.com/fe-mechanical-exam-prep-course/">FE Prep</a> <span class="sep">|</span>
+      <a href="https://mechanicalpeexamprep.com/category/blog/">Blog</a> <span class="sep">|</span>
+      <a href="https://mechanicalpeexamprep.com/sitemap/">Sitemap</a></div>
+    <p class="copyright">&copy; 2026. Mechanical PE Exam Prep LLC. All Rights Reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

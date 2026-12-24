@@ -26,7 +26,7 @@
   html,body{margin:0;padding:0}
   body{
     font-family:Poppins,"Segoe UI",Arial,sans-serif;
-    background:var(--soft);
+    background:var(--soft)!important;
     color:var(--ink);
     font-size:14px;
     line-height:1.45;
@@ -239,7 +239,7 @@
 
   @media print{
     @page{size:letter landscape;margin:.35in}
-    body{background:#fff;font-size:10px}
+    body{background:#fff!important;font-size:10px}
     .topbar,.header-actions,.print-hide,footer.tools{display:none!important}
     .site-header{border:0}
     .header-inner{padding:0 0 6px;max-width:none}
