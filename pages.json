@@ -8,5 +8,6 @@
   "fundamentals.html": { "wp_id": 3639, "url": "/mechanical-pe-fundamentals/",                   "title": "Mechanical PE Fundamentals" },
   "dip.html":          { "wp_id": 3634, "url": "/daily-insights-premium/",                       "title": "Daily Insights Premium" },
   "psychrometrics.html": { "wp_id": 3901, "url": "/psychrometrics/", "title": "Psychrometric Chart & Calculator" },
-  "moody.html": { "wp_id": 3918, "url": "/moody-diagram/", "title": "Moody Diagram & Friction Factor Calculator" }
+  "moody.html": { "wp_id": 3918, "url": "/moody-diagram/", "title": "Moody Diagram & Friction Factor Calculator" },
+  "steam.html": { "wp_id": 3922, "url": "/steam-tables/", "title": "Steam Tables & Steam Property Diagrams" }
 }

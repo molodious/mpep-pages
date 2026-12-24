@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam Tables &amp; Steam Property Diagrams | Mechanical PE Exam Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#203364; --red:#dd2743;
+  --ink:#203364; --muted:#69727d; --line:#e2e5e9; --soft:#f4f5f7;
+  --panel:#fff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:Poppins,"Segoe UI",Arial,sans-serif;background:var(--soft)!important;color:var(--ink);
+  font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;
+  height:100vh;overflow:hidden;display:flex;flex-direction:column;
+}
+.topbar{height:4px;background:var(--red);flex:none}
+.site-header{background:#fff;border-bottom:1px solid var(--line);flex:none}
+.header-inner{max-width:none;margin:0 auto;padding:10px 16px;display:flex;
+  align-items:center;gap:16px}
+.logo{height:36px;width:auto;display:block}
+.page-title{font-family:Oswald,"Segoe UI",Arial,sans-serif;font-size:22px;line-height:1.1;
+  margin:0;font-weight:600;letter-spacing:.2px;color:var(--navy);flex:1;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-actions{display:flex;align-items:center;gap:8px;flex:none}
+.header-actions .btn{padding:7px 10px;font-size:11.5px}
+.btn{font:inherit;font-size:12.5px;font-weight:600;border-radius:6px;padding:8px 12px;
+  border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.btn.primary{background:var(--red);color:#fff}
+.btn.primary:hover{background:#c31f3a}
+.btn.ghost{background:#fff;border-color:#d5d9de;color:var(--navy)}
+.btn.ghost:hover{border-color:var(--navy)}
+.segmented{display:inline-flex;background:#e9ecf0;border-radius:6px;padding:2px;gap:2px}
+.segmented button{border:0;background:transparent;font:inherit;font-size:12px;
+  padding:5px 10px;border-radius:4px;color:var(--muted);cursor:pointer}
+.segmented button.active{background:#fff;color:var(--navy);font-weight:600;
+  box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.segmented.sm button{font-size:11px;padding:4px 8px}
+
+.app{max-width:none;margin:12px auto;padding:0 16px;width:100%;
+  flex:1;min-height:0;display:flex;flex-direction:column}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 660px;
+  grid-template-rows:minmax(0,1fr);gap:14px;align-items:stretch;
+  margin:0 auto;flex:1;min-height:0;width:100%}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04);min-height:0}
+.chart-card{padding:8px 8px 2px;display:flex;flex-direction:column;min-height:0}
+.chart-wrap{width:100%;flex:1;min-height:0;display:flex;
+  align-items:center;justify-content:center;position:relative}
+.chart-wrap svg{display:block;width:100%;height:100%;cursor:crosshair}
+.chart-meta{font-size:10.5px;color:var(--muted);text-align:right;padding:3px 4px 2px;flex:none}
+
+.panel{display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto;
+  scrollbar-width:thin;padding-right:2px}
+.panel>.card{flex:0 0 auto;padding:9px 12px}
+.h3{font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 8px;display:flex;align-items:center;
+  justify-content:space-between;gap:8px}
+.h3 .note{text-transform:none;letter-spacing:0;font-weight:500;font-size:10px;color:#9aa3ad}
+
+.static-line{font-size:10.5px;color:var(--muted);margin:-4px 0 8px}
+.static-line b{color:var(--navy);font-weight:600}
+.lnk{border:0;background:none;font:inherit;font-size:10px;color:#8a939d;cursor:pointer;
+  text-decoration:underline;padding:0}
+.lnk:hover{color:var(--red);background:none}
+.btn:focus-visible,.lnk:focus-visible,.tools-inner a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.opt{text-transform:none;letter-spacing:0;font-weight:500;color:#a8b0ba;margin-left:4px}
+.input-wrap input.computed{background:#f2f3f5;border-color:transparent;color:var(--navy);
+  font-weight:600;cursor:default}
+.input-wrap input.computed:focus{outline:none;border-color:transparent}
+.field{margin-bottom:7px}
+.field-row{display:flex;gap:8px}
+.field-row>.field{flex:1;min-width:0}
+.field-row.three>.field{flex:1 1 0}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:10.5px;font-weight:600;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.input-wrap{position:relative}
+.input-wrap input,.input-wrap select{
+  width:100%;height:34px;border:1px solid #d5d9de;border-radius:6px;background:#fff;
+  color:var(--navy);font:inherit;font-size:13.5px;padding:0 40px 0 10px;
+  font-variant-numeric:tabular-nums}
+.input-wrap select{padding-right:10px}
+.input-wrap input:focus,.input-wrap select:focus{
+  outline:2px solid rgba(221,39,67,.28);border-color:var(--red)}
+.input-wrap .unit{position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  font-size:11px;color:var(--muted);pointer-events:none}
+
+.kv{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:4px 0;border-bottom:1px solid #f2f4f6}
+.kv:last-child{border-bottom:0;padding-bottom:0}
+.kv:first-child{padding-top:0}
+.kv .k{font-size:11.5px;color:var(--muted)}
+.kv .v{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--navy)}
+.kv .v small{font-size:10.5px;font-weight:500;color:var(--muted);margin-left:3px}
+.kv.ro .v::after{content:"auto";font-size:8px;letter-spacing:.08em;text-transform:uppercase;
+  color:#a8b0ba;border:1px solid #e6e9ed;border-radius:3px;padding:0 3px;margin-left:6px;
+  vertical-align:1px}
+
+.callout{display:block;font-size:11px;color:var(--muted);line-height:1.5;
+  background:#f8f9fb;border:1px solid #eceef1;border-radius:6px;padding:7px 9px;margin-top:2px}
+.callout b{color:var(--navy);font-weight:600}
+.callout.warn{background:#fdf4f5;border-color:#f3dde1}
+.callout.warn b{color:#b42318}
+.regime{font-size:10.5px;color:var(--muted);line-height:1.45;padding-top:8px}
+.regime b{color:var(--navy);font-weight:600}
+.res-head{display:grid;grid-template-columns:132px minmax(0,1fr) 108px;gap:14px;
+  font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#a8b0ba;
+  padding:0 0 5px;border-bottom:1px solid var(--line)}
+.res{display:grid;grid-template-columns:132px minmax(0,1fr) 108px;gap:2px 16px;
+  align-items:center;padding:6px 0;border-bottom:1px solid #f2f4f6}
+.res:last-of-type{border-bottom:0}
+.res .k{font-size:13px;color:var(--muted);line-height:1.3}
+.res .fx{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:3px;
+  font-size:13px;color:#3d5175;line-height:1.2;font-variant-numeric:tabular-nums}
+.res .fx>span{white-space:nowrap}
+.res .sub{font-size:10.5px;color:#8a939d;white-space:normal}
+.res .v{font-size:15px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;
+  color:var(--navy);white-space:nowrap}
+.res .v small{font-size:10.5px;font-weight:500;color:var(--muted);margin-left:3px}
+.tag{font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:#a8b0ba;
+  border:1px solid #e6e9ed;border-radius:3px;padding:0 3px;margin-left:4px;vertical-align:1px}
+
+/* stacked fraction */
+.frac{display:inline-flex;flex-direction:column;align-items:center;
+  vertical-align:middle;margin:0 1px;line-height:1.18}
+.frac>span{display:block;padding:0 3px;white-space:nowrap}
+.frac>span:first-child{border-bottom:1px solid #9aa3ad;padding-bottom:2px}
+.frac>span:last-child{padding-top:2px}
+.method{font-size:10px;color:#9aa3ad;padding-top:6px;border-top:1px solid #f2f4f6;
+  margin-top:8px;font-variant-numeric:tabular-nums}
+.fml{color:#5a6577;font-weight:600}
+.chart-meta .fml{color:#5a6577;font-weight:600}
+
+.eps-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px 12px;margin-top:8px}
+.eps-grid div{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;
+  color:#3d4a63;border-bottom:1px solid #f4f6f8;padding:3px 0}
+.eps-grid .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.eps-grid .v{color:var(--navy);font-weight:600;font-variant-numeric:tabular-nums;
+  white-space:nowrap}
+.eps-grid div.on{background:#fdf5f6}
+details.ref summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;
+  align-items:center;font-size:10.5px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--muted)}
+details.ref summary::-webkit-details-marker{display:none}
+details.ref summary::after{content:"+";font-size:14px;line-height:1;color:#9aa3ad}
+details.ref[open] summary::after{content:"–"}
+details.ref summary span{font-weight:500;letter-spacing:0;text-transform:none;
+  font-size:10px;color:#9aa3ad;margin-left:auto;margin-right:8px}
+
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #d5d9de;
+  border-radius:6px;box-shadow:0 4px 14px rgba(16,24,40,.14);padding:7px 9px;
+  font-size:10.5px;line-height:1.5;color:var(--navy);min-width:190px;z-index:6;display:none}
+.tip .row{display:flex;justify-content:space-between;gap:12px;white-space:nowrap}
+.tip .row span:first-child{color:var(--muted)}
+.tip b{font-variant-numeric:tabular-nums}
+
+footer.tools{border-top:1px solid var(--line);margin-top:12px;background:#fff;flex:none}
+.tools-inner{max-width:none;margin:0 auto;padding:12px 16px;display:flex;
+  align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.tools-inner .lbl{font-weight:600;color:#8a939d;letter-spacing:.04em;text-transform:uppercase;
+  font-size:9.5px;margin-right:4px}
+.tools-inner a{color:var(--navy);text-decoration:none;border-bottom:1px solid #dfe3e8;
+  padding-bottom:1px}
+.tools-inner a:hover{border-color:var(--red);color:var(--red)}
+.tools-inner .sep{color:#c8ced6}
+.tools-inner .cur{color:#a0a7b0}
+
+.st-ok{color:#1a7f4b;font-weight:600}
+.st-fail{color:#b42318;font-weight:600}
+
+@media screen and (max-width:1180px){
+  /* stacked layout: chart on top, panel below, normal page scroll */
+  html,body{height:auto}
+  body{display:block;overflow-x:hidden;overflow-y:auto}
+  .app{display:block;margin:12px auto}
+  .work{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:12px}
+  .chart-wrap{flex:none;aspect-ratio:1000 / 790}
+  .panel{overflow:visible;padding-right:0}
+}
+@media screen and (max-width:700px){
+  .header-inner{flex-wrap:wrap;padding:10px 12px;gap:8px 12px}
+  .page-title{white-space:normal;overflow:visible;font-size:18px;flex:1 1 120px}
+  .header-actions{flex:1 1 100%;flex-wrap:wrap}
+  .app{padding:0 10px;margin:10px auto}
+  .work{gap:10px}
+  .chart-card{padding:6px 6px 2px}
+  .chart-meta{text-align:left}
+  .res-head{display:none}
+  .res{grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:7px 0;align-items:start}
+  .res .k{grid-column:1 / -1;font-size:11px}
+  .res .fx{grid-column:1;min-width:0;font-size:12px}
+  .res .v{grid-column:2;font-size:14px;align-self:center}
+  .eps-grid{grid-template-columns:1fr 1fr}
+}
+@media screen and (max-width:480px){
+  .field-row.three{flex-wrap:wrap}
+  .field-row.three>.field{flex:1 1 calc(50% - 4px)}
+  .field-row.three>.field:last-child:nth-child(odd){flex-basis:100%}
+}
+@media print{
+  @page{size:letter landscape;margin:.35in}
+  body{height:auto;overflow:visible;display:block;background:#fff!important;font-size:10px}
+  .topbar,.header-actions,footer.tools,.lnk{display:none!important}
+  .app{margin:0;padding:0;display:block}
+  .work{display:flex;gap:8px;align-items:flex-start}
+  .chart-card{flex:0 0 6.4in;width:6.4in;padding:5px;height:4.9in;overflow:hidden}
+  .chart-wrap svg{height:4.35in;width:auto;max-width:6.2in;margin:0 auto}
+  .panel{display:block;flex:1;overflow:visible}
+  .panel>.card{margin:0 0 5px;padding:7px 9px}
+  .refcard,details.ref{display:none!important}
+  .res-head{display:none}
+  .res{grid-template-columns:64px minmax(0,1fr) 58px;gap:1px 6px;padding:2px 0}
+  .res .k{font-size:7.2px;line-height:1.2}
+  .res .fx{font-size:8px;line-height:1.35}
+  .res .sub{font-size:6.4px;margin-left:3px}
+  .res .v{font-size:9.5px}
+  .res .v small{font-size:7px}
+  .frac{margin:0 1px}
+  .frac>span{padding:0 1px}
+  .tag{font-size:6px;padding:0 2px}
+  .regime{font-size:7.5px;padding-top:4px}
+  .kv{padding:2px 0}
+  .kv .k{font-size:8.5px}
+  .kv .v{font-size:9.5px}
+  .field{margin-bottom:4px}
+  .field label{font-size:7.5px;margin-bottom:2px}
+  .input-wrap input,.input-wrap select{height:20px;font-size:9.5px;padding:0 28px 0 6px}
+  .callout{font-size:8.5px;padding:5px 7px}
+  .eps-grid div{font-size:8.5px;padding:1px 0}
+  .card{break-inside:avoid;page-break-inside:avoid}
+}
+
+</style>
+<style id="chart-style"></style>
+<style>
+.work{grid-template-columns:minmax(0,1fr) 404px}
+.views{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.viewbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none}
+.viewbar .sp{flex:1}
+.viewbar .note{font-size:10.5px;color:#8a939d}
+.chips{display:inline-flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-size:12px;font-weight:600;border:1px solid #d5d9de;background:#fff;color:var(--navy);
+  border-radius:6px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--navy)}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.viewbar.diagrams .chips{display:inline-flex}
+.viewbar.tables .chips{display:none}
+
+.views-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto;padding-right:2px}
+.views-body.multi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.diag{display:none;flex-direction:column;min-width:0}
+.diag.on{display:flex}
+.views-body.multi .diag .chart-wrap{flex:none;aspect-ratio:1000 / 790}
+.views-body.single .diag{flex:1;min-height:0}
+.views-body.single .diag .chart-wrap{flex:1;min-height:0}
+.diag .chart-card{padding:6px 6px 0;flex:1;min-height:0}
+.diag .chart-meta{text-align:left;padding:4px 6px 5px}
+.empty{display:none;align-items:center;justify-content:center;text-align:center;padding:28px;color:var(--muted);
+  font-size:13px;flex:1}
+.empty b{color:var(--navy)}
+.views-body.single .empty.on{display:flex}
+
+/* tables */
+.table-card{display:none;flex-direction:column;gap:8px;padding:10px 12px 10px;flex:1;min-height:0}
+.table-card.on{display:flex}
+/* superheated table is only 5 columns: shrink the whole card to its content */
+.table-card.sh-mode{align-self:flex-start;width:fit-content;max-width:100%}
+.table-card.sh-mode .table-head{flex-direction:column;align-items:flex-start;gap:6px}
+.table-card.sh-mode .grid-scroll{flex:1 1 auto;min-height:0;align-self:stretch}
+.table-card.sh-mode .tnote{max-width:32em}
+.table-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:none}
+.table-head .tinfo{font-size:11px;color:var(--muted)}
+.table-head .tinfo b{color:var(--navy);font-weight:600}
+.table-head select{font:inherit;font-size:12px;height:30px;border:1px solid #d5d9de;border-radius:6px;background:#fff;
+  color:var(--navy);padding:0 8px}
+.grid-scroll{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+table.st{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.st thead{position:sticky;top:0;z-index:2}
+table.st th{background:#f7f8fa;color:var(--muted);font-size:10px;font-weight:600;
+  letter-spacing:.03em;padding:5px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+table.st th.grp{text-align:center;border-left:1px solid var(--line)}
+table.st th.f{text-transform:none;font-size:10.5px;letter-spacing:0;color:#3d5175}
+table.st th.f:first-child,table.st th.grp:first-child{border-left:0}
+table.st td{padding:4px 8px;text-align:right;border-bottom:1px solid #f1f3f5;white-space:nowrap;color:var(--navy)}
+table.st td.tcol{font-weight:600}
+table.st.compact{width:auto}
+table.st.compact th,table.st.compact td{padding-left:16px;padding-right:16px}
+table.st.compact th:first-child,table.st.compact td:first-child{padding-left:12px}
+table.st tr:last-child td{border-bottom:0}
+.tnote{font-size:10.5px;color:#8a939d;flex:none}
+
+/* solver panel */
+.panel .h3 .lnk{text-transform:none;letter-spacing:0}
+.pair-row{margin-bottom:8px}
+.field input[readonly]{background:#f7f8fa;color:var(--muted)}
+.field .unit{pointer-events:none}
+.regime.err{color:#b42318}
+.kv .v small{margin-left:4px}
+.kv.minor{border-top:1px solid var(--line);margin-top:2px;padding-top:5px}
+.kv.minor .k{color:#8a939d}
+.kv.minor .v{color:#3d5175}
+.res-note{font-size:10px;color:#9aa3ad;padding-top:5px;line-height:1.45}
+.kv[hidden]{display:none}
+
+/* one-page landscape print: charts + solver, or 15-row table snippet + solver */
+@media print{
+  html,body{height:auto!important;overflow:visible!important}
+  body{display:block!important;font-size:9px}
+  .header-actions,.viewbar,#btn-png,#btn-print,.lnk,.empty,.tnote,#table-seg,#sh-pick,.pair-row,.reg-note{display:none!important}
+  .site-header .header-inner{padding:0 0 5px;gap:12px}
+  .page-title{font-size:18px}
+  .logo{height:28px}
+  .app{margin:0;padding:0;display:block}
+  .work{display:flex!important;gap:10px;align-items:flex-start}
+  .views{flex:1 1 auto;min-width:0;display:block}
+  .views-body{display:block!important;overflow:visible!important;padding:0!important;height:auto!important;gap:6px!important}
+  .panel{flex:0 0 2.55in;width:2.55in;display:flex!important;flex-direction:column;gap:6px;overflow:visible!important;padding:0!important}
+  .panel>.card{padding:6px 8px;margin:0;break-inside:avoid}
+  .h3{font-size:8px;margin-bottom:4px}
+  .field{margin-bottom:3px}
+  .field label{font-size:7px;margin-bottom:1px}
+  .input-wrap input{height:20px;font-size:9px;padding:0 28px 0 6px}
+  .kv{padding:2px 0}
+  .kv .k{font-size:8px}
+  .kv .v{font-size:9.5px}
+  .regime{font-size:7.5px;padding-top:4px}
+  .card{box-shadow:none;break-inside:avoid}
+  .print-hide{display:none!important}
+
+  /* diagrams */
+  .diag{display:none}
+  .diag.on{display:flex;flex-direction:column}
+  .diag .chart-card{padding:0;border:0;flex:none!important}
+  .chart-wrap{flex:none!important;aspect-ratio:1000/790;width:100%}
+  .chart-wrap svg{width:100%!important;height:100%!important;max-width:100%!important;margin:0!important}
+  .chart-meta{font-size:7px;padding:1px 2px;text-align:left}
+
+  body[data-print="charts1"] .views-body{display:block!important}
+  body[data-print="charts1"] .diag.on{flex:none;width:100%}
+
+  body[data-print="charts2"] .work,body[data-print="charts3"] .work{flex-direction:column;gap:6px}
+  body[data-print="charts2"] .views,body[data-print="charts3"] .views{width:100%}
+  body[data-print="charts2"] .views-body{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:start}
+  body[data-print="charts3"] .views-body{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;align-items:start}
+  body[data-print="charts2"] .diag.on,body[data-print="charts3"] .diag.on{display:flex;min-width:0}
+  body[data-print="charts2"] .panel,body[data-print="charts3"] .panel{width:100%;flex:none;flex-direction:row;align-items:flex-start;gap:10px}
+  body[data-print="charts2"] .panel>.card,body[data-print="charts3"] .panel>.card{flex:1}
+
+  /* tables */
+  body[data-print="tables"] .table-card{display:flex!important;flex:1;min-height:0;border:0;padding:0;gap:4px}
+  body[data-print="tables"] .table-head{display:block}
+  body[data-print="tables"] .table-head .tinfo{font-size:7.5px;display:block;margin-bottom:3px}
+  body[data-print="tables"] .grid-scroll{flex:none!important;overflow:visible!important;border:1px solid #d5d9de;border-radius:4px}
+  body[data-print="tables"] table.st{font-size:8px}
+  body[data-print="tables"] table.st th{font-size:6.5px;padding:3px 4px}
+  body[data-print="tables"] table.st td{padding:2.5px 4px}
+}
+@media screen and (max-width:1180px){
+  .work{grid-template-columns:minmax(0,1fr)}
+  .views-body{overflow:visible}
+  .views-body.single .diag .chart-wrap,.views-body.single .diag{flex:none}
+  .views-body.single .diag .chart-wrap,.views-body.multi .diag .chart-wrap{aspect-ratio:1000 / 790}
+  .views-body.multi{grid-template-columns:minmax(0,1fr)}
+  .grid-scroll{max-height:70vh}
+}
+@media screen and (max-width:700px){
+  .views-body.multi{grid-template-columns:minmax(0,1fr)}
+  .viewbar .note{display:none}
+  table.st{font-size:11.5px}
+  table.st th,table.st td{padding:4px 6px}
+  table.st.compact th,table.st.compact td{padding-left:9px;padding-right:9px}
+}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <img class="logo" src="data:image/png;base64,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" alt="Mechanical PE Exam Prep">
+    <h1 class="page-title">Steam Tables &amp; Diagrams</h1>
+    <div class="header-actions">
+      <div class="segmented sm" id="unit-seg" aria-label="Unit system">
+        <button type="button" data-unit="IP" class="active">I-P</button><button type="button" data-unit="SI">SI</button>
+      </div>
+      <button class="btn ghost" id="btn-print">Print</button>
+      <button class="btn ghost" id="btn-png">Export PNG</button>
+      <a class="btn primary" href="https://mechanicalpeexamprep.com/courses/">Explore MPEP courses</a>
+    </div>
+  </div>
+</header>
+
+<div class="app">
+  <div class="work">
+    <div class="views">
+      <div class="viewbar diagrams" id="viewbar">
+        <div class="segmented" id="view-seg" aria-label="View">
+          <button type="button" data-view="tables">Tables</button><button type="button" data-view="diagrams" class="active">Diagrams</button>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Diagrams shown">
+          <button type="button" class="chip" data-chart="ts" aria-pressed="true">T&ndash;s</button>
+          <button type="button" class="chip" data-chart="ph" aria-pressed="false">P&ndash;h</button>
+          <button type="button" class="chip" data-chart="hs" aria-pressed="false">h&ndash;s (Mollier)</button>
+        </div>
+        <span class="sp"></span>
+        <span class="note" id="view-note">The state from the solver is marked on each active diagram.</span>
+      </div>
+
+      <div class="views-body single" id="views-body">
+        <div class="card table-card" id="table-card">
+          <div class="table-head">
+            <div class="segmented sm" id="table-seg">
+              <button type="button" data-table="satT" class="active">Saturated (T)</button><button type="button" data-table="satP">Saturated (P)</button><button type="button" data-table="sh">Superheated</button>
+            </div>
+            <span id="sh-pick" style="display:none"><label for="sh-p" class="tinfo" style="margin-right:4px">Pressure</label><select id="sh-p"></select></span>
+            <span class="tinfo" id="table-info"></span>
+          </div>
+          <div class="grid-scroll"><table class="st" id="steam-table"></table></div>
+          <div class="tnote" id="table-note">IAPWS-IF97 properties. Pressures are absolute.</div>
+        </div>
+
+        <div class="card diag" id="diag-ts">
+          <div class="chart-card">
+            <div class="chart-wrap"><svg id="chart-ts"></svg><div class="tip" id="tip-ts"></div></div>
+            <div class="chart-meta" id="meta-ts"></div>
+          </div>
+        </div>
+        <div class="card diag" id="diag-ph">
+          <div class="chart-card">
+            <div class="chart-wrap"><svg id="chart-ph"></svg><div class="tip" id="tip-ph"></div></div>
+            <div class="chart-meta" id="meta-ph"></div>
+          </div>
+        </div>
+        <div class="card diag" id="diag-hs">
+          <div class="chart-card">
+            <div class="chart-wrap"><svg id="chart-hs"></svg><div class="tip" id="tip-hs"></div></div>
+            <div class="chart-meta" id="meta-hs"></div>
+          </div>
+        </div>
+
+        <div class="card empty" id="empty">
+          <div><b>No diagram selected.</b><br>Turn on T&ndash;s, P&ndash;h, or h&ndash;s (Mollier) above.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="card">
+        <div class="h3">Enter two properties <button class="lnk" id="example" type="button">example</button></div>
+        <div class="pair-row">
+          <div class="segmented sm" id="pair-seg">
+            <button type="button" data-pair="PT" class="active">P + T</button><button type="button" data-pair="PH">P + h</button><button type="button" data-pair="PS">P + s</button><button type="button" data-pair="PX">P + x</button><button type="button" data-pair="TX">T + x</button>
+          </div>
+        </div>
+        <div class="field" id="f-p"><label for="in-p">Pressure <span class="opt">absolute</span></label>
+          <div class="input-wrap"><input id="in-p" inputmode="decimal" placeholder="—" autocomplete="off"><span class="unit" id="u-p">psia</span></div></div>
+        <div class="field" id="f-t"><label for="in-t">Temperature</label>
+          <div class="input-wrap"><input id="in-t" inputmode="decimal" placeholder="—" autocomplete="off"><span class="unit" id="u-t">&deg;F</span></div></div>
+        <div class="field" id="f-h"><label for="in-h">Enthalpy</label>
+          <div class="input-wrap"><input id="in-h" inputmode="decimal" placeholder="—" autocomplete="off"><span class="unit" id="u-h">Btu/lb</span></div></div>
+        <div class="field" id="f-s"><label for="in-s">Entropy</label>
+          <div class="input-wrap"><input id="in-s" inputmode="decimal" placeholder="—" autocomplete="off"><span class="unit" id="u-s">Btu/lb&middot;&deg;R</span></div></div>
+        <div class="field" id="f-x"><label for="in-x">Quality x <span class="opt">0 &ndash; 1</span></label>
+          <div class="input-wrap"><input id="in-x" inputmode="decimal" placeholder="—" autocomplete="off"><span class="unit">x</span></div></div>
+      </div>
+
+      <div class="card">
+        <div class="h3">State</div>
+        <div class="kv ro" id="row-region"><span class="k">Region</span><span class="v" id="o-region">&mdash;</span></div>
+        <div class="kv ro" id="row-temp"><span class="k">Temperature</span><span class="v" id="o-temp">&mdash;</span></div>
+        <div class="kv ro" id="row-press"><span class="k">Pressure</span><span class="v" id="o-press">&mdash;</span></div>
+        <div class="kv" id="row-qual" hidden><span class="k">Quality</span><span class="v" id="o-qual">&mdash;</span></div>
+        <div class="kv ro" id="row-h"><span class="k">Enthalpy</span><span class="v" id="o-h">&mdash;</span></div>
+        <div class="kv ro" id="row-s"><span class="k">Entropy</span><span class="v" id="o-s">&mdash;</span></div>
+        <div class="kv ro minor" id="row-v"><span class="k">Specific volume</span><span class="v" id="o-v">&mdash;</span></div>
+        <div class="kv ro minor" id="row-u"><span class="k">Internal energy</span><span class="v" id="o-u">&mdash;</span></div>
+        <div class="regime" id="regime">Enter two properties to solve the state.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="tools">
+  <div class="tools-inner">
+    <!-- Link only live tools; add each one as it ships. -->
+    <span class="lbl">More free tools</span>
+    <a href="https://mechanicalpeexamprep.com/psychrometrics/">Psychrometric Chart</a><span class="sep">·</span>
+    <a href="https://mechanicalpeexamprep.com/moody-diagram/">Moody Diagram</a><span class="sep">·</span>
+    <span class="cur">Steam Tables</span>
+  </div>
+</footer>
+
+<script>
+/* Steam properties — IAPWS-IF97 (regions 1, 2, 4) in SI units:
+   T [K], P [MPa], v [m3/kg], u/h [kJ/kg], s [kJ/kg.K].
+   Tool domain is capped at 2000 psia (13.7895 MPa) and 1472 F (1073.15 K),
+   which keeps every state inside regions 1, 2 and 4. */
+(function (root) {
+  "use strict";
+
+  var R = 0.461526;
+  var T_MIN = 273.15;            // 32 F
+  var T_MAX = 1073.15;           // 1472.27 F (region 2 upper limit)
+  var P_MIN = 0.000611657;       // MPa, triple point
+  var P_MAX = 13.7895146;        // MPa, 2000 psia
+  var TCRIT = 647.096;
+  var T_SAT_MAX = 623.15;        // upper T where sat liquid/vapour are region 1 / 2
+
+  /* region 1 */
+  var R1N = [0.14632971213167, -0.84548187169114, -3.756360367204,
+    3.3855169168385, -0.95791963387872, 0.15772038513228,
+    -0.016616417199501, 0.00081214629983568, 0.00028319080123804,
+    -0.00060706301565874, -0.018990068218419, -0.032529748770505,
+    -0.021841717175414, -5.283835796993e-05, -0.00047184321073267,
+    -0.00030001780793026, 4.7661393906987e-05, -4.4141845330846e-06,
+    -7.2694996297594e-16, -3.1679644845054e-05, -2.8270797985312e-06,
+    -8.5205128120103e-10, -2.2425281908e-06, -6.5171222895601e-07,
+    -1.4341729937924e-13, -4.0516996860117e-07, -1.2734301741641e-09,
+    -1.7424871230634e-10, -6.8762131295531e-19, 1.4478307828521e-20,
+    2.6335781662795e-23, -1.1947622640071e-23, 1.8228094581404e-24,
+    -9.3537087292458e-26];
+  var R1I = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3,
+    4, 4, 4, 5, 8, 8, 21, 23, 29, 30, 31, 32];
+  var R1J = [-2, -1, 0, 1, 2, 3, 4, 5, -9, -7, -1, 0, 1, 3, -3, 0, 1, 3, 17,
+    -4, 0, 6, -5, -2, 10, -8, -11, -6, -29, -31, -38, -39, -40, -41];
+
+  /* region 2 residual + ideal */
+  var R2N = [-0.0017731742473213, -0.017834862292358, -0.045996013696365,
+    -0.057581259083432, -0.05032527872793, -3.3032641670203e-05,
+    -0.00018948987516315, -0.0039392777243355, -0.043797295650573,
+    -2.6674547914087e-05, 2.0481737692309e-08, 4.3870667284435e-07,
+    -3.227767723857e-05, -0.0015033924542148, -0.040668253562649,
+    -7.8847309559367e-10, 1.2790717852285e-08, 4.8225372718507e-07,
+    2.2922076337661e-06, -1.6714766451061e-11, -0.0021171472321355,
+    -23.895741934104, -5.905956432427e-18, -1.2621808899101e-06,
+    -0.038946842435739, 1.1256211360459e-11, -8.2311340897998,
+    1.9809712802088e-08, 1.0406965210174e-19, -1.0234747095929e-13,
+    -1.0018179379511e-09, -8.0882908646985e-11, 0.10693031879409,
+    -0.33662250574171, 8.9185845355421e-25, 3.0629316876232e-13,
+    -4.2002467698208e-06, -5.9056029685639e-26, 3.7826947613457e-06,
+    -1.2768608934681e-15, 7.3087610595061e-29, 5.5414715350778e-17,
+    -9.436970724121e-07];
+  var R2I = [1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 5, 6, 6, 6,
+    7, 7, 7, 8, 8, 9, 10, 10, 10, 16, 16, 18, 20, 20, 20, 21, 22, 23, 24, 24, 24];
+  var R2J = [0, 1, 2, 3, 6, 1, 2, 4, 7, 36, 0, 1, 3, 6, 35, 1, 2, 3, 7, 3, 16,
+    35, 0, 11, 25, 8, 36, 13, 4, 10, 14, 29, 50, 57, 20, 35, 48, 21, 53, 39,
+    26, 40, 58];
+  var NO = [-9.6927686500217, 10.086655968018, -0.005608791128302,
+    0.071452738081455, -0.40710498223928, 1.4240819171444, -4.383951131945,
+    -0.28408632460772, 0.021268463753307];
+  var JO = [0, 1, -5, -4, -3, -2, -1, 2, 3];
+
+  /* saturation (region 4) */
+  var SN = [0, 0.11670521452767e4, -0.72421316703206e6, -0.17073846940092e2,
+    0.12020824702470e5, -0.32325550322333e7, 0.14915108613530e2,
+    -0.48232657361591e4, 0.40511340542057e6, -0.23855557567849,
+    0.65017534844798e3];
+
+  function psatT(T) {
+    var tita = T + SN[9] / (T - SN[10]);
+    var A = tita * tita + SN[1] * tita + SN[2];
+    var B = SN[3] * tita * tita + SN[4] * tita + SN[5];
+    var C = SN[6] * tita * tita + SN[7] * tita + SN[8];
+    var q = 2 * C / (-B + Math.sqrt(B * B - 4 * A * C));
+    return q * q * q * q;
+  }
+
+  function tsatP(P) {
+    var beta = Math.sqrt(Math.sqrt(P));
+    var E = beta * beta + SN[3] * beta + SN[6];
+    var F = SN[1] * beta * beta + SN[4] * beta + SN[7];
+    var G = SN[2] * beta * beta + SN[5] * beta + SN[8];
+    var D = 2 * G / (-F - Math.sqrt(F * F - 4 * E * G));
+    return (SN[10] + D - Math.sqrt((SN[10] + D) * (SN[10] + D) - 4 * (SN[9] + SN[10] * D))) / 2;
+  }
+
+  /* forward equations */
+  function reg1(T, P) {
+    var Tr = 1386 / T, Pr = P / 16.53;
+    var a = 7.1 - Pr, b = Tr - 1.222;
+    var g = 0, gp = 0, gt = 0, i, I, J, n, pa, pb;
+    for (i = 0; i < 34; i++) {
+      n = R1N[i]; I = R1I[i]; J = R1J[i];
+      pa = Math.pow(a, I); pb = Math.pow(b, J);
+      g += n * pa * pb;
+      if (I) gp += -n * I * Math.pow(a, I - 1) * pb;
+      if (J) gt += n * J * pa * Math.pow(b, J - 1);
+    }
+    var v = Pr * gp * R * T / P / 1000;
+    var h = Tr * gt * R * T;
+    var s = R * (Tr * gt - g);
+    return { v: v, h: h, s: s, u: h - 1000 * P * v, region: 1 };
+  }
+
+  function reg2(T, P) {
+    var Tr = 540 / T, Pr = P;
+    var go = Math.log(Pr), got = 0, gott = 0, gop = 1 / Pr, i, J;
+    for (i = 0; i < 9; i++) {
+      go += NO[i] * Math.pow(Tr, JO[i]);
+      if (JO[i]) got += NO[i] * JO[i] * Math.pow(Tr, JO[i] - 1);
+      if (JO[i] - 1) gott += NO[i] * JO[i] * (JO[i] - 1) * Math.pow(Tr, JO[i] - 2);
+    }
+    var gr = 0, grp = 0, grt = 0, I, n, pa, b = Tr - 0.5, pb;
+    for (i = 0; i < 43; i++) {
+      n = R2N[i]; I = R2I[i]; J = R2J[i];
+      pa = Math.pow(Pr, I); pb = Math.pow(b, J);
+      gr += n * pa * pb;
+      if (I) grp += n * I * Math.pow(Pr, I - 1) * pb;
+      if (J) grt += n * J * pa * Math.pow(b, J - 1);
+    }
+    var v = Pr * (gop + grp) * R * T / P / 1000;
+    var h = Tr * (got + grt) * R * T;
+    var s = R * (Tr * (got + grt) - (go + gr));
+    return { v: v, h: h, s: s, u: h - 1000 * P * v, region: 2 };
+  }
+
+  /* Saturation dome top (623.15 K -> critical point), IAPWS-95 via CoolProp,
+     for drawing only: tool inputs stop at 2000 psia (sat T 635.85 F = 608.8 K,
+     below T_SAT_MAX), so regions 1/2/4 cover every solved state and this table
+     just closes the dome at the critical point on the charts.
+     Rows: T, P, vf, vg, hf, hg, sf, sg. */
+  var SAT_TOP = [
+    [623.15, 16.529415, 0.00174002, 0.00880238, 1670.89, 2563.637, 3.778366, 5.211002],
+    [625, 16.908269, 0.00176339, 0.00845378, 1686.27, 2550.716, 3.801947, 5.185061],
+    [628, 17.538117, 0.00180559, 0.00789611, 1712.375, 2527.861, 3.84182, 5.140365],
+    [631, 18.187774, 0.00185465, 0.00734428, 1740.271, 2502.144, 3.884246, 5.091651],
+    [634, 18.858077, 0.00191312, 0.00679262, 1770.511, 2472.705, 3.930059, 5.037621],
+    [637, 19.550065, 0.0019849, 0.00623198, 1803.893, 2438.097, 3.980465, 4.976075],
+    [639, 20.024135, 0.00204323, 0.00584535, 1828.51, 2410.872, 4.017553, 4.928916],
+    [641, 20.509103, 0.00211411, 0.00543788, 1855.882, 2378.589, 4.058745, 4.874201],
+    [642.5, 20.88048, 0.00218059, 0.00510787, 1879.299, 2349.259, 4.093992, 4.825447],
+    [643.5, 21.131935, 0.00223595, 0.00486821, 1897.263, 2325.901, 4.121067, 4.78717],
+    [644.5, 21.386623, 0.00230716, 0.00460279, 1918.507, 2297.768, 4.153155, 4.741613],
+    [645.5, 21.644632, 0.00240888, 0.00429287, 1945.765, 2261.582, 4.194472, 4.683732],
+    [646.2, 21.827271, 0.0025178, 0.00402324, 1971.85, 2226.899, 4.234163, 4.628854],
+    [646.6, 21.932461, 0.0026115, 0.00382348, 1992.372, 2199.12, 4.265495, 4.585242],
+    [646.9, 22.011831, 0.00272729, 0.00360724, 2015.842, 2166.919, 4.301456, 4.534996],
+    [647.03, 22.046393, 0.00283153, 0.00344004, 2035.591, 2140.472, 4.331833, 4.49393],
+    [647.075, 22.058391, 0.0029195, 0.0033186, 2051.559, 2120.485, 4.356457, 4.462977],
+    [647.096, 22.063866, 0.00307022, 0.00314191, 2078.119, 2090.519, 4.397478, 4.416641]
+  ];
+
+  /* saturation at T (region 1 liquid, region 2 vapour); valid T_MIN..T_SAT_MAX */
+  function satT(T) {
+    var P = psatT(T);
+    var l = reg1(T, P), vg = reg2(T, P);
+    return satProps(T, P, l, vg);
+  }
+  function satP(P) {
+    var T = tsatP(P);
+    var l = reg1(T, P), vg = reg2(T, P);
+    return satProps(T, P, l, vg);
+  }
+  function satProps(T, P, l, vg) {
+    return {
+      T: T, P: P, region: 4,
+      vf: l.v, vg: vg.v, vfg: vg.v - l.v,
+      uf: l.u, ug: vg.u, ufg: vg.u - l.u,
+      hf: l.h, hg: vg.h, hfg: vg.h - l.h,
+      sf: l.s, sg: vg.s, sfg: vg.s - l.s
+    };
+  }
+
+  function mix(sp, x) {
+    x = Math.max(0, Math.min(1, x));
+    var v = sp.vf + x * sp.vfg;
+    var h = sp.hf + x * sp.hfg;
+    return {
+      P: sp.P, T: sp.T, region: 4, x: x,
+      v: v, u: h - 1000 * sp.P * v, h: h, s: sp.sf + x * sp.sfg
+    };
+  }
+
+  function bisect(f, lo, hi, tol) {
+    tol = tol || 1e-7;
+    var flo = f(lo), fhi = f(hi), mid, fm;
+    if (!isFinite(flo) || !isFinite(fhi) || flo * fhi > 0) return NaN;
+    for (var i = 0; i < 80; i++) {
+      mid = 0.5 * (lo + hi);
+      fm = f(mid);
+      if (Math.abs(fm) < tol || (hi - lo) < 1e-9) return mid;
+      if (flo * fm <= 0) { hi = mid; fhi = fm; } else { lo = mid; flo = fm; }
+    }
+    return mid;
+  }
+
+  /* ---- solvers.  P in MPa, T in K, h/s in kJ/kg(.K), x 0..1 ---- */
+
+  function statePT(P, T) {
+    if (!(P >= P_MIN && P <= P_MAX)) return { err: "P" };
+    if (!(T >= T_MIN && T <= T_MAX)) return { err: "T" };
+    var Ts = tsatP(P);
+    var r, st;
+    if (T < Ts - 1e-4) {
+      r = reg1(T, P);
+      st = { P: P, T: T, v: r.v, u: r.u, h: r.h, s: r.s, x: null, phase: "liquid", Tsat: Ts };
+    } else if (T > Ts + 1e-4) {
+      r = reg2(T, P);
+      st = { P: P, T: T, v: r.v, u: r.u, h: r.h, s: r.s, x: null, phase: "vapor", Tsat: Ts };
+    } else {
+      st = { P: P, T: Ts, Tsat: Ts, phase: "sat" };
+    }
+    return st;
+  }
+
+  function statePH(P, h) {
+    if (!(P >= P_MIN && P <= P_MAX)) return { err: "P" };
+    if (!isFinite(h)) return { err: "h" };
+    var Ts = tsatP(P), sp = satProps(P ? Ts : Ts, P, reg1(Ts, P), reg2(Ts, P));
+    if (h < sp.hf) {
+      var hmin = reg1(T_MIN, P).h;
+      if (h < hmin) return { err: "hlow" };
+      var T = bisect(function (t) { return reg1(t, P).h - h; }, T_MIN, Ts);
+      var r = reg1(T, P);
+      return { P: P, T: T, v: r.v, u: r.u, h: r.h, s: r.s, x: null, phase: "liquid", Tsat: Ts, Tin: true };
+    }
+    if (h > sp.hg) {
+      var hmax = reg2(T_MAX, P).h;
+      if (h > hmax) return { err: "hhigh" };
+      var T2 = bisect(function (t) { return reg2(t, P).h - h; }, Ts, T_MAX);
+      var r2 = reg2(T2, P);
+      return { P: P, T: T2, v: r2.v, u: r2.u, h: r2.h, s: r2.s, x: null, phase: "vapor", Tsat: Ts };
+    }
+    return mix(sp, (h - sp.hf) / sp.hfg);
+  }
+
+  function statePS(P, s) {
+    if (!(P >= P_MIN && P <= P_MAX)) return { err: "P" };
+    if (!isFinite(s)) return { err: "s" };
+    var Ts = tsatP(P), sp = satProps(Ts, P, reg1(Ts, P), reg2(Ts, P));
+    if (s < sp.sf) {
+      var smin = reg1(T_MIN, P).s;
+      if (s < smin) return { err: "slow" };
+      var T = bisect(function (t) { return reg1(t, P).s - s; }, T_MIN, Ts);
+      var r = reg1(T, P);
+      return { P: P, T: T, v: r.v, u: r.u, h: r.h, s: r.s, x: null, phase: "liquid", Tsat: Ts };
+    }
+    if (s > sp.sg) {
+      var smax = reg2(T_MAX, P).s;
+      if (s > smax) return { err: "shigh" };
+      var T2 = bisect(function (t) { return reg2(t, P).s - s; }, Ts, T_MAX);
+      var r2 = reg2(T2, P);
+      return { P: P, T: T2, v: r2.v, u: r2.u, h: r2.h, s: r2.s, x: null, phase: "vapor", Tsat: Ts };
+    }
+    return mix(sp, (s - sp.sf) / sp.sfg);
+  }
+
+  function statePX(P, x) {
+    if (!(P >= P_MIN && P <= P_MAX)) return { err: "P" };
+    if (!(x >= 0 && x <= 1)) return { err: "x" };
+    var Ts = tsatP(P);
+    if (Ts > T_SAT_MAX + 1e-9) return { err: "P" };
+    return mix(satProps(Ts, P, reg1(Ts, P), reg2(Ts, P)), x);
+  }
+
+  function stateTX(T, x) {
+    if (!(T >= T_MIN && T <= T_SAT_MAX)) return { err: "T" };
+    if (!(x >= 0 && x <= 1)) return { err: "x" };
+    var P = psatT(T);
+    if (P > P_MAX) return { err: "T" };
+    return mix(satProps(T, P, reg1(T, P), reg2(T, P)), x);
+  }
+
+  var Steam = {
+    R: R, T_MIN: T_MIN, T_MAX: T_MAX, P_MIN: P_MIN, P_MAX: P_MAX,
+    TCRIT: TCRIT, T_SAT_MAX: T_SAT_MAX, T_TRIPLE: 273.16, SAT_TOP: SAT_TOP,
+    psatT: psatT, tsatP: tsatP, reg1: reg1, reg2: reg2,
+    satT: satT, satP: satP,
+    statePT: statePT, statePH: statePH, statePS: statePS,
+    statePX: statePX, stateTX: stateTX
+  };
+
+  /* ------- unit helpers (I-P display <-> SI engine) ------- */
+  var PSI = 0.006894757293168;      // MPa per psi
+  var IP = {
+    P: function (psia) { return psia * PSI; },
+    Pout: function (MPa) { return MPa / PSI; },
+    T: function (F) { return (F + 459.67) * 5 / 9; },
+    Tout: function (K) { return K * 9 / 5 - 459.67; },
+    vout: function (v) { return v * 16.01846337; },
+    hout: function (h) { return h / 2.326; },
+    sout: function (s) { return s / 4.1868; }
+  };
+  var SI = {
+    P: function (MPa) { return MPa; },
+    Pout: function (MPa) { return MPa; },
+    T: function (C) { return C + 273.15; },
+    Tout: function (K) { return K - 273.15; },
+    vout: function (v) { return v; },
+    hout: function (h) { return h; },
+    sout: function (s) { return s; }
+  };
+  Steam.IP = IP; Steam.SI = SI;
+
+  /* ------- selftest ------- */
+  function selftest() {
+    var lines = [], ok = 0, bad = 0;
+    function chk(name, got, want, tol) {
+      var pass = isFinite(got) && Math.abs(got - want) <= tol;
+      if (pass) ok++; else bad++;
+      lines.push((pass ? "PASS " : "FAIL ") + name + "  got " + got + "  want " + want);
+    }
+    function chkT(name, got, want, tol) { chk(name, got, want, tol); }
+    // IF97 official verification values (SI)
+    var r = reg1(300, 3);
+    chk("R1 v 300K 3MPa", r.v, 0.00100215168, 1e-10);
+    chk("R1 h 300K 3MPa", r.h, 115.331273, 1e-5);
+    chk("R1 s 300K 3MPa", r.s, 0.392294792, 1e-7);
+    r = reg1(300, 80);
+    chk("R1 v 300K 80MPa", r.v, 0.000971180894, 1e-10);
+    chk("R1 h 300K 80MPa", r.h, 184.142828, 1e-5);
+    r = reg1(500, 3);
+    chk("R1 h 500K 3MPa", r.h, 975.542239, 1e-5);
+    chk("R1 s 500K 3MPa", r.s, 2.58041912, 1e-7);
+    r = reg2(300, 0.0035);
+    chk("R2 v 300K 0.0035MPa", r.v, 39.4913866, 1e-5);
+    chk("R2 h 300K 0.0035MPa", r.h, 2549.91145, 1e-4);
+    chk("R2 s 300K 0.0035MPa", r.s, 8.52238967, 1e-6);
+    r = reg2(700, 0.0035);
+    chk("R2 h 700K 0.0035MPa", r.h, 3335.68375, 1e-4);
+    chk("R2 s 700K 0.0035MPa", r.s, 10.1749996, 1e-6);
+    r = reg2(700, 30);
+    chk("R2 v 700K 30MPa", r.v, 0.00542946619, 1e-9);
+    chk("R2 h 700K 30MPa", r.h, 2631.49474, 1e-4);
+    chk("R2 s 700K 30MPa", r.s, 5.17540298, 1e-6);
+    // saturation (IF97 official)
+    chk("psat 300K", psatT(300), 0.00353658941, 1e-10);
+    chk("psat 500K", psatT(500), 2.63889776, 1e-7);
+    chk("psat 600K", psatT(600), 12.3443146, 1e-6);
+    chk("tsat 0.1MPa", tsatP(0.1), 372.755919, 1e-5);
+    chk("tsat 1MPa", tsatP(1), 453.035632, 1e-5);
+    chk("tsat 10MPa", tsatP(10), 584.149488, 1e-5);
+    // I-P sanity (steam-table values from IF97)
+    var sp = satT(IP.T(212));   // handbook v2.1 row: 14.71 psia, 180.21, 1150.30, 0.3122, 1.7565
+    chk("Psat 212F psia", IP.Pout(sp.P), 14.71, 0.005);
+    chk("hf 212F Btu/lb", IP.hout(sp.hf), 180.21, 0.03);
+    chk("hg 212F Btu/lb", IP.hout(sp.hg), 1150.30, 0.05);
+    chk("sf 212F", IP.sout(sp.sf), 0.3122, 0.0003);
+    chk("sg 212F", IP.sout(sp.sg), 1.7565, 0.0005);
+    var st = statePT(IP.P(100), IP.T(400));
+    chk("P=100psia T=400F region", st.phase === "vapor" ? 1 : 0, 1, 0);
+    chk("P=100 T=400 v ft3/lb", IP.vout(st.v), 4.936, 0.01);
+    chk("P=100 T=400 h Btu/lb", IP.hout(st.h), 1227.8, 0.3);
+    chk("P=100 T=400 s", IP.sout(st.s), 1.6521, 0.001);
+    // solvers round-trip
+    var st2 = statePH(IP.P(100), st.h);
+    chk("solvePH 100psia h -> T F", IP.Tout(st2.T), 400, 0.05);
+    var st3 = statePS(IP.P(100), st.s);
+    chk("solvePS 100psia s -> T F", IP.Tout(st3.T), 400, 0.05);
+    var sp100 = satP(IP.P(100));
+    var stm = statePX(IP.P(100), 0.5);
+    chk("PX 100psia x=.5 h", IP.hout(stm.h), IP.hout(sp100.hf + 0.5 * sp100.hfg), 1e-6);
+    chk("PX 100psia x=.5 T F", IP.Tout(stm.T), IP.Tout(tsatP(IP.P(100))), 1e-6);
+    var st4 = stateTX(IP.T(300), 0.25);
+    var sp4 = satT(IP.T(300));
+    chk("TX 300F x=.25 h", IP.hout(st4.h), IP.hout(sp4.hf + 0.25 * sp4.hfg), 1e-6);
+    return { ok: ok, bad: bad, lines: lines };
+  }
+  Steam.selftest = selftest;
+
+  if (typeof module !== "undefined" && module.exports) module.exports = Steam;
+  root.Steam = Steam;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* Steam property diagrams: T-s, P-h, h-s (Mollier). All three are projections
+   of the same IAPWS-IF97 state. Curves are drawn in I-P or SI display units.
+   Fixed 1000 x 790 viewBox so print / PNG layout is predictable. */
+(function (root) {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var S = root.Steam;
+  var PSI = 0.006894757293168;
+  var W = 1000, H = 790, X0 = 66, X1 = 982, Y0 = 22, Y1 = 736;
+
+  var AX = {
+    IP: {
+      ts: { xmin: 0, xmax: 3, xstep: 0.25, ymin: 0, ymax: 1600, ystep: 50,
+            xlab: "Entropy, Btu/lb\u00b7\u00b0R", ylab: "Temperature, \u00b0F" },
+      ph: { xmin: 0, xmax: 2000, xstep: 100, plo: 0.05, phi: 5000,
+            pticks: [0.1, 0.2, 0.4, 0.6, 0.8, 1, 2, 4, 6, 8, 10, 20, 40, 60, 80,
+              100, 200, 400, 600, 800, 1000, 2000, 4000],
+            xlab: "Enthalpy, Btu/lb", ylab: "Pressure, psia" },
+      hs: { xmin: 0, xmax: 3, xstep: 0.5, ymin: 0, ymax: 2000, ystep: 200,
+            xlab: "Entropy, Btu/lb\u00b7\u00b0R", ylab: "Enthalpy, Btu/lb" }
+    },
+    SI: {
+      ts: { xmin: 0, xmax: 12.6, xstep: 1, ymin: 0, ymax: 900, ystep: 50,
+            xlab: "Entropy, kJ/kg\u00b7K", ylab: "Temperature, \u00b0C" },
+      ph: { xmin: 0, xmax: 4700, xstep: 250, plo: 0.0003, phi: 35,
+            pticks: [0.001, 0.002, 0.004, 0.006, 0.008, 0.01, 0.02, 0.04, 0.06, 0.08,
+              0.1, 0.2, 0.4, 0.6, 0.8, 1, 2, 4, 6, 8, 10, 20],
+            xlab: "Enthalpy, kJ/kg", ylab: "Pressure, MPa" },
+      hs: { xmin: 0, xmax: 12.6, xstep: 2, ymin: 0, ymax: 4700, ystep: 500,
+            xlab: "Entropy, kJ/kg\u00b7K", ylab: "Enthalpy, kJ/kg" }
+    }
+  };
+
+  /* constant-entropy families for the P-h chart, in display units */
+  var ISOS = {
+    IP: [0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4, 2.6, 2.8],
+    SI: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  };
+  /* pressure levels for the isentrope labels, cycled by index (display units) */
+  var ISN_LEVELS = { IP: [1000, 300, 100, 30, 8], SI: [7, 2, 0.7, 0.2, 0.05] };
+
+  /* isobar families, in display units */
+  var ISO = {
+    IP: [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000],
+    SI: [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10]
+  };
+  var ISO_LABELS = {
+    IP: [0.1, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000],
+    SI: [0.001, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10]
+  };
+  /* label temperatures (display units), cycled so adjacent isobar labels sit at
+     different heights and never overlap along the top of T-s / h-s */
+  var LAB_LEVELS = { IP: [1472, 1320, 1170], SI: [800, 715, 635] };
+
+  /* T-s auto window: dome-first default, steps up to keep the state in view.
+     Choices are round enough to keep the tick grid clean. */
+  var TSC = {
+    IP: { x: [2.5, 3.0], y: [800, 1000, 1200, 1400, 1600], xpad: 0.12, ypad: 40 },
+    SI: { x: [10.5, 12.6], y: [500, 600, 700, 800, 900], xpad: 0.5, ypad: 20 }
+  };
+  function tsWindow(unit, st) {
+    var c = TSC[unit], i, xmax = c.x[c.x.length - 1], ymax = c.y[c.y.length - 1];
+    if (!st || !isFinite(st.s) || !isFinite(st.T)) return { xmax: c.x[0], ymax: c.y[0] };
+    var ip = unit === "IP";
+    var sd = ip ? st.s / 4.1868 : st.s;
+    var td = ip ? st.T * 9 / 5 - 459.67 : st.T - 273.15;
+    for (i = 0; i < c.x.length; i++) if (sd + c.xpad <= c.x[i]) { xmax = c.x[i]; break; }
+    for (i = 0; i < c.y.length; i++) if (td + c.ypad <= c.y[i]) { ymax = c.y[i]; break; }
+    return { xmax: xmax, ymax: ymax };
+  }
+  /* isotherms, in display units */
+  var ISOT = {
+    IP: [100, 200, 300, 400, 500, 600, 700, 800, 1000, 1200, 1400],
+    SI: [50, 100, 150, 200, 250, 300, 350, 400, 500, 600, 700, 800]
+  };
+  var QLINES = [0.2, 0.4, 0.6, 0.8];
+
+  function conv(unit) {
+    var ip = unit === "IP";
+    return {
+      ip: ip,
+      Pout: ip ? function (m) { return m / PSI; } : function (m) { return m; },
+      Pin: ip ? function (p) { return p * PSI; } : function (p) { return p; },
+      Tout: ip ? function (k) { return k * 9 / 5 - 459.67; } : function (k) { return k - 273.15; },
+      Tin: ip ? function (t) { return (t + 459.67) * 5 / 9; } : function (t) { return t + 273.15; },
+      hout: ip ? function (h) { return h / 2.326; } : function (h) { return h; },
+      sout: ip ? function (s) { return s / 4.1868; } : function (s) { return s; }
+    };
+  }
+
+  function el(name, attrs) {
+    var e = document.createElementNS(NS, name), k;
+    for (k in attrs) if (attrs.hasOwnProperty(k)) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function txt(x, y, cls, str, anchor) {
+    var t = el("text", { x: x.toFixed(1), y: y.toFixed(1), class: cls });
+    if (anchor) t.setAttribute("text-anchor", anchor);
+    t.textContent = str;
+    return t;
+  }
+  function pathFrom(pts, cls) {
+    if (pts.length < 2) return null;
+    return el("path", {
+      d: "M" + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" L"),
+      class: cls
+    });
+  }
+  function fmtTick(v) {
+    if (Math.abs(v) >= 1000) return v.toLocaleString("en-US");
+    if (Math.abs(v) >= 1) return String(+v.toFixed(2));
+    return String(+v.toFixed(4));
+  }
+
+  /* saturation dome rows in SI, from the triple point to the critical point */
+  var DOME = null;
+  function dome() {
+    if (DOME) return DOME;
+    var rows = [], i, T, sp, top = S.SAT_TOP;
+    for (i = 0; i < 56; i++) {
+      T = S.T_TRIPLE + (S.T_SAT_MAX - S.T_TRIPLE) * i / 55;
+      sp = S.satT(T);
+      rows.push({ T: sp.T, P: sp.P, vf: sp.vf, vg: sp.vg, hf: sp.hf, hg: sp.hg,
+                  sf: sp.sf, sg: sp.sg, hfg: sp.hfg, sfg: sp.sfg });
+    }
+    for (i = 0; i < top.length; i++) {
+      var r = top[i];
+      rows.push({ T: r[0], P: r[1], vf: r[2], vg: r[3], hf: r[4], hg: r[5],
+                  sf: r[6], sg: r[7], hfg: r[5] - r[4], sfg: r[7] - r[6] });
+    }
+    DOME = rows;
+    return rows;
+  }
+
+  /* ------------------------------------------------------------------ axes */
+  function frame(svg, kind, unit, X, Y, logY, C, axOverride) {
+    var ax = axOverride || AX[unit][kind], t, v, y;
+    svg.appendChild(el("rect", { x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0,
+      fill: "#fff", stroke: "none" }));
+    for (v = ax.xmin; v <= ax.xmax + 1e-9; v += ax.xstep) {
+      var x = X(v);
+      svg.appendChild(el("line", { x1: x, y1: Y0, x2: x, y2: Y1, class: "gm" }));
+      svg.appendChild(txt(x, Y1 + 17, "t", fmtTick(v), "middle"));
+    }
+    if (logY) {
+      ax.pticks.forEach(function (p) {
+        y = Y(p);
+        svg.appendChild(el("line", { x1: X0, y1: y, x2: X1, y2: y, class: "gm" }));
+        svg.appendChild(txt(X0 - 9, y + 3.5, "tl", fmtTick(p), "end"));
+      });
+    } else {
+      for (v = ax.ymin; v <= ax.ymax + 1e-9; v += ax.ystep) {
+        y = Y(v);
+        svg.appendChild(el("line", { x1: X0, y1: y, x2: X1, y2: y, class: "gm" }));
+        svg.appendChild(txt(X0 - 9, y + 4, "t", fmtTick(v), "end"));
+      }
+    }
+    svg.appendChild(el("rect", { x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0,
+      fill: "none", class: "ax" }));
+    svg.appendChild(txt((X0 + X1) / 2, H - 12, "t", ax.xlab, "middle"));
+    t = el("text", { x: 16, y: (Y0 + Y1) / 2, class: "t", "text-anchor": "middle",
+      transform: "rotate(-90 16 " + ((Y0 + Y1) / 2) + ")" });
+    t.textContent = ax.ylab;
+    svg.appendChild(t);
+  }
+
+  function clipDef(svg, kind, unit) {
+    var id = "cl-" + kind + "-" + unit;
+    var d = el("defs", {});
+    var cp = el("clipPath", { id: id });
+    cp.appendChild(el("rect", { x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0 }));
+    d.appendChild(cp);
+    svg.appendChild(d);
+    return id;
+  }
+
+  function dot(g) {
+    g.appendChild(el("circle", { r: 10, fill: "#dd2743", opacity: ".14" }));
+    g.appendChild(el("circle", { r: 4.4, fill: "#dd2743", stroke: "#fff", "stroke-width": 1.6 }));
+  }
+
+  /* ---------------------------------------------------------------- T-s --- */
+  function buildTS(svg, unit, win) {
+    var C = conv(unit), ax = {}, k;
+    for (k in AX[unit].ts) ax[k] = AX[unit].ts[k];
+    if (win) { ax.xmax = win.xmax; ax.ymax = win.ymax; }
+    var i, P, pts;
+    function X(v) { return X0 + (v - ax.xmin) / (ax.xmax - ax.xmin) * (X1 - X0); }
+    function Y(v) { return Y1 - (v - ax.ymin) / (ax.ymax - ax.ymin) * (Y1 - Y0); }
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    frame(svg, "ts", unit, X, Y, false, C, ax);
+    var clip = clipDef(svg, "ts", unit);
+    var g = el("g", { "clip-path": "url(#" + clip + ")" });
+    svg.appendChild(g);
+
+    var D = dome();
+    // dome fill
+    var d1 = D.map(function (r) { return [X(C.sout(r.sf)), Y(C.Tout(r.T))]; });
+    var d2 = D.map(function (r) { return [X(C.sout(r.sg)), Y(C.Tout(r.T))]; }).reverse();
+    g.appendChild(el("path", {
+      d: "M" + d1.concat(d2).map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" L") + " Z",
+      class: "dfill"
+    }));
+    g.appendChild(pathFrom(d1, "dome"));
+    g.appendChild(pathFrom(d2.reverse(), "dome"));
+
+    // quality lines
+    QLINES.forEach(function (q) {
+      var p = D.map(function (r) {
+        return [X(C.sout(r.sf + q * r.sfg)), Y(C.Tout(r.T))];
+      });
+      g.appendChild(pathFrom(p, "qual"));
+    });
+
+    // isobars
+    ISO[unit].forEach(function (Pv) {
+      var P = C.Pin(Pv), Ts = S.tsatP(P), sp = S.satP(P), T, r, line = [];
+      // compressed liquid
+      for (i = 0; i <= 8; i++) {
+        T = S.T_TRIPLE + (Ts - S.T_TRIPLE) * i / 8;
+        if (T < S.T_MIN) continue;
+        r = S.reg1(T, P);
+        line.push([X(C.sout(r.s)), Y(C.Tout(T))]);
+      }
+      // two-phase
+      line.push([X(C.sout(sp.sg)), Y(C.Tout(Ts))]);
+      // superheated
+      for (i = 1; i <= 34; i++) {
+        T = Ts + (S.T_MAX - Ts) * Math.pow(i / 34, 1.35);
+        r = S.reg2(T, P);
+        line.push([X(C.sout(r.s)), Y(C.Tout(T))]);
+      }
+      g.appendChild(pathFrom(line, "c"));
+    });
+
+    // isobar labels: staggered heights inside the visible window so every
+    // isobar keeps its pressure label in the dome-first view too
+    var topDisp = Math.min(ax.ymax, unit === "IP" ? 1472.27 : 800);
+    var lev = [0.96, 0.90, 0.84];
+    ISO[unit].forEach(function (Pv, idx) {
+      var P = C.Pin(Pv), k, Tl, r, x, y;
+      for (k = 0; k < 3; k++) {
+        Tl = topDisp * lev[(idx + k) % 3];
+        r = S.reg2(C.Tin(Tl), P);
+        x = X(C.sout(r.s)); y = Y(Tl);
+        if (x >= X0 + 4 && x <= X1 - 4) break;
+        x = NaN;
+      }
+      if (!isFinite(x)) return;
+      var anc = "middle", tx = x + 2;
+      if (x > X1 - 24) { anc = "end"; tx = x - 3; }
+      else if (x < X0 + 24) { anc = "start"; tx = x + 3; }
+      g.appendChild(txt(tx, y - 7, "ts", fmtTick(Pv), anc));
+    });
+    g.appendChild(txt(X1 - 10, Y0 + 16, "key", unit === "IP" ? "isobars, psia" : "isobars, MPa", "end"));
+
+    // marker + state highlight (constant-P isobar) + axis guide lines
+    var hl = el("path", { class: "hl", visibility: "hidden" });
+    var gv = el("line", { class: "gd", visibility: "hidden", y1: Y0, y2: Y1 });
+    var gh = el("line", { class: "gd", visibility: "hidden", x1: X0, x2: X1 });
+    var mk = el("g", { class: "mk", visibility: "hidden" });
+    dot(mk);
+    g.appendChild(hl); g.appendChild(gv); g.appendChild(gh); g.appendChild(mk);
+    var hlTxt = el("text", { class: "hl-lbl", visibility: "hidden" });
+    g.appendChild(hlTxt);
+    var VH = [hl, gv, gh, hlTxt];
+
+    function hideAll() {
+      mk.setAttribute("visibility", "hidden");
+      VH.forEach(function (e) { e.setAttribute("visibility", "hidden"); });
+    }
+
+    function isobarPts(Pm) {
+      var Ts = S.tsatP(Pm), sp = S.satP(Pm), T, r, line = [], j, k;
+      for (j = 0; j <= 8; j++) {
+        T = S.T_TRIPLE + (Ts - S.T_TRIPLE) * j / 8;
+        if (T < S.T_MIN) continue;
+        k = S.reg1(T, Pm);
+        line.push([X(C.sout(k.s)), Y(C.Tout(T))]);
+      }
+      line.push([X(C.sout(sp.sg)), Y(C.Tout(Ts))]);
+      for (j = 1; j <= 40; j++) {
+        T = Ts + (S.T_MAX - Ts) * Math.pow(j / 40, 1.35);
+        k = S.reg2(T, Pm);
+        line.push([X(C.sout(k.s)), Y(C.Tout(T))]);
+      }
+      return line;
+    }
+
+    var vline = el("line", { class: "xh", x1: 0, y1: Y0, x2: 0, y2: Y1, visibility: "hidden" });
+    var hline = el("line", { class: "xh", x1: X0, y1: 0, x2: X1, y2: 0, visibility: "hidden" });
+    svg.appendChild(vline); svg.appendChild(hline);
+
+    return {
+      place: function (sDisp, tDisp, st) {
+        if (!isFinite(sDisp) || !isFinite(tDisp) || sDisp < ax.xmin || sDisp > ax.xmax ||
+            tDisp < ax.ymin || tDisp > ax.ymax) { hideAll(); return; }
+        var px = X(sDisp), py = Y(tDisp);
+        mk.setAttribute("visibility", "visible");
+        mk.setAttribute("transform", "translate(" + px.toFixed(1) + "," + py.toFixed(1) + ")");
+        gv.setAttribute("x1", px); gv.setAttribute("x2", px); gv.setAttribute("visibility", "visible");
+        gh.setAttribute("y1", py); gh.setAttribute("y2", py); gh.setAttribute("visibility", "visible");
+        if (st && isFinite(st.P)) {
+          var line = isobarPts(st.P);
+          hl.setAttribute("d", "M" + line.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" L"));
+          hl.setAttribute("visibility", "visible");
+          var lab = "P = " + (unit === "IP" ? fmtTick(C.Pout(st.P)) + " psia" : fmtTick(st.P) + " MPa");
+          var start = px < X1 - 115;
+          hlTxt.setAttribute("x", (start ? px + 12 : px - 12).toFixed(1));
+          hlTxt.setAttribute("y", (py - 12 < Y0 + 14 ? py + 20 : py - 12).toFixed(1));
+          hlTxt.setAttribute("text-anchor", start ? "start" : "end");
+          hlTxt.textContent = lab;
+          hlTxt.setAttribute("visibility", "visible");
+        } else {
+          hl.setAttribute("visibility", "hidden"); hlTxt.setAttribute("visibility", "hidden");
+        }
+      },
+      hideMarker: hideAll,
+      hover: function (evt, cb) {
+        var bb = svg.getBoundingClientRect();
+        var px = (evt.clientX - bb.left) / bb.width * W, py = (evt.clientY - bb.top) / bb.height * H;
+        if (px < X0 || px > X1 || py < Y0 || py > Y1) { vline.setAttribute("visibility", "hidden"); hline.setAttribute("visibility", "hidden"); cb(null); return; }
+        vline.setAttribute("x1", px); vline.setAttribute("x2", px); vline.setAttribute("y1", Y0); vline.setAttribute("y2", Y1);
+        hline.setAttribute("x1", X0); hline.setAttribute("x2", X1); hline.setAttribute("y1", py); hline.setAttribute("y2", py);
+        vline.setAttribute("visibility", "visible"); hline.setAttribute("visibility", "visible");
+        var sv = ax.xmin + (px - X0) / (X1 - X0) * (ax.xmax - ax.xmin);
+        var tv = ax.ymin + (Y1 - py) / (Y1 - Y0) * (ax.ymax - ax.ymin);
+        cb({ left: evt.clientX - bb.left, top: evt.clientY - bb.top,
+             text: [["s", sv.toFixed(unit === "IP" ? 3 : 2)], ["T", tv.toFixed(0)]], unit: unit, kind: "ts" });
+      },
+      leave: function () { vline.setAttribute("visibility", "hidden"); hline.setAttribute("visibility", "hidden"); }
+    };
+  }
+
+  /* ---------------------------------------------------------------- P-h --- */
+  function buildPH(svg, unit) {
+    var C = conv(unit), ax = AX[unit].ph, i, P, pts;
+    var LP0 = Math.log(ax.plo), LP1 = Math.log(ax.phi);
+    function X(v) { return X0 + (v - ax.xmin) / (ax.xmax - ax.xmin) * (X1 - X0); }
+    function Y(p) { return Y1 - (Math.log(p) - LP0) / (LP1 - LP0) * (Y1 - Y0); }
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    frame(svg, "ph", unit, X, Y, true, C);
+    var clip = clipDef(svg, "ph", unit);
+    var g = el("g", { "clip-path": "url(#" + clip + ")" });
+    svg.appendChild(g);
+
+    var D = dome();
+    var d1 = D.map(function (r) { return [X(C.hout(r.hf)), Y(C.Pout(r.P))]; });
+    var d2 = D.map(function (r) { return [X(C.hout(r.hg)), Y(C.Pout(r.P))]; }).reverse();
+    g.appendChild(el("path", {
+      d: "M" + d1.concat(d2).map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" L") + " Z",
+      class: "dfill"
+    }));
+    g.appendChild(pathFrom(d1, "dome"));
+    g.appendChild(pathFrom(d2.reverse(), "dome"));
+
+    QLINES.forEach(function (q) {
+      var p = D.map(function (r) {
+        return [X(C.hout(r.hf + q * r.hfg)), Y(C.Pout(r.P))];
+      });
+      g.appendChild(pathFrom(p, "qual"));
+    });
+
+    function isoPts(T) {
+      var line = [], Pmax = S.P_MAX, Pmin = S.P_MIN, hasDome = T <= S.T_SAT_MAX, Ps = null, sp = null, j, r, p;
+      if (hasDome) {
+        Ps = S.psatT(T);
+        if (Ps <= Pmax) { sp = S.satT(T); }
+      }
+      if (hasDome && Ps < Pmax) {
+        // compressed liquid from Pmax down to Ps
+        for (j = 0; j <= 10; j++) {
+          p = Math.exp(Math.log(Pmax) + (Math.log(Ps) - Math.log(Pmax)) * j / 10);
+          r = S.reg1(T, p);
+          line.push([X(C.hout(r.h)), Y(C.Pout(p))]);
+        }
+        // two-phase at Ps
+        line.push([X(C.hout(sp.hf)), Y(C.Pout(Ps))]);
+        line.push([X(C.hout(sp.hg)), Y(C.Pout(Ps))]);
+        // superheated from Ps down to Pmin
+        for (j = 1; j <= 34; j++) {
+          p = Math.exp(Math.log(Ps) + (Math.log(Pmin) - Math.log(Ps)) * j / 34);
+          r = S.reg2(T, p);
+          line.push([X(C.hout(r.h)), Y(C.Pout(p))]);
+        }
+      } else {
+        // no dome crossing in the domain (T above sat max): full superheated branch
+        for (j = 0; j <= 34; j++) {
+          p = Math.exp(Math.log(Pmax) + (Math.log(Pmin) - Math.log(Pmax)) * j / 34);
+          r = S.reg2(T, p);
+          line.push([X(C.hout(r.h)), Y(C.Pout(p))]);
+        }
+      }
+      return line;
+    }
+
+    // isotherms
+    ISOT[unit].forEach(function (Tv) {
+      var T = C.Tin(Tv), Pmin = S.P_MIN;
+      g.appendChild(pathFrom(isoPts(T), "c"));
+      // label on the low-pressure end, rotated along the near-vertical isotherm
+      var pl = Pmin * 2.2;
+      var rl = S.reg2(T, pl), lx = X(C.hout(rl.h)), ly = Y(C.Pout(pl));
+      var lt = el("text", { x: lx.toFixed(1), y: (ly - 4).toFixed(1), class: "ts",
+        "text-anchor": "start", transform: "rotate(-90 " + lx.toFixed(1) + " " + (ly - 4).toFixed(1) + ")" });
+      lt.textContent = fmtTick(Tv) + (unit === "IP" ? "\u00b0F" : "\u00b0C");
+      g.appendChild(lt);
+    });
+
+    // constant-entropy (isentropic) lines
+    ISOS[unit].forEach(function (sv) {
+      var ssi = unit === "IP" ? sv * 4.1868 : sv, pts = [], j, p, st;
+      for (j = 0; j <= 36; j++) {
+        p = Math.exp(Math.log(S.P_MAX) + (Math.log(S.P_MIN) - Math.log(S.P_MAX)) * j / 36);
+        st = S.statePS(p, ssi);
+        if (st.err) continue;
+        pts.push([X(C.hout(st.h)), Y(C.Pout(p))]);
+      }
+      if (pts.length > 1) g.appendChild(pathFrom(pts, "isn"));
+    });
+    ISOS[unit].forEach(function (sv, idx) {
+      var ssi = unit === "IP" ? sv * 4.1868 : sv, lv = ISN_LEVELS[unit], k, st, lp, px, py;
+      for (k = 0; k < lv.length; k++) {
+        lp = lv[(idx + k) % lv.length];
+        st = S.statePS(C.Pin(lp), ssi);
+        if (st.err) continue;
+        px = X(C.hout(st.h)); py = Y(lp);
+        if (px < X0 + 12 || px > X1 - 12 || py < Y0 + 30 || py > Y1 - 10) continue;
+        g.appendChild(txt(px + 2, py - 5, "isn-lbl",
+          "s = " + (unit === "IP" ? sv.toFixed(1) : String(sv)), "middle"));
+        break;
+      }
+    });
+    g.appendChild(txt(X1 - 10, Y0 + 16, "key",
+      unit === "IP" ? "isentropes (dashed): s, Btu/lb\u00b7\u00b0R" : "isentropes (dashed): s, kJ/kg\u00b7K", "end"));
+
+    // marker + state highlight (constant-T isotherm) + axis guide lines
+    var hl = el("path", { class: "hl", visibility: "hidden" });
+    var gv = el("line", { class: "gd", visibility: "hidden", y1: Y0, y2: Y1 });
+    var gh = el("line", { class: "gd", visibility: "hidden", x1: X0, x2: X1 });
+    var mk = el("g", { class: "mk", visibility: "hidden" });
+    dot(mk);
+    g.appendChild(hl); g.appendChild(gv); g.appendChild(gh); g.appendChild(mk);
+    var hlTxt = el("text", { class: "hl-lbl", visibility: "hidden" });
+    g.appendChild(hlTxt);
+
+    function hideAll() {
+      mk.setAttribute("visibility", "hidden");
+      hl.setAttribute("visibility", "hidden");
+      gv.setAttribute("visibility", "hidden");
+      gh.setAttribute("visibility", "hidden");
+      hlTxt.setAttribute("visibility", "hidden");
+    }
+
+    var vline = el("line", { class: "xh", x1: 0, y1: Y0, x2: 0, y2: Y1, visibility: "hidden" });
+    var hline = el("line", { class: "xh", x1: X0, y1: 0, x2: X1, y2: 0, visibility: "hidden" });
+    svg.appendChild(vline); svg.appendChild(hline);
+
+    return {
+      place: function (hDisp, pDisp, st) {
+        if (!isFinite(hDisp) || !isFinite(pDisp) || hDisp < ax.xmin || hDisp > ax.xmax ||
+            pDisp < ax.plo || pDisp > ax.phi) { hideAll(); return; }
+        var px = X(hDisp), py = Y(pDisp);
+        mk.setAttribute("visibility", "visible");
+        mk.setAttribute("transform", "translate(" + px.toFixed(1) + "," + py.toFixed(1) + ")");
+        gv.setAttribute("x1", px); gv.setAttribute("x2", px); gv.setAttribute("visibility", "visible");
+        gh.setAttribute("y1", py); gh.setAttribute("y2", py); gh.setAttribute("visibility", "visible");
+        if (st && isFinite(st.T)) {
+          var line = isoPts(st.T);
+          hl.setAttribute("d", "M" + line.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" L"));
+          hl.setAttribute("visibility", "visible");
+          var td = C.Tout(st.T);
+          var lab = "T = " + fmtTick(td) + (unit === "IP" ? " \u00b0F" : " \u00b0C");
+          var start = px < X1 - 115;
+          hlTxt.setAttribute("x", (start ? px + 12 : px - 12).toFixed(1));
+          hlTxt.setAttribute("y", (py - 12 < Y0 + 14 ? py + 20 : py - 12).toFixed(1));
+          hlTxt.setAttribute("text-anchor", start ? "start" : "end");
+          hlTxt.textContent = lab;
+          hlTxt.setAttribute("visibility", "visible");
+        } else {
+          hl.setAttribute("visibility", "hidden"); hlTxt.setAttribute("visibility", "hidden");
+        }
+      },
+      hideMarker: hideAll,
+      hover: function (evt, cb) {
+        var bb = svg.getBoundingClientRect();
+        var px = (evt.clientX - bb.left) / bb.width * W, py = (evt.clientY - bb.top) / bb.height * H;
+        if (px < X0 || px > X1 || py < Y0 || py > Y1) { vline.setAttribute("visibility", "hidden"); hline.setAttribute("visibility", "hidden"); cb(null); return; }
+        vline.setAttribute("x1", px); vline.setAttribute("x2", px); vline.setAttribute("y1", Y0); vline.setAttribute("y2", Y1);
+        hline.setAttribute("x1", X0); hline.setAttribute("x2", X1); hline.setAttribute("y1", py); hline.setAttribute("y2", py);
+        vline.setAttribute("visibility", "visible"); hline.setAttribute("visibility", "visible");
+        var hv = ax.xmin + (px - X0) / (X1 - X0) * (ax.xmax - ax.xmin);
+        var pv = Math.exp(LP0 + (Y1 - py) / (Y1 - Y0) * (LP1 - LP0));
+        cb({ left: evt.clientX - bb.left, top: evt.clientY - bb.top,
+             text: [["h", hv.toFixed(0)], ["P", pv >= 10 ? pv.toFixed(0) : pv.toFixed(pv >= 1 ? 2 : 3)]], unit: unit, kind: "ph" });
+      },
+      leave: function () { vline.setAttribute("visibility", "hidden"); hline.setAttribute("visibility", "hidden"); }
+    };
+  }
+
+  /* ---------------------------------------------------------------- h-s --- */
+  function buildHS(svg, unit) {
+    var C = conv(unit), ax = AX[unit].hs, i;
+    function X(v) { return X0 + (v - ax.xmin) / (ax.xmax - ax.xmin) * (X1 - X0); }
+    function Y(v) { return Y1 - (v - ax.ymin) / (ax.ymax - ax.ymin) * (Y1 - Y0); }
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    frame(svg, "hs", unit, X, Y, false, C);
+    var clip = clipDef(svg, "hs", unit);
+    var g = el("g", { "clip-path": "url(#" + clip + ")" });
+    svg.appendChild(g);
+
+    var D = dome();
+    var d1 = D.map(function (r) { return [X(C.sout(r.sf)), Y(C.hout(r.hf))]; });
+    var d2 = D.map(function (r) { return [X(C.sout(r.sg)), Y(C.hout(r.hg))]; }).reverse();
+    g.appendChild(el("path", {
+      d: "M" + d1.concat(d2).map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" L") + " Z",
+      class: "dfill"
+    }));
+    g.appendChild(pathFrom(d1, "dome"));
+    g.appendChild(pathFrom(d2.reverse(), "dome"));
+
+    QLINES.forEach(function (q) {
+      var p = D.map(function (r) {
+        return [X(C.sout(r.sf + q * r.sfg)), Y(C.hout(r.hf + q * r.hfg))];
+      });
+      g.appendChild(pathFrom(p, "qual"));
+    });
+
+    ISO[unit].forEach(function (Pv) {
+      var P = C.Pin(Pv), Ts = S.tsatP(P), sp = S.satP(P), T, r, line = [];
+      for (i = 0; i <= 8; i++) {
+        T = S.T_TRIPLE + (Ts - S.T_TRIPLE) * i / 8;
+        if (T < S.T_MIN) continue;
+        r = S.reg1(T, P);
+        line.push([X(C.sout(r.s)), Y(C.hout(r.h))]);
+      }
+      line.push([X(C.sout(sp.sg)), Y(C.hout(sp.hg))]);
+      for (i = 1; i <= 30; i++) {
+        T = Ts + (S.T_MAX - Ts) * i / 30;
+        r = S.reg2(T, P);
+        line.push([X(C.sout(r.s)), Y(C.hout(r.h))]);
+      }
+      g.appendChild(pathFrom(line, "c"));
+    });
+
+    ISO_LABELS[unit].forEach(function (Pv, idx) {
+      var P = C.Pin(Pv), Tl = LAB_LEVELS[unit][idx % 3], r = S.reg2(C.Tin(Tl), P);
+      var lx = X(C.sout(r.s)) + 2;
+      var anc = "middle";
+      if (lx > X1 - 22) { anc = "end"; lx = X(C.sout(r.s)) - 3; }
+      g.appendChild(txt(lx, Y(C.hout(r.h)) - 7, "ts", fmtTick(Pv), anc));
+    });
+    g.appendChild(txt(X1 - 10, Y0 + 16, "key", unit === "IP" ? "isobars, psia" : "isobars, MPa", "end"));
+
+    // marker + axis guide lines (no curve highlight on h-s)
+    var gv = el("line", { class: "gd", visibility: "hidden", y1: Y0, y2: Y1 });
+    var gh = el("line", { class: "gd", visibility: "hidden", x1: X0, x2: X1 });
+    var mk = el("g", { class: "mk", visibility: "hidden" });
+    dot(mk);
+    g.appendChild(gv); g.appendChild(gh); g.appendChild(mk);
+
+    function hideAll() {
+      mk.setAttribute("visibility", "hidden");
+      gv.setAttribute("visibility", "hidden");
+      gh.setAttribute("visibility", "hidden");
+    }
+
+    var vline = el("line", { class: "xh", x1: 0, y1: Y0, x2: 0, y2: Y1, visibility: "hidden" });
+    var hline = el("line", { class: "xh", x1: X0, y1: 0, x2: X1, y2: 0, visibility: "hidden" });
+    svg.appendChild(vline); svg.appendChild(hline);
+
+    return {
+      place: function (sDisp, hDisp) {
+        if (!isFinite(sDisp) || !isFinite(hDisp) || sDisp < ax.xmin || sDisp > ax.xmax ||
+            hDisp < ax.ymin || hDisp > ax.ymax) { hideAll(); return; }
+        var px = X(sDisp), py = Y(hDisp);
+        mk.setAttribute("visibility", "visible");
+        mk.setAttribute("transform", "translate(" + px.toFixed(1) + "," + py.toFixed(1) + ")");
+        gv.setAttribute("x1", px); gv.setAttribute("x2", px); gv.setAttribute("visibility", "visible");
+        gh.setAttribute("y1", py); gh.setAttribute("y2", py); gh.setAttribute("visibility", "visible");
+      },
+      hideMarker: hideAll,
+      hover: function (evt, cb) {
+        var bb = svg.getBoundingClientRect();
+        var px = (evt.clientX - bb.left) / bb.width * W, py = (evt.clientY - bb.top) / bb.height * H;
+        if (px < X0 || px > X1 || py < Y0 || py > Y1) { vline.setAttribute("visibility", "hidden"); hline.setAttribute("visibility", "hidden"); cb(null); return; }
+        vline.setAttribute("x1", px); vline.setAttribute("x2", px); vline.setAttribute("y1", Y0); vline.setAttribute("y2", Y1);
+        hline.setAttribute("x1", X0); hline.setAttribute("x2", X1); hline.setAttribute("y1", py); hline.setAttribute("y2", py);
+        vline.setAttribute("visibility", "visible"); hline.setAttribute("visibility", "visible");
+        var sv = ax.xmin + (px - X0) / (X1 - X0) * (ax.xmax - ax.xmin);
+        var hv = ax.ymin + (Y1 - py) / (Y1 - Y0) * (ax.ymax - ax.ymin);
+        cb({ left: evt.clientX - bb.left, top: evt.clientY - bb.top,
+             text: [["s", sv.toFixed(unit === "IP" ? 3 : 2)], ["h", hv.toFixed(0)]], unit: unit, kind: "hs" });
+      },
+      leave: function () { vline.setAttribute("visibility", "hidden"); hline.setAttribute("visibility", "hidden"); }
+    };
+  }
+
+  var builders = { ts: buildTS, ph: buildPH, hs: buildHS };
+
+  function project(kind, unit, st) {
+    // st is a solver state in SI
+    if (!st || !isFinite(st.P)) return null;
+    var C = conv(unit);
+    if (kind === "ts") return [C.sout(st.s), C.Tout(st.T)];
+    if (kind === "ph") return [C.hout(st.h), C.Pout(st.P)];
+    return [C.sout(st.s), C.hout(st.h)];
+  }
+
+  function style() {
+    return ".gm{stroke:#e3e7ec;stroke-width:1;fill:none}" +
+      ".ax{stroke:#9aa3ad;stroke-width:1.1;fill:none}" +
+      ".dfill{fill:#f4f7fb;stroke:none}" +
+      ".dome{stroke:#203364;stroke-width:2.1;fill:none;stroke-linejoin:round}" +
+      ".c{stroke:#6f7d8d;stroke-width:1.15;fill:none;stroke-linejoin:round}" +
+      ".qual{stroke:#b3bfcd;stroke-width:.9;fill:none;stroke-dasharray:5 4}" +
+      ".xh{stroke:#dd2743;stroke-width:1;stroke-dasharray:3 3;opacity:.55}" +
+      ".hl{stroke:#dd2743;stroke-width:2;fill:none;stroke-linejoin:round;opacity:.9}" +
+      ".gd{stroke:#203364;stroke-width:.9;opacity:.38;fill:none}" +
+      ".isn{stroke:#3f6f9a;stroke-width:1;fill:none;stroke-dasharray:5 3;opacity:.9}" +
+      ".isn-lbl{font-family:Poppins,Segoe UI,Arial,sans-serif;font-size:9px;font-weight:500;" +
+      "fill:#3f6f9a;paint-order:stroke;stroke:#fff;stroke-width:2.4px;stroke-linejoin:round}" +
+      ".t{font-family:Poppins,Segoe UI,Arial,sans-serif;font-size:11px;fill:#69727d}" +
+      ".tl{font-family:Poppins,Segoe UI,Arial,sans-serif;font-size:9.5px;fill:#69727d}" +
+      ".ts{font-family:Poppins,Segoe UI,Arial,sans-serif;font-size:9.5px;fill:#5a6577}" +
+      ".key{font-family:Poppins,Segoe UI,Arial,sans-serif;font-size:10px;font-weight:600;" +
+      "fill:#203364;paint-order:stroke;stroke:#fff;stroke-width:2.8px;stroke-linejoin:round}" +
+      ".hl-lbl{font-family:Poppins,Segoe UI,Arial,sans-serif;font-size:10.5px;font-weight:600;" +
+      "fill:#dd2743;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}" +
+      ".ts,.t{paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round}";
+  }
+
+  root.SteamCharts = {
+    build: function (kind, svg, unit, win) { return builders[kind](svg, unit, win); },
+    project: project, style: style, conv: conv, axes: AX, tsWindow: tsWindow
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var S = window.Steam, SC = window.SteamCharts, IP = S.IP, SI = S.SI;
+  var $ = function (id) { return document.getElementById(id); };
+  var ESC = 0.006894757293168;
+
+  document.getElementById("chart-style").textContent = SC.style();
+
+  var state = {
+    unit: "IP", view: "diagrams", charts: { ts: true, ph: false, hs: false },
+    table: "satT", pair: "PT", shP: { IP: 100, SI: 1 }, last: null
+  };
+  var built = {};   // kind -> chart controller for current unit
+  var tsWin = null, tsWinKey = "";
+  var TIPS = {};
+
+  /* ------------------------------------------------------------ formatting */
+  function num(v, d) {
+    return isFinite(v) ? v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) : "—";
+  }
+  function sig(v, n) {
+    if (!isFinite(v)) return "—";
+    var x = parseFloat(v.toPrecision(n || 4));
+    return x.toLocaleString("en-US", { maximumFractionDigits: 8 });
+  }
+  function fmtTdisp(v, unit) {
+    if (!isFinite(v)) return "—";
+    return (Math.abs(v - Math.round(v)) < 0.005 ? String(Math.round(v)) : v.toFixed(2));
+  }
+  function fmtPdisp(v, unit) {
+    if (unit === "IP") return v >= 10 ? num(v, 1) : v < 0.1 ? num(v, 4) : num(v, 3);
+    return sig(v, 4);
+  }
+  var U = {
+    IP: { t: "\u00b0F", p: "psia", v: "ft\u00b3/lb", h: "Btu/lb", s: "Btu/lb\u00b7\u00b0R" },
+    SI: { t: "\u00b0C", p: "MPa", v: "m\u00b3/kg", h: "kJ/kg", s: "kJ/kg\u00b7K" }
+  };
+  function toDisp(st) {
+    var ip = state.unit === "IP";
+    return {
+      P: ip ? IP.Pout(st.P) : st.P,
+      T: ip ? IP.Tout(st.T) : st.T - 273.15,
+      v: ip ? IP.vout(st.v) : st.v,
+      u: ip ? IP.hout(st.u) : st.u,
+      h: ip ? IP.hout(st.h) : st.h,
+      s: ip ? IP.sout(st.s) : st.s,
+      x: st.x,
+      phase: st.phase
+    };
+  }
+  function fromDisp(kind, val) { // display units -> SI
+    var ip = state.unit === "IP";
+    if (kind === "P") return ip ? IP.P(val) : val;
+    if (kind === "T") return ip ? IP.T(val) : val + 273.15;
+    if (kind === "h") return ip ? val * 2.326 : val;
+    if (kind === "s") return ip ? val * 4.1868 : val;
+    return val;
+  }
+
+  /* ------------------------------------------------------------ tables ---- */
+  function satTRows(unit) {
+    var out = [], i, t, T;
+    if (unit === "IP") {
+      var tsMax = IP.Tout(S.tsatP(S.P_MAX));
+      var list = [32.02];
+      for (t = 40; t <= 620; t += 20) list.push(t);
+      list.push(Math.round(tsMax * 100) / 100);
+      for (i = 0; i < list.length; i++) out.push(IP.T(list[i]));
+    } else {
+      var tsMaxC = S.tsatP(S.P_MAX) - 273.15;
+      var listC = [0.01];
+      for (t = 10; t <= 330; t += 10) listC.push(t);
+      listC.push(Math.round(tsMaxC * 100) / 100);
+      for (i = 0; i < listC.length; i++) out.push(listC[i] + 273.15);
+    }
+    return out.map(function (Tk) { return S.satT(Tk); });
+  }
+  function satPRows(unit) {
+    var list = unit === "IP"
+      ? [0.0887, 0.1, 0.2, 0.5, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 14.7, 15, 20, 25, 30, 35, 40, 50, 60, 80,
+         100, 120, 140, 160, 180, 200, 250, 300, 350, 400, 450, 500, 600, 700, 800, 900, 1000, 1200, 1400, 1600, 1800, 2000]
+      : [0.0007, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.101325, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8,
+         2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 9, 10, 12, 13, 13.79];
+    return list.map(function (p) { return S.satP(unit === "IP" ? IP.P(p) : p); });
+  }
+  function shPressures(unit) {
+    return unit === "IP"
+      ? [0.1, 0.2, 0.5, 1, 2, 5, 10, 14.7, 20, 50, 100, 200, 500, 1000, 1400, 2000]
+      : [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.101325, 0.2, 0.5, 1, 2, 5, 10, 13.79];
+  }
+  function fmtSatCells(sp, unit, pFirst) {
+    var ip = unit === "IP";
+    var Td = ip ? IP.Tout(sp.T) : sp.T - 273.15;
+    var Pd = ip ? IP.Pout(sp.P) : sp.P;
+    var Ttxt = num(Td, 2), Ptxt = fmtPdisp(Pd, unit);
+    var cells;
+    if (ip) {
+      cells = [num(IP.vout(sp.vf), 4), num(IP.vout(sp.vfg), 2), num(IP.vout(sp.vg), 2),
+        num(IP.hout(sp.hf), 1), num(IP.hout(sp.hfg), 1), num(IP.hout(sp.hg), 1),
+        num(IP.sout(sp.sf), 4), num(IP.sout(sp.sfg), 4), num(IP.sout(sp.sg), 4)];
+    } else {
+      cells = [sig(sp.vf, 5), sig(sp.vfg, 5), sig(sp.vg, 5),
+        num(sp.hf, 1), num(sp.hfg, 1), num(sp.hg, 1),
+        num(sp.sf, 4), num(sp.sfg, 4), num(sp.sg, 4)];
+    }
+    return (pFirst ? [Ptxt, Ttxt] : [Ttxt, Ptxt]).concat(cells);
+  }
+  function renderTable() {
+    var unit = state.unit, u = U[unit], ip = unit === "IP", i;
+    var tbl = $("steam-table"), html = "";
+    tbl.className = state.table === "sh" ? "st compact" : "st";
+    $("table-card").classList.toggle("sh-mode", state.table === "sh");
+    var h3 = "", h2 = "";
+    if (state.table === "satT" || state.table === "satP") {
+      var c1 = state.table === "satT" ? "T, " + u.t : "P, " + u.p;
+      var c2 = state.table === "satT" ? "P, " + u.p : "T, " + u.t;
+      html += "<thead><tr><th>" + c1 + "</th><th>" + c2 + "</th>" +
+        "<th class='grp' colspan='3'>Specific volume, " + u.v + "</th>" +
+        "<th class='grp' colspan='3'>Enthalpy, " + u.h + "</th>" +
+        "<th class='grp' colspan='3'>Entropy, " + u.s + "</th></tr>" +
+        "<tr><th colspan='2'></th>" +
+        "<th class='f'>v<sub>f</sub></th><th class='f'>v<sub>fg</sub></th><th class='f'>v<sub>g</sub></th>" +
+        "<th class='f'>h<sub>f</sub></th><th class='f'>h<sub>fg</sub></th><th class='f'>h<sub>g</sub></th>" +
+        "<th class='f'>s<sub>f</sub></th><th class='f'>s<sub>fg</sub></th><th class='f'>s<sub>g</sub></th></tr></thead><tbody>";
+      var rows = state.table === "satT" ? satTRows(unit) : satPRows(unit);
+      for (i = 0; i < rows.length; i++) {
+        var c = fmtSatCells(rows[i], unit, state.table === "satP");
+        html += "<tr>" + c.map(function (x, k) { return "<td" + (k < 2 ? " class='tcol'" : "") + ">" + x + "</td>"; }).join("") + "</tr>";
+      }
+      html += "</tbody>";
+      $("table-info").textContent = state.table === "satT" ? "Rows at round temperatures; pressure is saturation pressure." : "Rows at round pressures; temperature is saturation temperature.";
+    } else {
+      // superheated
+      var list = shPressures(unit);
+      var want = state.shP[unit];
+      var P = ip ? IP.P(want) : want;
+      var Ts = S.tsatP(P);
+      var TsD = ip ? IP.Tout(Ts) : Ts - 273.15;
+      var rowsT = [], t, step = ip ? 20 : 10, maxT = ip ? 1472.27 : 800;
+      t = Math.ceil((TsD + 0.05) / step) * step;
+      for (; t <= maxT - step * 0.45; t += step) rowsT.push(t);
+      rowsT.push(maxT);
+      html += "<thead><tr><th>T, " + u.t + "</th><th>v, " + u.v + "</th><th>u, " + u.h +
+        "</th><th>h, " + u.h + "</th><th>s, " + u.s + "</th></tr></thead><tbody>";
+      for (i = 0; i < rowsT.length; i++) {
+        var Tk = ip ? IP.T(rowsT[i]) : rowsT[i] + 273.15;
+        var r = S.reg2(Tk, P);
+        var cells = ip ? [num(IP.vout(r.v), 4), num(IP.hout(r.u), 1), num(IP.hout(r.h), 1), num(IP.sout(r.s), 4)]
+                       : [sig(r.v, 5), num(r.u, 1), num(r.h, 1), num(r.s, 4)];
+        html += "<tr><td class='tcol'>" + fmtTdisp(rowsT[i], unit) + "</td>" +
+          cells.map(function (x) { return "<td>" + x + "</td>"; }).join("") + "</tr>";
+      }
+      html += "</tbody>";
+      $("table-info").innerHTML = "Pressure <b>" + fmtPdisp(want, unit) + " " + u.p + "</b> &middot; T<sub>sat</sub> <b>" +
+        (ip ? TsD.toFixed(1) : TsD.toFixed(1)) + " " + u.t + "</b>";
+    }
+    tbl.innerHTML = html;
+    $("table-note").textContent = "IAPWS-IF97 properties (regions 1, 2, 4). Pressures are absolute. " +
+      (unit === "IP" ? "Range: 0.089–2,000 psia, 32–1,472 °F." : "Range: 0.0006–13.79 MPa, 0–800 °C.");
+  }
+  function renderShSelect() {
+    var sel = $("sh-p"), unit = state.unit, list = shPressures(unit), html = "";
+    list.forEach(function (p) {
+      var isAtm = (unit === "IP" && p === 14.7) || (unit === "SI" && p === 0.101325);
+      html += "<option value='" + p + "'" + (p === state.shP[unit] ? " selected" : "") + ">" +
+        fmtPdisp(p, unit) + " " + U[unit].p + (isAtm ? " (1 atm)" : "") + "</option>";
+    });
+    sel.innerHTML = html;
+  }
+
+  /* ------------------------------------------------------------ charts ---- */
+  var KIND_LABEL = { ts: "T\u2013s diagram", ph: "P\u2013h diagram", hs: "h\u2013s (Mollier) diagram" };
+  var ORDER = ["ts", "ph", "hs"];
+
+  function buildCharts() {
+    built = {};
+    ORDER.forEach(function (k) {
+      if (state.charts[k] || state.view === "diagrams") {
+        // build always so the boxes can display without delay
+      }
+      if (state.charts[k]) {
+        built[k] = SC.build(k, $("chart-" + k), state.unit);
+        $("meta-" + k).textContent = KIND_LABEL[k] + " \u2014 " + (state.unit === "IP" ? "I-P units" : "SI units") +
+          " \u00b7 saturation dome, constant-pressure lines" + (k === "ph" ? ", isotherms" : "") + ", quality lines";
+      }
+    });
+    TIPS = {};
+  }
+
+  function updateViews() {
+    var v = state.view, act = ORDER.filter(function (k) { return state.charts[k]; });
+    $("viewbar").className = "viewbar " + v;
+    $("table-card").classList.toggle("on", v === "tables");
+    $("views-body").className = "views-body " + (v === "diagrams" && act.length > 1 ? "multi" : "single");
+    ORDER.forEach(function (k) {
+      $("diag-" + k).classList.toggle("on", v === "diagrams" && state.charts[k]);
+    });
+    $("empty").classList.toggle("on", v === "diagrams" && act.length === 0);
+    $("btn-png").style.display = (v === "diagrams" && act.length > 0) ? "" : "none";
+  }
+
+  function initTsWin() {
+    tsWin = SC.tsWindow(state.unit, state.last);
+    tsWinKey = tsWin.xmax + "|" + tsWin.ymax;
+  }
+  function syncTsWindow(st) {
+    var w = SC.tsWindow(state.unit, st), key = w.xmax + "|" + w.ymax;
+    if (key === tsWinKey) return;
+    tsWin = w; tsWinKey = key;
+    if (built.ts) built.ts = SC.build("ts", $("chart-ts"), state.unit, tsWin);
+  }
+
+  function ensureCharts() {
+    var rebuild = false;
+    ORDER.forEach(function (k) {
+      if (state.charts[k] && !built[k]) rebuild = true;
+    });
+    if (rebuild) {
+      // unit or activation changed: build only the active charts, keep others out
+      built = {};
+      ORDER.forEach(function (k) {
+        if (state.charts[k]) built[k] = SC.build(k, $("chart-" + k), state.unit, k === "ts" ? tsWin : null);
+        $("meta-" + k).textContent = KIND_LABEL[k] + " \u2014 " + (state.unit === "IP" ? "I-P units" : "SI units") +
+          " \u00b7 saturation dome, constant-pressure lines" + (k === "ph" ? ", isotherms" : "") + ", quality lines";
+      });
+    }
+  }
+
+  var UNIT_LABELS = {
+    IP: { s: "Btu/lb\u00b7\u00b0R", h: "Btu/lb", P: "psia", T: "\u00b0F" },
+    SI: { s: "kJ/kg\u00b7K", h: "kJ/kg", P: "MPa", T: "\u00b0C" }
+  };
+  function attachHover(kind) {
+    var svg = $("chart-" + kind), tip = $("tip-" + kind);
+    svg.addEventListener("mousemove", function (e) {
+      if (!built[kind]) return;
+      built[kind].hover(e, function (pt) {
+        if (!pt) { tip.style.display = "none"; return; }
+        var ul = UNIT_LABELS[state.unit];
+        tip.style.display = "block";
+        tip.innerHTML = pt.text.map(function (r) {
+          return "<div class='row'><span>" + r[0] + "</span><b>" + r[1] + " " + ul[r[0]] + "</b></div>";
+        }).join("");
+        var w = svg.parentNode.clientWidth;
+        var left = pt.left + 14;
+        if (left > w - 190) left = pt.left - 190;
+        tip.style.left = Math.max(0, left) + "px";
+        tip.style.top = Math.max(0, pt.top - 10) + "px";
+      });
+    });
+    svg.addEventListener("mouseleave", function () {
+      if (built[kind]) built[kind].leave();
+      tip.style.display = "none";
+    });
+  }
+  ORDER.forEach(attachHover);
+
+  function placeMarkers(st) {
+    ORDER.forEach(function (k) {
+      if (!built[k]) return;
+      if (!st || st.err) { built[k].hideMarker(); return; }
+      var p = SC.project(k, state.unit, st);
+      built[k].place(p[0], p[1], st);
+    });
+  }
+
+  /* ------------------------------------------------------------ solver ---- */
+  var FIELDS = { P: "in-p", T: "in-t", H: "in-h", S: "in-s", X: "in-x" };
+  var PAIR_FIELDS = {
+    PT: ["P", "T"], PH: ["P", "H"], PS: ["P", "S"], PX: ["P", "X"], TX: ["T", "X"]
+  };
+  var ENTERED = {
+    PT: { P: 1, T: 1 }, PH: { P: 1, H: 1 }, PS: { P: 1, S: 1 }, PX: { P: 1, X: 1 }, TX: { T: 1, X: 1 }
+  };
+  function readField(kind) {
+    var raw = $(FIELDS[kind]).value.trim();
+    if (raw === "") return NaN;
+    var v = parseFloat(raw);
+    return isFinite(v) ? v : NaN;
+  }
+  function updateFieldVisibility() {
+    var need = PAIR_FIELDS[state.pair];
+    ["P", "T", "H", "S", "X"].forEach(function (k) {
+      $("f-" + k.toLowerCase()).style.display = need.indexOf(k) >= 0 ? "" : "none";
+    });
+    var ul = U[state.unit];
+    $("u-p").textContent = ul.p;
+    $("u-t").innerHTML = ul.t;
+    $("u-h").textContent = ul.h;
+    $("u-s").innerHTML = ul.s.replace("\u00b7", "&middot;");
+  }
+  var RANGE_MSG = {
+    IP: { P: "Pressure must be 0.089–2,000 psia.", T: "Temperature must be 32–1,472 °F." },
+    SI: { P: "Pressure must be 0.0006–13.79 MPa.", T: "Temperature must be 0–800 °C." }
+  };
+  function setMsg(msg, err) {
+    var r = $("regime");
+    r.textContent = msg;
+    r.className = "regime" + (err ? " err" : "");
+  }
+  function clearOut() {
+    ["region", "temp", "press", "qual", "v", "u", "h", "s"].forEach(function (k) { $("o-" + k).innerHTML = "—"; });
+    $("row-qual").hidden = true;
+  }
+  function showState(st) {
+    var d = toDisp(st), ul = U[state.unit], ip = state.unit === "IP";
+    var reg, regtxt;
+    if (st.x !== null && st.x !== undefined) { regtxt = "Saturated mixture"; }
+    else if (st.phase === "liquid") regtxt = "Compressed liquid";
+    else regtxt = "Superheated vapor";
+    $("o-region").textContent = regtxt;
+    $("o-temp").innerHTML = num(d.T, 1) + " <small>" + ul.t + "</small>";
+    $("o-press").innerHTML = (ip ? (d.P >= 10 ? num(d.P, 2) : num(d.P, 4)) : sig(d.P, 4)) + " <small>" + ul.p + "</small>";
+    if (st.x !== null && st.x !== undefined) {
+      $("row-qual").hidden = false;
+      $("o-qual").innerHTML = num(st.x, 4);
+    } else {
+      $("row-qual").hidden = true;
+    }
+    $("o-v").innerHTML = (ip ? num(d.v, 4) : sig(d.v, 5)) + " <small>" + ul.v + "</small>";
+    $("o-u").innerHTML = num(d.u, 1) + " <small>" + ul.h + "</small>";
+    $("o-h").innerHTML = num(d.h, 1) + " <small>" + ul.h + "</small>";
+    $("o-s").innerHTML = num(d.s, 4) + " <small>" + ul.s + "</small>";
+    var ent = ENTERED[state.pair];
+    $("row-press").className = "kv" + (ent.P ? "" : " ro");
+    $("row-temp").className = "kv" + (ent.T ? "" : " ro");
+    $("row-h").className = "kv" + (ent.H ? "" : " ro");
+    $("row-s").className = "kv" + (ent.S ? "" : " ro");
+    setMsg(st.x !== null && st.x !== undefined
+      ? "Inside the dome: properties are the liquid–vapor mix at quality x."
+      : (st.phase === "liquid" ? "Below the saturation temperature at this pressure." : "Above the saturation temperature at this pressure."), false);
+  }
+
+  function solve() {
+    var pair = state.pair, unit = state.unit;
+    clearOut();
+    var st = null, msg = "", err = false;
+    var P = readField("P"), T = readField("T"), H = readField("H"), Sv = readField("S"), X = readField("X");
+    try {
+      if (pair === "PT") {
+        if (!isFinite(P) || !isFinite(T)) { msg = "Enter pressure and temperature."; }
+        else {
+          var Psi = fromDisp("P", P), Tsi = fromDisp("T", T);
+          st = S.statePT(Psi, Tsi);
+          if (st.err === "P") { msg = RANGE_MSG[unit].P; err = true; }
+          else if (st.err === "T") { msg = RANGE_MSG[unit].T; err = true; }
+          else if (st.phase === "sat") { msg = "On the saturation line — quality is undefined. Use P + x or T + x."; st = null; err = true; }
+        }
+      } else if (pair === "PH") {
+        if (!isFinite(P) || !isFinite(H)) { msg = "Enter pressure and enthalpy."; }
+        else {
+          st = S.statePH(fromDisp("P", P), fromDisp("h", H));
+          if (st.err === "P") { msg = RANGE_MSG[unit].P; err = true; }
+          else if (st.err === "hlow" || st.err === "hhigh") { msg = "Enthalpy is outside the IF97 range at this pressure."; err = true; }
+        }
+      } else if (pair === "PS") {
+        if (!isFinite(P) || !isFinite(Sv)) { msg = "Enter pressure and entropy."; }
+        else {
+          st = S.statePS(fromDisp("P", P), fromDisp("s", Sv));
+          if (st.err === "P") { msg = RANGE_MSG[unit].P; err = true; }
+          else if (st.err === "slow" || st.err === "shigh") { msg = "Entropy is outside the IF97 range at this pressure."; err = true; }
+        }
+      } else if (pair === "PX") {
+        if (!isFinite(P) || !isFinite(X)) { msg = "Enter pressure and quality x."; }
+        else if (X < 0 || X > 1) { msg = "Quality x must be between 0 and 1."; err = true; }
+        else {
+          st = S.statePX(fromDisp("P", P), X);
+          if (st.err === "P") { msg = "Pressure must be within 0.089–2,000 psia for a saturated state."; err = true; }
+        }
+      } else { // TX
+        if (!isFinite(T) || !isFinite(X)) { msg = "Enter temperature and quality x."; }
+        else if (X < 0 || X > 1) { msg = "Quality x must be between 0 and 1."; err = true; }
+        else if (T < 32.02 || T > (unit === "IP" ? IP.Tout(S.tsatP(S.P_MAX)) : S.tsatP(S.P_MAX) - 273.15)) {
+          var top = unit === "IP" ? IP.Tout(S.tsatP(S.P_MAX)) : S.tsatP(S.P_MAX) - 273.15;
+          msg = "Saturation temperature must be 32.02–" + top.toFixed(2) + " " + U[unit].t + " (saturation pressure up to 2,000 psia)."; err = true;
+        } else {
+          st = S.stateTX(fromDisp("T", T), X);
+          if (st.err) { msg = RANGE_MSG[unit].T; err = true; }
+        }
+      }
+    } catch (e) { st = null; msg = "Could not evaluate that state." + (e && e.message ? " [" + e.message + "]" : ""); err = true; }
+
+    if (st && !st.err) {
+      state.last = st;
+      syncTsWindow(st);
+      showState(st);
+      placeMarkers(st);
+      markPrintRow(st);
+    } else {
+      state.last = null;
+      syncTsWindow(null);
+      if (!msg) msg = "Enter two properties to solve the state.";
+      setMsg(msg, err);
+      placeMarkers(null);
+      markPrintRow(null);
+    }
+  }
+
+  /* ------------------------------------------------------------ controls -- */
+  var EXAMPLES = {
+    IP: { PT: [100, 400], TX: [300, 0.8], X: 0.85 },
+    SI: { PT: [1, 300], TX: [150, 0.8], X: 0.85 }
+  };
+  function setExample() {
+    var ex = EXAMPLES[state.unit], pair = state.pair;
+    ["P", "T", "H", "S", "X"].forEach(function (k) { $(FIELDS[k]).value = ""; });
+    if (pair === "PT") {
+      $(FIELDS.P).value = String(ex.PT[0]); $(FIELDS.T).value = String(ex.PT[1]);
+    } else if (pair === "PH" || pair === "PS") {
+      var st = S.statePT(fromDisp("P", ex.PT[0]), fromDisp("T", ex.PT[1]));
+      $(FIELDS.P).value = String(ex.PT[0]);
+      if (pair === "PH") $(FIELDS.H).value = state.unit === "IP" ? IP.hout(st.h).toFixed(2) : st.h.toFixed(1);
+      else $(FIELDS.S).value = state.unit === "IP" ? IP.sout(st.s).toFixed(4) : st.s.toFixed(4);
+    } else if (pair === "PX") {
+      $(FIELDS.P).value = String(ex.PT[0]); $(FIELDS.X).value = String(ex.X);
+    } else {
+      $(FIELDS.T).value = String(ex.TX[0]); $(FIELDS.X).value = String(ex.TX[1]);
+    }
+    solve();
+  }
+  $("example").addEventListener("click", setExample);
+
+  $("unit-seg").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-unit]");
+    if (!b || b.dataset.unit === state.unit) return;
+    var old = state.unit, nw = b.dataset.unit;
+    // convert any entered values to the new display units
+    var P = readField("P"), T = readField("T"), H = readField("H"), Sv = readField("S"), X = readField("X");
+    state.unit = nw;
+    ["P", "T", "H", "S", "X"].forEach(function (k) { $(FIELDS[k]).value = ""; });
+    if (isFinite(P)) {
+      var mpa = old === "IP" ? P * ESC : P;
+      $(FIELDS.P).value = nw === "IP" ? String(parseFloat((mpa / ESC).toPrecision(5))) : String(parseFloat(mpa.toPrecision(4)));
+    }
+    if (isFinite(T)) {
+      var k = old === "IP" ? (T + 459.67) * 5 / 9 : T + 273.15;
+      $(FIELDS.T).value = nw === "IP" ? String(parseFloat((k * 9 / 5 - 459.67).toPrecision(5))) : String(parseFloat((k - 273.15).toPrecision(4)));
+    }
+    if (isFinite(H)) {
+      var kj = old === "IP" ? H * 2.326 : H;
+      $(FIELDS.H).value = nw === "IP" ? String(parseFloat((kj / 2.326).toPrecision(5))) : String(parseFloat(kj.toPrecision(5)));
+    }
+    if (isFinite(Sv)) {
+      var sj = old === "IP" ? Sv * 4.1868 : Sv;
+      $(FIELDS.S).value = nw === "IP" ? String(parseFloat((sj / 4.1868).toPrecision(5))) : String(parseFloat(sj.toPrecision(5)));
+    }
+    if (isFinite(X)) $(FIELDS.X).value = String(X);
+    Array.prototype.forEach.call($("unit-seg").children, function (x) {
+      x.classList.toggle("active", x.dataset.unit === nw);
+    });
+    updateFieldVisibility();
+    renderShSelect();
+    renderTable();
+    built = {};
+    initTsWin();
+    ensureCharts();
+    updateViews();
+    solve();
+  });
+
+  $("view-seg").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-view]");
+    if (!b) return;
+    state.view = b.dataset.view;
+    Array.prototype.forEach.call($("view-seg").children, function (x) {
+      x.classList.toggle("active", x === b);
+    });
+    updateViews();
+    ensureCharts();
+    if (state.last) placeMarkers(state.last); else placeMarkers(null);
+  });
+
+  $("chips").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-chart]");
+    if (!b) return;
+    var k = b.dataset.chart;
+    state.charts[k] = !state.charts[k];
+    b.setAttribute("aria-pressed", state.charts[k] ? "true" : "false");
+    updateViews();
+    ensureCharts();
+    if (state.last) placeMarkers(state.last); else placeMarkers(null);
+  });
+
+  $("table-seg").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-table]");
+    if (!b) return;
+    state.table = b.dataset.table;
+    Array.prototype.forEach.call($("table-seg").children, function (x) {
+      x.classList.toggle("active", x === b);
+    });
+    $("sh-pick").style.display = state.table === "sh" ? "" : "none";
+    renderTable();
+    markPrintRow(state.last);
+  });
+  $("sh-p").addEventListener("change", function () {
+    state.shP[state.unit] = parseFloat(this.value);
+    renderTable();
+    markPrintRow(state.last);
+  });
+
+  $("pair-seg").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-pair]");
+    if (!b) return;
+    state.pair = b.dataset.pair;
+    Array.prototype.forEach.call($("pair-seg").children, function (x) {
+      x.classList.toggle("active", x === b);
+    });
+    updateFieldVisibility();
+    solve();
+  });
+  ["in-p", "in-t", "in-h", "in-s", "in-x"].forEach(function (id) {
+    $(id).addEventListener("input", solve);
+    $(id).addEventListener("keydown", function (e) { if (e.key === "Enter") solve(); });
+  });
+
+  /* ------------------------------------------------------------ print / PNG */
+  function markPrintRow(st) {
+    var tbl = $("steam-table");
+    Array.prototype.forEach.call(tbl.querySelectorAll("tr.print-hide"), function (r) {
+      r.classList.remove("print-hide");
+    });
+    if (state.view !== "tables") return;
+    var rows = Array.prototype.slice.call(tbl.querySelectorAll("tbody tr"));
+    if (!rows.length) return;
+    if (!st) {
+      // no solved state: still print a one-page snippet (first 15 rows)
+      rows.forEach(function (r, k) { if (k >= 15) r.classList.add("print-hide"); });
+      return;
+    }
+    var idx = 0, i;
+    if (state.table === "satT") {
+      var T = state.unit === "IP" ? IP.Tout(st.T) : st.T - 273.15;
+      var best = 1e9;
+      rows.forEach(function (r, k) {
+        var v = parseFloat(r.cells[0].textContent.replace(/,/g, ""));
+        if (Math.abs(v - T) < best) { best = Math.abs(v - T); idx = k; }
+      });
+    } else if (state.table === "satP") {
+      var P = state.unit === "IP" ? IP.Pout(st.P) : st.P;
+      var bestp = 1e9;
+      rows.forEach(function (r, k) {
+        var v = parseFloat(r.cells[0].textContent.replace(/,/g, ""));
+        var e = Math.abs(Math.log(v) - Math.log(P));
+        if (e < bestp) { bestp = e; idx = k; }
+      });
+    } else {
+      var T2 = state.unit === "IP" ? IP.Tout(st.T) : st.T - 273.15;
+      var b2 = 1e9;
+      rows.forEach(function (r, k) {
+        var v = parseFloat(r.cells[0].textContent.replace(/,/g, ""));
+        if (Math.abs(v - T2) < b2) { b2 = Math.abs(v - T2); idx = k; }
+      });
+    }
+    var lo = Math.max(0, Math.min(rows.length - 15, idx - 7));
+    var hi = Math.min(rows.length, lo + 15);
+    rows.forEach(function (r, k) {
+      if (k < lo || k >= hi) r.classList.add("print-hide");
+    });
+  }
+  function preparePrint() {
+    var n = ORDER.filter(function (k) { return state.charts[k]; }).length;
+    document.body.setAttribute("data-print", state.view === "tables" ? "tables" : "charts" + n);
+    markPrintRow(state.last);
+  }
+  window.addEventListener("beforeprint", preparePrint);
+  window.addEventListener("afterprint", function () {
+    Array.prototype.forEach.call(document.querySelectorAll("tr.print-hide"), function (r) {
+      r.classList.remove("print-hide");
+    });
+  });
+
+  function firstActive() {
+    for (var i = 0; i < ORDER.length; i++) if (state.charts[ORDER[i]]) return ORDER[i];
+    return null;
+  }
+  $("btn-png").addEventListener("click", function () {
+    var k = firstActive();
+    if (!k || !built[k]) return;
+    var svg = $("chart-" + k);
+    var clone = svg.cloneNode(true);
+    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    var d = document.createElementNS("http://www.w3.org/2000/svg", "style");
+    d.textContent = SC.style() + ".dfill{fill:#f4f7fb}";
+    clone.insertBefore(d, clone.firstChild);
+    var data = new XMLSerializer().serializeToString(clone);
+    var img = new Image();
+    img.onload = function () {
+      var c = document.createElement("canvas");
+      c.width = 2000; c.height = 1580;
+      var ctx = c.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      var a = document.createElement("a");
+      a.download = "steam-" + k + ".png";
+      a.href = c.toDataURL("image/png");
+      a.click();
+    };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(data);
+  });
+  $("btn-print").addEventListener("click", function () { preparePrint(); window.print(); });
+
+  /* ------------------------------------------------------------ selftest -- */
+  if (/selftest/.test(location.search)) {
+    var res = S.selftest();
+    var box = document.createElement("div");
+    box.style.cssText = "position:fixed;inset:0;z-index:99;background:#fff;padding:24px;font:12px/1.6 monospace;overflow:auto;white-space:pre";
+    box.textContent = "SELFTEST  " + res.ok + " passed, " + res.bad + " failed\n\n" + res.lines.join("\n");
+    document.body.appendChild(box);
+  }
+
+  /* ------------------------------------------------------------ init ------ */
+  updateFieldVisibility();
+  renderShSelect();
+  renderTable();
+  updateViews();
+  initTsWin();
+  ensureCharts();
+  solve();
+})();
+</script>
+</body>
+</html>
