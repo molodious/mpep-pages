@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steel Pipe Friction Table &amp; Calculator | Mechanical PE Exam Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#203364; --red:#dd2743;
+  --ink:#203364; --muted:#69727d; --line:#e2e5e9; --soft:#f4f5f7;
+  --panel:#fff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:Poppins,"Segoe UI",Arial,sans-serif;background:var(--soft)!important;color:var(--ink);
+  font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;
+  height:100vh;overflow:hidden;display:flex;flex-direction:column;
+}
+.topbar{height:4px;background:var(--red);flex:none}
+.site-header{background:#fff;border-bottom:1px solid var(--line);flex:none}
+.header-inner{max-width:none;margin:0 auto;padding:10px 16px;display:flex;
+  align-items:center;gap:16px}
+.logo{height:36px;width:auto;display:block}
+.page-title{font-family:Oswald,"Segoe UI",Arial,sans-serif;font-size:22px;line-height:1.1;
+  margin:0;font-weight:600;letter-spacing:.2px;color:var(--navy);flex:1;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-actions{display:flex;align-items:center;gap:8px;flex:none}
+.header-actions .btn{padding:7px 10px;font-size:11.5px}
+.btn{font:inherit;font-size:12.5px;font-weight:600;border-radius:6px;padding:8px 12px;
+  border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.btn.primary{background:var(--red);color:#fff}
+.btn.primary:hover{background:#c31f3a}
+.btn.ghost{background:#fff;border-color:#d5d9de;color:var(--navy)}
+.btn.ghost:hover{border-color:var(--navy)}
+.segmented{display:inline-flex;background:#e9ecf0;border-radius:6px;padding:2px;gap:2px}
+.segmented button{border:0;background:transparent;font:inherit;font-size:12px;
+  padding:5px 10px;border-radius:4px;color:var(--muted);cursor:pointer}
+.segmented button.active{background:#fff;color:var(--navy);font-weight:600;
+  box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.segmented.sm button{font-size:11px;padding:4px 8px}
+
+.app{max-width:none;margin:12px auto;padding:0 16px;width:100%;
+  flex:1;min-height:0;display:flex;flex-direction:column}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 660px;
+  grid-template-rows:minmax(0,1fr);gap:14px;align-items:stretch;
+  margin:0 auto;flex:1;min-height:0;width:100%}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04);min-height:0}
+.chart-card{padding:8px 8px 2px;display:flex;flex-direction:column;min-height:0}
+.chart-wrap{width:100%;flex:1;min-height:0;display:flex;
+  align-items:center;justify-content:center;position:relative}
+.chart-wrap svg{display:block;width:100%;height:100%;cursor:crosshair}
+.chart-meta{font-size:10.5px;color:var(--muted);text-align:right;padding:3px 4px 2px;flex:none}
+
+.panel{display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto;
+  scrollbar-width:thin;padding-right:2px}
+.panel>.card{flex:0 0 auto;padding:9px 12px}
+.h3{font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 8px;display:flex;align-items:center;
+  justify-content:space-between;gap:8px}
+.h3 .note{text-transform:none;letter-spacing:0;font-weight:500;font-size:10px;color:#9aa3ad}
+
+.static-line{font-size:10.5px;color:var(--muted);margin:-4px 0 8px}
+.static-line b{color:var(--navy);font-weight:600}
+.lnk{border:0;background:none;font:inherit;font-size:10px;color:#8a939d;cursor:pointer;
+  text-decoration:underline;padding:0}
+.lnk:hover{color:var(--red);background:none}
+.btn:focus-visible,.lnk:focus-visible,.tools-inner a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.opt{text-transform:none;letter-spacing:0;font-weight:500;color:#a8b0ba;margin-left:4px}
+.input-wrap input.computed{background:#f2f3f5;border-color:transparent;color:var(--navy);
+  font-weight:600;cursor:default}
+.input-wrap input.computed:focus{outline:none;border-color:transparent}
+.field{margin-bottom:7px}
+.field-row{display:flex;gap:8px}
+.field-row>.field{flex:1;min-width:0}
+.field-row.three>.field{flex:1 1 0}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:10.5px;font-weight:600;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.input-wrap{position:relative}
+.input-wrap input,.input-wrap select{
+  width:100%;height:34px;border:1px solid #d5d9de;border-radius:6px;background:#fff;
+  color:var(--navy);font:inherit;font-size:13.5px;padding:0 40px 0 10px;
+  font-variant-numeric:tabular-nums}
+.input-wrap select{padding-right:10px}
+.input-wrap input:focus,.input-wrap select:focus{
+  outline:2px solid rgba(221,39,67,.28);border-color:var(--red)}
+.input-wrap .unit{position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  font-size:11px;color:var(--muted);pointer-events:none}
+
+.kv{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:4px 0;border-bottom:1px solid #f2f4f6}
+.kv:last-child{border-bottom:0;padding-bottom:0}
+.kv:first-child{padding-top:0}
+.kv .k{font-size:11.5px;color:var(--muted)}
+.kv .v{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--navy)}
+.kv .v small{font-size:10.5px;font-weight:500;color:var(--muted);margin-left:3px}
+.kv.ro .v::after{content:"auto";font-size:8px;letter-spacing:.08em;text-transform:uppercase;
+  color:#a8b0ba;border:1px solid #e6e9ed;border-radius:3px;padding:0 3px;margin-left:6px;
+  vertical-align:1px}
+
+.callout{display:block;font-size:11px;color:var(--muted);line-height:1.5;
+  background:#f8f9fb;border:1px solid #eceef1;border-radius:6px;padding:7px 9px;margin-top:2px}
+.callout b{color:var(--navy);font-weight:600}
+.callout.warn{background:#fdf4f5;border-color:#f3dde1}
+.callout.warn b{color:#b42318}
+.regime{font-size:10.5px;color:var(--muted);line-height:1.45;padding-top:8px}
+.regime b{color:var(--navy);font-weight:600}
+.res-head{display:grid;grid-template-columns:132px minmax(0,1fr) 108px;gap:14px;
+  font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#a8b0ba;
+  padding:0 0 5px;border-bottom:1px solid var(--line)}
+.res{display:grid;grid-template-columns:132px minmax(0,1fr) 108px;gap:2px 16px;
+  align-items:center;padding:6px 0;border-bottom:1px solid #f2f4f6}
+.res:last-of-type{border-bottom:0}
+.res .k{font-size:13px;color:var(--muted);line-height:1.3}
+.res .fx{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:3px;
+  font-size:13px;color:#3d5175;line-height:1.2;font-variant-numeric:tabular-nums}
+.res .fx>span{white-space:nowrap}
+.res .sub{font-size:10.5px;color:#8a939d;white-space:normal}
+.res .v{font-size:15px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;
+  color:var(--navy);white-space:nowrap}
+.res .v small{font-size:10.5px;font-weight:500;color:var(--muted);margin-left:3px}
+.tag{font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:#a8b0ba;
+  border:1px solid #e6e9ed;border-radius:3px;padding:0 3px;margin-left:4px;vertical-align:1px}
+
+/* stacked fraction */
+.frac{display:inline-flex;flex-direction:column;align-items:center;
+  vertical-align:middle;margin:0 1px;line-height:1.18}
+.frac>span{display:block;padding:0 3px;white-space:nowrap}
+.frac>span:first-child{border-bottom:1px solid #9aa3ad;padding-bottom:2px}
+.frac>span:last-child{padding-top:2px}
+.method{font-size:10px;color:#9aa3ad;padding-top:6px;border-top:1px solid #f2f4f6;
+  margin-top:8px;font-variant-numeric:tabular-nums}
+.fml{color:#5a6577;font-weight:600}
+.chart-meta .fml{color:#5a6577;font-weight:600}
+
+.eps-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px 12px;margin-top:8px}
+.eps-grid div{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;
+  color:#3d4a63;border-bottom:1px solid #f4f6f8;padding:3px 0}
+.eps-grid .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.eps-grid .v{color:var(--navy);font-weight:600;font-variant-numeric:tabular-nums;
+  white-space:nowrap}
+.eps-grid div.on{background:#fdf5f6}
+details.ref summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;
+  align-items:center;font-size:10.5px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--muted)}
+details.ref summary::-webkit-details-marker{display:none}
+details.ref summary::after{content:"+";font-size:14px;line-height:1;color:#9aa3ad}
+details.ref[open] summary::after{content:"–"}
+details.ref summary span{font-weight:500;letter-spacing:0;text-transform:none;
+  font-size:10px;color:#9aa3ad;margin-left:auto;margin-right:8px}
+
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #d5d9de;
+  border-radius:6px;box-shadow:0 4px 14px rgba(16,24,40,.14);padding:7px 9px;
+  font-size:10.5px;line-height:1.5;color:var(--navy);min-width:190px;z-index:6;display:none}
+.tip .row{display:flex;justify-content:space-between;gap:12px;white-space:nowrap}
+.tip .row span:first-child{color:var(--muted)}
+.tip b{font-variant-numeric:tabular-nums}
+
+footer.tools{border-top:1px solid var(--line);margin-top:12px;background:#fff;flex:none}
+.tools-inner{max-width:none;margin:0 auto;padding:12px 16px;display:flex;
+  align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.tools-inner .lbl{font-weight:600;color:#8a939d;letter-spacing:.04em;text-transform:uppercase;
+  font-size:9.5px;margin-right:4px}
+.tools-inner a{color:var(--navy);text-decoration:none;border-bottom:1px solid #dfe3e8;
+  padding-bottom:1px}
+.tools-inner a:hover{border-color:var(--red);color:var(--red)}
+.tools-inner .sep{color:#c8ced6}
+.tools-inner .cur{color:#a0a7b0}
+
+.st-ok{color:#1a7f4b;font-weight:600}
+.st-fail{color:#b42318;font-weight:600}
+
+@media screen and (max-width:1180px){
+  /* stacked layout: chart on top, panel below, normal page scroll */
+  html,body{height:auto}
+  body{display:block;overflow-x:hidden;overflow-y:auto}
+  .app{display:block;margin:12px auto}
+  .work{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:12px}
+  .chart-wrap{flex:none;aspect-ratio:1000 / 790}
+  .panel{overflow:visible;padding-right:0}
+}
+@media screen and (max-width:700px){
+  .header-inner{flex-wrap:wrap;padding:10px 12px;gap:8px 12px}
+  .page-title{white-space:normal;overflow:visible;font-size:18px;flex:1 1 120px}
+  .header-actions{flex:1 1 100%;flex-wrap:wrap}
+  .app{padding:0 10px;margin:10px auto}
+  .work{gap:10px}
+  .chart-card{padding:6px 6px 2px}
+  .chart-meta{text-align:left}
+  .res-head{display:none}
+  .res{grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:7px 0;align-items:start}
+  .res .k{grid-column:1 / -1;font-size:11px}
+  .res .fx{grid-column:1;min-width:0;font-size:12px}
+  .res .v{grid-column:2;font-size:14px;align-self:center}
+  .eps-grid{grid-template-columns:1fr 1fr}
+}
+@media screen and (max-width:480px){
+  .field-row.three{flex-wrap:wrap}
+  .field-row.three>.field{flex:1 1 calc(50% - 4px)}
+  .field-row.three>.field:last-child:nth-child(odd){flex-basis:100%}
+}
+@media print{
+  @page{size:letter landscape;margin:.35in}
+  body{height:auto;overflow:visible;display:block;background:#fff!important;font-size:10px}
+  .topbar,.header-actions,footer.tools,.lnk{display:none!important}
+  .app{margin:0;padding:0;display:block}
+  .work{display:flex;gap:8px;align-items:flex-start}
+  .chart-card{flex:0 0 6.4in;width:6.4in;padding:5px;height:4.9in;overflow:hidden}
+  .chart-wrap svg{height:4.35in;width:auto;max-width:6.2in;margin:0 auto}
+  .panel{display:block;flex:1;overflow:visible}
+  .panel>.card{margin:0 0 5px;padding:7px 9px}
+  .refcard,details.ref{display:none!important}
+  .res-head{display:none}
+  .res{grid-template-columns:64px minmax(0,1fr) 58px;gap:1px 6px;padding:2px 0}
+  .res .k{font-size:7.2px;line-height:1.2}
+  .res .fx{font-size:8px;line-height:1.35}
+  .res .sub{font-size:6.4px;margin-left:3px}
+  .res .v{font-size:9.5px}
+  .res .v small{font-size:7px}
+  .frac{margin:0 1px}
+  .frac>span{padding:0 1px}
+  .tag{font-size:6px;padding:0 2px}
+  .regime{font-size:7.5px;padding-top:4px}
+  .kv{padding:2px 0}
+  .kv .k{font-size:8.5px}
+  .kv .v{font-size:9.5px}
+  .field{margin-bottom:4px}
+  .field label{font-size:7.5px;margin-bottom:2px}
+  .input-wrap input,.input-wrap select{height:20px;font-size:9.5px;padding:0 28px 0 6px}
+  .callout{font-size:8.5px;padding:5px 7px}
+  .eps-grid div{font-size:8.5px;padding:1px 0}
+  .card{break-inside:avoid;page-break-inside:avoid}
+}
+
+</style>
+<style>
+.work{grid-template-columns:minmax(0,1fr) 432px}
+.pipe-card{display:flex;flex-direction:column;padding:12px 14px 10px;min-height:0}
+.pipe-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px;flex:none}
+.pipe-head .t1{font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.pipe-head .t2{font-size:10.5px;color:#8a939d;white-space:nowrap}
+.pipe-body{display:flex;gap:16px;align-items:stretch;flex:1;min-height:0}
+.grid-wrap{flex:1;min-width:0;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+table.pt{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
+table.pt th{position:sticky;top:0;z-index:1;background:#f7f8fa;font-size:10px;font-weight:600;color:#7d8791;
+  padding:4px 3px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;line-height:1.25}
+table.pt th:first-child{text-align:left;padding-left:7px;position:sticky;left:0;z-index:3;background:#f7f8fa}
+table.pt th .sub{display:block;font-size:7.5px;font-weight:500;color:#a8b0ba;letter-spacing:0}
+table.pt th.col-on{background:#fbeff1;color:var(--navy)}
+table.pt td{padding:4px 3px;text-align:right;border-bottom:1px solid #f1f3f5;color:var(--navy);white-space:nowrap}
+table.pt td:first-child{text-align:left;font-weight:600;padding-left:7px;cursor:pointer;position:sticky;left:0;z-index:1;background:#fff}
+table.pt tr:hover td:first-child{background:#fafbfc}
+table.pt tr.on td:first-child{background:#fbeff1}
+table.pt td.col-on{background:#fdf6f7}
+table.pt tr{cursor:pointer}
+table.pt tr:hover td{background:#fafbfc}
+table.pt tr.on td{background:#fbeff1;font-weight:600}
+table.pt tr.on td:first-child{box-shadow:inset 2px 0 0 var(--red)}
+table.pt tr:last-child td{border-bottom:0}
+.c-side{flex:0 0 128px;width:128px;display:flex;flex-direction:column;gap:4px;align-self:flex-start;max-height:100%;overflow-y:auto;scrollbar-width:thin}
+.c-title{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.c-head{display:flex;justify-content:space-between;font-size:9.5px;color:#8a939d;padding:0 4px 3px;border-bottom:1px solid var(--line)}
+.c-row{display:flex;justify-content:space-between;padding:4px 5px;border-radius:4px;font-size:12px;
+  font-variant-numeric:tabular-nums;color:var(--navy);cursor:pointer;border-bottom:1px solid #f4f5f7}
+.c-row:hover{background:#fafbfc}
+.c-row.on{background:#fbeff1}
+.c-row .c{font-weight:600}
+.c-note{font-size:10px;line-height:1.5;color:#8a939d;padding-top:6px;border-top:1px solid #eef0f3;margin-top:2px}
+.pipe-foot{font-size:10px;color:#9aa3ad;text-align:right;padding-top:6px;flex:none}
+.panel .h3 .lnk{text-transform:none;letter-spacing:0}
+.panel .field select{font:inherit;font-size:12.5px;height:32px;border:1px solid #d5d9de;border-radius:6px;background:#fff;color:var(--navy);padding:0 8px;width:100%}
+.panel .kv .v small{margin-left:4px}
+.regime.err{color:#b42318}
+.callout.warn{margin-top:2px}
+.note{font-size:10.5px;color:#8a939d;line-height:1.55;padding-top:2px}
+.row-hidden{display:none!important}
+@media screen and (max-width:1180px){
+  .work{grid-template-columns:minmax(0,1fr)}
+  .grid-wrap{max-height:62vh}
+}
+@media screen and (max-width:700px){
+  .pipe-body{flex-direction:column;align-items:stretch}
+  .grid-wrap{flex:0 0 auto;width:100%;max-height:62vh}
+  .c-side{flex:none;width:100%}
+  .pipe-head{flex-direction:column;gap:2px}
+}
+@media print{
+  html,body{height:auto!important;overflow:visible!important}
+  body{display:block!important;font-size:9px}
+  .header-actions,#btn-print,.lnk,.pair-row,.pipe-foot,.c-note{display:none!important}
+  .site-header .header-inner{padding:0 0 5px;gap:12px}
+  .page-title{font-size:18px}
+  .logo{height:28px}
+  .app{margin:0;padding:0;display:block}
+  .work{display:flex!important;gap:10px;align-items:flex-start}
+  .pipe-card{flex:1 1 auto;padding:0;border:0;min-height:0}
+  .grid-wrap{overflow:visible!important;border:1px solid #d5d9de}
+  table.pt{font-size:8px}
+  table.pt th{font-size:6.5px;padding:3px 4px}
+  table.pt td{padding:3px 4px}
+  .c-row{font-size:8px;padding:2px 4px}
+  .c-title,.c-head{font-size:7px}
+  .panel{flex:0 0 2.7in;width:2.7in;display:flex!important;flex-direction:column;gap:6px;overflow:visible!important;padding:0!important}
+  .panel>.card{padding:6px 8px;margin:0}
+  .h3{font-size:8px;margin-bottom:4px}
+  .field{margin-bottom:3px}
+  .field label{font-size:7px;margin-bottom:1px}
+  .input-wrap input,.panel .field select{height:20px;font-size:9px;padding:0 8px}
+  .kv{padding:2px 0}
+  .kv .k{font-size:8px}
+  .kv .v{font-size:9.5px}
+  .regime,.note,.callout{font-size:7.5px}
+  .card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <img class="logo" src="data:image/png;base64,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" alt="Mechanical PE Exam Prep">
+    <h1 class="page-title">Steel Pipe Friction</h1>
+    <div class="header-actions">
+      <button class="btn ghost" id="btn-print">Print</button>
+      <a class="btn primary" href="https://mechanicalpeexamprep.com/courses/">Explore MPEP courses</a>
+    </div>
+  </div>
+</header>
+
+<div class="app">
+  <div class="work">
+    <div class="card pipe-card">
+      <div class="pipe-head">
+        <span class="t1">Friction loss, ft per 100 ft</span>
+        <span class="t2">Water &middot; Sch 40 (standard weight) &middot; C = 100</span>
+      </div>
+      <div class="pipe-body">
+        <div class="grid-wrap">
+          <table class="pt" id="pipe-grid"></table>
+        </div>
+        <div class="c-side">
+          <div class="c-title">C correction</div>
+          <div class="c-head"><span>C</span><span>&times; loss</span></div>
+          <div id="c-list"></div>
+          <div class="c-note">Hazen-Williams: factors are exactly (100/C)<sup>1.852</sup>. C = 100 assumes aged, rough steel &mdash; not the 0.03&ndash;0.09 mm of commercial steel.</div>
+        </div>
+      </div>
+      <div class="pipe-foot">Rows are gpm, columns are Schedule 40 sizes (ID in inches below the size). Blank cells fall outside 1&ndash;15 fps. Click a cell to set flow and size.</div>
+    </div>
+
+    <div class="panel">
+      <div class="card">
+        <div class="h3">Given <button class="lnk" id="example" type="button">example</button></div>
+        <div class="pair-row">
+          <div class="segmented sm" id="mode-seg">
+            <button type="button" data-mode="loss" class="active">Head loss</button><button type="button" data-mode="size">Pipe size</button>
+          </div>
+        </div>
+        <div class="field" id="f-q">
+          <label for="in-q">Flow</label>
+          <div class="input-wrap"><input id="in-q" inputmode="decimal" placeholder="&mdash;" autocomplete="off"><span class="unit">gpm</span></div>
+        </div>
+        <div class="field" id="f-size">
+          <label for="in-size">Pipe size <span class="opt">Schedule 40</span></label>
+          <div class="input-wrap"><select id="in-size"></select></div>
+        </div>
+        <div class="field" id="f-max">
+          <label for="in-max">Maximum head loss</label>
+          <div class="input-wrap"><input id="in-max" inputmode="decimal" placeholder="&mdash;" autocomplete="off"><span class="unit">ft/100 ft</span></div>
+        </div>
+        <div class="field" id="f-c">
+          <label for="in-c">C factor <span class="opt">Hazen-Williams</span></label>
+          <div class="input-wrap"><select id="in-c"></select></div>
+        </div>
+        <div class="field" id="f-len">
+          <label for="in-len">Length <span class="opt">optional</span></label>
+          <div class="input-wrap"><input id="in-len" inputmode="decimal" placeholder="&mdash;" autocomplete="off"><span class="unit">ft</span></div>
+        </div>
+        <div class="field" id="f-k" style="margin-bottom:0">
+          <label for="in-k">Fittings &Sigma;K <span class="opt">optional</span></label>
+          <div class="input-wrap"><input id="in-k" inputmode="decimal" placeholder="&mdash;" autocomplete="off"><span class="unit">&Sigma;K</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="h3">Result</div>
+        <div class="kv ro" id="r-row-id"><span class="k" id="r-id-k">Inside diameter</span><span class="v" id="r-id">&mdash;</span></div>
+        <div class="kv ro" id="r-row-size"><span class="k">Schedule 40 size</span><span class="v" id="r-size">&mdash;</span></div>
+        <div class="kv ro"><span class="k">Velocity</span><span class="v" id="r-v">&mdash;</span></div>
+        <div class="kv ro"><span class="k">Reynolds number</span><span class="v" id="r-re">&mdash;</span></div>
+        <div class="kv ro"><span class="k" id="r-hw-k">Head loss</span><span class="v" id="r-hw">&mdash;</span></div>
+        <div class="kv ro"><span class="k" id="r-psi-k">Pressure loss</span><span class="v" id="r-psi">&mdash;</span></div>
+        <div class="kv" id="r-row-tot"><span class="k">Total friction loss</span><span class="v" id="r-tot">&mdash;</span></div>
+        <div class="kv" id="r-row-psitot"><span class="k">Total pressure drop</span><span class="v" id="r-psitot">&mdash;</span></div>
+        <div class="kv" id="r-row-fit"><span class="k">Fittings loss</span><span class="v" id="r-fit">&mdash;</span></div>
+        <div class="regime" id="regime">Enter a flow and pipe size to solve.</div>
+      </div>
+
+      <div class="card" id="cmp-card">
+        <div class="h3">Method comparison <span class="opt">water, 60 &deg;F</span></div>
+        <div class="kv ro" id="cmp-row-hw"><span class="k" id="cmp-hw-k">Hazen-Williams, C = 100</span><span class="v" id="cmp-hw">&mdash;</span></div>
+        <div class="kv ro" id="cmp-row-d"><span class="k">Darcy-Weisbach, &epsilon; = 0.00015 ft</span><span class="v" id="cmp-d">&mdash;</span></div>
+        <div class="callout warn" id="cmp-callout" hidden></div>
+        <div class="note" id="cmp-note" hidden></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="tools">
+  <div class="tools-inner">
+    <!-- Link only live tools; all five tools are live. -->
+    <span class="lbl">More tools</span>
+    <a href="https://mechanicalpeexamprep.com/psychrometrics/">Psychrometric Chart</a><span class="sep">·</span>
+    <a href="https://mechanicalpeexamprep.com/moody-diagram/">Moody Diagram</a><span class="sep">·</span>
+    <a href="https://mechanicalpeexamprep.com/steam-tables/">Steam Tables</a><span class="sep">·</span>
+    <span class="cur">Steel Pipe Friction</span><span class="sep">·</span>
+    <a href="https://mechanicalpeexamprep.com/refrigerant-p-h/">Refrigerant P–h Chart</a>
+  </div>
+</footer>
+
+<script>
+/* Flow engine: Darcy-Weisbach, Colebrook-White, Hazen-Williams.
+   I-P units throughout: ft, lbm, s, °F, gpm, psi. */
+(function (root) {
+  "use strict";
+
+  var G = 32.174;
+
+  var FLUIDS = {
+    water60: { label: "Water, 60 °F", nu: 1.217e-5, rho: 62.36 }
+  };
+
+  /* ── moist-free standard air, I-P ────────────────────────────────────────
+     rho from the standard atmosphere and the ideal-gas law, mu from a 0.7
+     power law, both good over the range a duct question uses. */
+  var P_SEA = 14.696;          // psia
+  var R_AIR = 53.35;           // ft·lbf/(lbm·°R)
+  var MU_REF = 1.22e-5;        // lbm/(ft·s) at 70 °F
+  var T_REF = 530;             // °R
+
+  function airPressure(altFt) {
+    return P_SEA * Math.pow(1 - 6.8756e-6 * altFt, 5.2559);
+  }
+
+  function airProps(tempF, altFt) {
+    var T = (tempF || 70) + 459.67;
+    var p = airPressure(altFt || 0);
+    var rho = p * 144 / (R_AIR * T);
+    var mu = MU_REF * Math.pow(T / T_REF, 0.7);
+    return { rho: rho, mu: mu, nu: mu / rho, p: p, T: T };
+  }
+
+  /* circular equivalent of a rectangular duct, ASHRAE form */
+  function circularEquivalent(a, b) {
+    return 1.30 * Math.pow(a * b, 0.625) / Math.pow(a + b, 0.25);
+  }
+
+  /* duct friction: cfm, diameter in, length ft -> in. wg */
+  var INWG_PSF = 5.204;        // lbf/ft² per in. wg
+  var EPS_DUCT = 0.0003;       // ft, the handbook chart's roughness
+
+  function ductLoss(cfm, D, L, air) {
+    var Dft = D / 12;
+    var A = Math.PI * Dft * Dft / 4;
+    var Vfpm = cfm / A;
+    var V = Vfpm / 60;
+    var Re = V * Dft / air.nu;
+    var f = frictionFactor(Re, EPS_DUCT / Dft);
+    var dpPer100 = f * (100 / Dft) * air.rho * V * V / (2 * G) / INWG_PSF;
+    var vp = Math.pow(Vfpm / 4005, 2) * (air.rho / 0.075);
+    return {
+      Vfpm: Vfpm, V: V, Re: Re, f: f, regime: regime(Re),
+      dpPer100: dpPer100, loss: dpPer100 * L / 100, vp: vp
+    };
+  }
+
+  /* diameter that hits a target friction rate at a given flow */
+  function ductDiameter(cfm, targetPer100, air) {
+    return bisect(1, 120, function (D) {
+      return targetPer100 - ductLoss(cfm, D, 100, air).dpPer100;
+    });
+  }
+
+  var SCH40 = [
+    ["1/2", 0.622], ["3/4", 0.824], ["1", 1.049], ["1-1/4", 1.380],
+    ["1-1/2", 1.610], ["2", 2.067], ["2-1/2", 2.469], ["3", 3.068],
+    ["4", 4.026], ["5", 5.047], ["6", 6.065], ["8", 7.981],
+    ["10", 10.020], ["12", 11.938]
+  ];
+
+  var ROUGHNESS = [
+    ["Drawn tubing, glass", 0.000005],
+    ["Commercial steel", 0.00015],
+    ["Galvanized iron", 0.0005],
+    ["Cast iron", 0.00085],
+    ["Concrete", 0.001],
+    ["Riveted steel", 0.003]
+  ];
+
+  function colebrook(Re, rr) {
+    var f = 0.02, i, x;
+    for (i = 0; i < 60; i++) {
+      x = -2 * Math.log10(Math.max(rr, 1e-12) / 3.7 + 2.51 / (Re * Math.sqrt(f)));
+      f = 1 / (x * x);
+    }
+    return f;
+  }
+
+  function frictionFactor(Re, rr) {
+    if (Re < 2300) return 64 / Re;
+    return colebrook(Re, rr);
+  }
+
+  function regime(Re) {
+    if (Re < 2000) return "Laminar";
+    if (Re < 4000) return "Critical";
+    if (Re < 12000) return "Transition";
+    return "Fully turbulent";
+  }
+
+  /* V in fps, D in inches, L in ft, eps in ft, nu in ft2/s */
+  function solveVD(V, D, L, eps, sumK, nu) {
+    var Dft = D / 12;
+    var Re = V * Dft / nu;
+    var rr = eps / Dft;
+    var f = frictionFactor(Re, rr);
+    var hv = V * V / (2 * G);
+    var hfFric = L > 0 ? f * (L / Dft) * hv : NaN;
+    var hfMinor = L > 0 ? sumK * hv : NaN;
+    return {
+      V: V, Re: Re, rr: rr, f: f, regime: regime(Re), hv: hv,
+      hfFric: hfFric, hfMinor: hfMinor,
+      hf: (L > 0 ? hfFric + hfMinor : NaN)
+    };
+  }
+
+  function relativeRoughnessFromF(Re, f) {
+    if (!(Re > 0) || !(f > 0)) return NaN;
+    return 3.7 * (Math.pow(10, -1 / (2 * Math.sqrt(f))) - 2.51 / (Re * Math.sqrt(f)));
+  }
+
+  /* Q in gpm -> velocity in fps, for callers that start from flow */
+  function velocityFromFlow(Q, D) {
+    var A = Math.PI * Math.pow(D / 12, 2) / 4;
+    return (Q / 448.831) / A;
+  }
+
+  /* D in inches, Q in gpm, L in ft, eps in ft */
+  function solveLoss(D, Q, L, eps, sumK, fluid) {
+    fluid = fluid || FLUIDS.water60;
+    var Dft = D / 12;
+    var A = Math.PI * Dft * Dft / 4;
+    var V = (Q / 448.831) / A;
+    var Re = V * Dft / fluid.nu;
+    var rr = eps / Dft;
+    var f = frictionFactor(Re, rr);
+    var hv = V * V / (2 * G);
+    var hfFric = f * (L / Dft) * hv;
+    var hfMinor = sumK * hv;
+    var hf = hfFric + hfMinor;
+    return {
+      V: V, Re: Re, rr: rr, f: f, regime: regime(Re), hv: hv,
+      hfFric: hfFric, hfMinor: hfMinor, hf: hf,
+      psi: hf * fluid.rho / 144,
+      psiFric: hfFric * fluid.rho / 144,
+      psiPer100: hfFric * fluid.rho / 144 * 100 / L
+    };
+  }
+
+  function bisect(lo, hi, fn, iter) {
+    var i, mid, v;
+    for (i = 0; i < (iter || 80); i++) {
+      mid = (lo + hi) / 2;
+      v = fn(mid);
+      if (v > 0) hi = mid; else lo = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
+  /* largest allowable friction loss per 100 ft -> diameter (inches) */
+  function solveDiameter(Q, maxLossPer100, eps, sumK, fluid, L) {
+    L = L || 100;
+    /* loss falls as diameter rises, so the bisection sign is inverted */
+    var f = function (D) {
+      var r = solveLoss(D, Q, L, eps, sumK, fluid);
+      return maxLossPer100 - (r.hfFric / L * 100);
+    };
+    return bisect(0.25, 48, f);
+  }
+
+  /* fixed diameter + allowable loss per 100 ft -> flow (gpm) */
+  function solveFlow(D, maxLossPer100, eps, sumK, fluid, L) {
+    L = L || 100;
+    var f = function (Q) {
+      var r = solveLoss(D, Q, L, eps, sumK, fluid);
+      return (r.hfFric / L * 100) - maxLossPer100;
+    };
+    return bisect(0.05, 200000, f);
+  }
+
+  /* Hazen-Williams (the form the PE handbook tables use) */
+  function hazenWilliams(gpm, D, C) {
+    var Q = gpm / 448.831, dft = D / 12;
+    return 4.52 * Math.pow(Q, 1.852) /
+      (Math.pow(C, 1.852) * Math.pow(dft, 4.8704)) * 100;
+  }
+
+  function selftest() {
+    var out = [], ok = 0, bad = 0;
+    function chk(name, got, want, tol) {
+      var pass = Math.abs(got - want) <= (tol || 1e-6);
+      if (pass) ok++; else bad++;
+      out.push((pass ? "PASS " : "FAIL ") + name +
+        "  got " + Number(got).toPrecision(7) + "  want " + want);
+    }
+    chk("colebrook Re=1e5 rr=0.0002", colebrook(1e5, 0.0002), 0.019005, 5e-6);
+    chk("colebrook Re=1e6 rr=0.0005", colebrook(1e6, 0.0005), 0.017207, 5e-6);
+    chk("colebrook Re=1e7 rr=0.001", colebrook(1e7, 0.001), 0.019667, 5e-6);
+    chk("colebrook Re=5e3 rr=0.002", colebrook(5e3, 0.002), 0.039566, 5e-6);
+    chk("laminar f=64/Re", frictionFactor(1000, 0.001), 0.064, 1e-12);
+
+    var r = solveLoss(4.026, 400, 250, 0.00015, 0, FLUIDS.water60);
+    chk("V 4in 400gpm", r.V, 10.0810, 5e-4);
+    chk("Re 4in 400gpm", r.Re, 277910, 20);
+    chk("f 4in 400gpm", r.f, 0.018012, 5e-6);
+    chk("hf 250ft", r.hfFric, 21.1972, 5e-3);
+
+    var d = solveDiameter(400, 5, 0.00015, 0, FLUIDS.water60);
+    var back = solveLoss(d, 400, 100, 0.00015, 0, FLUIDS.water60);
+    chk("solveDiameter round-trip", back.hfFric, 5, 1e-4);
+    var q = solveFlow(4.026, 5, 0.00015, 0, FLUIDS.water60);
+    var back2 = solveLoss(4.026, q, 100, 0.00015, 0, FLUIDS.water60);
+    chk("solveFlow round-trip", back2.hfFric, 5, 1e-4);
+    /* psi <-> ft of head conversion used by the UI */
+    chk("5 psi/100ft in ft of head", 5 / (FLUIDS.water60.rho / 144), 11.546, 1e-3);
+
+    chk("HW C=100 4in 400gpm", hazenWilliams(400, 4.026, 100), 14.74, 0.02);
+
+    /* universal path: V, D, nu, eps */
+    var u = solveVD(10, 4, 250, 0.0005, 0, 1e-5);
+    chk("solveVD Re", u.Re, 333333.3, 1);
+    chk("solveVD eps/D", u.rr, 0.0015, 1e-9);
+    chk("solveVD f", u.f, 0.022393, 5e-6);
+    chk("solveVD velocity head", u.hv, 1.5540, 1e-4);
+    chk("solveVD head loss", u.hfFric, 26.0997, 5e-3);
+    /* Colebrook inverse: f -> eps/D */
+    chk("eps/D from f round-trip",
+        relativeRoughnessFromF(333333.3, 0.022393), 0.0015, 2e-6);
+    chk("eps/D from smooth-curve f",
+        Math.abs(relativeRoughnessFromF(1e6, colebrook(1e6, 0))), 0, 1e-6);
+
+    /* duct: standard air, 14 in, 2000 cfm */
+    var air = airProps(70, 0);
+    chk("air rho at 70F sea level", air.rho, 0.074890, 1e-6);
+    chk("air nu at 70F sea level", air.nu, 1.628353e-4, 1e-10);
+    var du = ductLoss(2000, 14, 100, air);
+    chk("duct velocity fpm", du.Vfpm, 1870.883, 1e-3);
+    chk("duct Re", du.Re, 223405.3, 0.5);
+    chk("duct f", du.f, 0.0172277, 1e-7);
+    chk("duct dp/100", du.dpPer100, 0.321086, 1e-6);
+    chk("duct velocity pressure", du.vp, 0.217896, 1e-6);
+    chk("circular equivalent 14x12", circularEquivalent(14, 12), 14.1585, 1e-4);
+
+    return { ok: ok, bad: bad, lines: out };
+  }
+
+  root.Flow = {
+    G: G, FLUIDS: FLUIDS, SCH40: SCH40, ROUGHNESS: ROUGHNESS,
+    colebrook: colebrook, frictionFactor: frictionFactor, regime: regime,
+    relativeRoughnessFromF: relativeRoughnessFromF,
+    solveVD: solveVD, velocityFromFlow: velocityFromFlow,
+    airProps: airProps, airPressure: airPressure,
+    circularEquivalent: circularEquivalent, ductLoss: ductLoss,
+    ductDiameter: ductDiameter, EPS_DUCT: EPS_DUCT,
+    solveLoss: solveLoss, solveDiameter: solveDiameter, solveFlow: solveFlow,
+    hazenWilliams: hazenWilliams, selftest: selftest
+  };
+})(window);
+
+</script>
+<script>
+/* Water pipe friction engine: Hazen-Williams as used by the handbook's
+   Standard Weight (Schedule 40) steel tables (C = 100 base, correction
+   (100/C)^1.852), plus a Darcy-Weisbach cross-check at commercial steel. */
+(function (root) {
+  "use strict";
+  var HW_K = 10.44 * 100;          // ft per 100 ft: h = K Q^1.852 / (C^1.852 D^4.8704)
+  var WATER = { label: "Water, 60 \u00b0F", rho: 62.36, nu: 1.217e-5 };
+  var EPS_NEW_STEEL = 0.00015;     // ft, commercial steel per the Moody page
+  var C_LIST = [150, 140, 130, 120, 110, 100, 90, 80, 70, 60];
+
+  function hwPer100(Q, D, C) {
+    if (!(Q > 0) || !(D > 0) || !(C > 0)) return NaN;
+    return HW_K * Math.pow(Q, 1.852) / (Math.pow(C, 1.852) * Math.pow(D, 4.8704));
+  }
+  function velocity(Q, D) {
+    if (!(Q > 0) || !(D > 0)) return NaN;
+    return (Q / 448.831) / (Math.PI * Math.pow(D / 12, 2) / 4);
+  }
+  function cFactor(C) { return Math.pow(100 / C, 1.852); }
+  function psiPer100(ftPer100) { return ftPer100 * WATER.rho / 144; }
+  function psiPerFt(ft) { return ft * WATER.rho / 144; }
+  function velHead(V) { return V * V / (2 * 32.174); }
+
+  function sch40Index(nominal) {
+    var L = root.Flow.SCH40, i;
+    for (i = 0; i < L.length; i++) if (L[i][0] === nominal) return i;
+    return -1;
+  }
+  function sch40ById(nominal) { return root.Flow.SCH40[sch40Index(nominal)]; }
+
+  /* flow + size + C -> Hazen-Williams and Darcy-Weisbach side by side */
+  function solve(Q, D, C, L, sumK) {
+    var F = root.Flow;
+    var V = velocity(Q, D);
+    var hw100 = hwPer100(Q, D, C);
+    var hwPSI100 = psiPer100(hw100);
+    var hvf = velHead(V);
+    var minor = sumK > 0 ? sumK * hvf : 0;
+    var dr = F.solveLoss(D, Q, 100, EPS_NEW_STEEL, 0, WATER);
+    var drH = dr.hfFric;                 // ft per 100 ft
+    var drPSI100 = psiPer100(drH);
+    var out = {
+      V: V, Re: dr.Re, regime: dr.regime, f: dr.f,
+      hw100: hw100, hwPSI100: hwPSI100,
+      darcy100: drH, darcyPSI100: drPSI100,
+      diffPct: (hwPSI100 - drPSI100) / drPSI100 * 100,
+      factor: cFactor(C),
+      hfTotal: NaN, psiTotal: NaN, totalWithFittings: NaN
+    };
+    if (L > 0) {
+      out.hfTotal = hw100 * L / 100;
+      out.psiTotal = psiPerFt(out.hfTotal);
+      out.minor = minor;
+      out.totalWithFittings = out.hfTotal + minor;
+    }
+    return out;
+  }
+
+  /* smallest Schedule 40 size whose Hazen-Williams loss is at or below max ft/100 */
+  function sizeForLoss(Q, maxFt100, C) {
+    var L = root.Flow.SCH40, i, h;
+    for (i = 0; i < L.length; i++) {
+      h = hwPer100(Q, L[i][1], C);
+      if (h <= maxFt100) return { nominal: L[i][0], D: L[i][1], hw100: h, V: velocity(Q, L[i][1]), index: i };
+    }
+    return null;
+  }
+
+  /* continuous minimum inside diameter for the same limit */
+  function diameterForLoss(Q, maxFt100, C) {
+    if (!(Q > 0) || !(maxFt100 > 0) || !(C > 0)) return NaN;
+    return Math.pow(HW_K * Math.pow(Q, 1.852) / (Math.pow(C, 1.852) * maxFt100), 1 / 4.8704);
+  }
+
+  /* equivalent Darcy roughness for this C at this Q/D (water 60 F), ft */
+  function impliedRoughness(Q, D, C) {
+    var F = root.Flow, target = hwPer100(Q, D, C), lo = 0, hi = 0.05, mid, i, h;
+    if (!isFinite(target)) return NaN;
+    for (i = 0; i < 60; i++) {
+      mid = (lo + hi) / 2;
+      h = F.solveLoss(D, Q, 100, mid, 0, WATER).hfFric;
+      if (h > target) hi = mid; else lo = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
+  function selftest() {
+    var out = [], ok = 0, bad = 0;
+    function chk(name, got, want, tol) {
+      var pass = isFinite(got) && Math.abs(got - want) <= tol;
+      if (pass) ok++; else bad++;
+      out.push((pass ? "PASS " : "FAIL ") + name + "  got " + Number(got).toPrecision(7) + "  want " + want);
+    }
+    // handbook Standard Weight steel table fixtures (ft/100 ft, C=100)
+    chk("0.5in 0.5gpm hd/100", hwPer100(0.5, 0.622, 100), 0.6, 0.06);
+    chk("0.75in 1.5gpm hd/100", hwPer100(1.5, 0.824, 100), 1.1, 0.06);
+    chk("1in 2gpm hd/100", hwPer100(2, 1.049, 100), 0.6, 0.06);
+    chk("2in 20gpm hd/100", hwPer100(20, 2.067, 100), 1.6, 0.08);
+    chk("4in 65gpm hd/100", hwPer100(65, 4.026, 100), 0.54, 0.03);
+    chk("4in 300gpm hd/100", hwPer100(300, 4.026, 100), 9.1, 0.15);
+    chk("6in 220gpm hd/100", hwPer100(220, 6.065, 100), 0.70, 0.04);
+    chk("12in 1000gpm hd/100", hwPer100(1000, 11.938, 100), 0.43, 0.03);
+    // velocities match the same table rows
+    chk("2in 20gpm velocity", velocity(20, 2.067), 1.91, 0.02);
+    chk("4in 300gpm velocity", velocity(300, 4.026), 7.56, 0.02);
+    chk("12in 1000gpm velocity", velocity(1000, 11.938), 2.87, 0.02);
+    // C correction factors from the handbook table
+    [["150", 0.47], ["140", 0.54], ["130", 0.62], ["120", 0.71], ["110", 0.84],
+     ["100", 1.00], ["90", 1.22], ["80", 1.51], ["70", 1.93], ["60", 2.57]].forEach(function (r) {
+      chk("C=" + r[0] + " factor", cFactor(parseFloat(r[0])), r[1], 0.015);
+    });
+    var s = solve(400, 4.026, 100, 100, 0);
+    chk("solve 4in 400gpm V", s.V, 10.081, 0.01);
+    chk("solve 4in 400gpm hw/100", s.hw100, 15.39, 0.1);
+    chk("solve 4in 400gpm HW psi/100", s.hwPSI100, 6.67, 0.05);
+    chk("solve 4in 400gpm Darcy psi/100", s.darcyPSI100, 3.67, 0.05);
+    var sz = sizeForLoss(400, 5, 100);
+    chk("size for 400gpm @5ft/100 -> 6in", sz && sz.D, 6.065, 1e-9);
+    chk("continuous D for 400gpm @5ft/100", diameterForLoss(400, 5, 100), 5.073, 0.02);
+    chk("implied roughness 4in 400gpm C=100 (mm)", impliedRoughness(400, 4.026, 100) * 304.8, 0.56, 0.08);
+    return { ok: ok, bad: bad, lines: out };
+  }
+
+  root.Pipe = {
+    HW_K: HW_K, WATER: WATER, EPS_NEW_STEEL: EPS_NEW_STEEL, C_LIST: C_LIST,
+    hwPer100: hwPer100, velocity: velocity, cFactor: cFactor, psiPer100: psiPer100,
+    psiPerFt: psiPerFt, velHead: velHead, sch40Index: sch40Index, sch40ById: sch40ById,
+    solve: solve, sizeForLoss: sizeForLoss, diameterForLoss: diameterForLoss,
+    impliedRoughness: impliedRoughness, selftest: selftest
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var F = window.Flow, P = window.Pipe;
+  var $ = function (id) { return document.getElementById(id); };
+  var ROWS = [0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 15, 20, 30, 40, 50, 60, 80, 100, 125, 150, 200, 250, 300, 400, 500, 750, 1000, 1500, 2000, 3000];
+  var HAND_C = [[150, "0.47"], [140, "0.54"], [130, "0.62"], [120, "0.71"], [110, "0.84"],
+    [100, "1.00"], [90, "1.22"], [80, "1.51"], [70, "1.93"], [60, "2.57"]];
+  var state = { mode: "loss", C: 100, size: "" };
+
+  function num(v, d) {
+    return isFinite(v) ? v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) : "—";
+  }
+  function sig(v, n) {
+    if (!isFinite(v)) return "—";
+    return parseFloat(v.toPrecision(n || 3)).toLocaleString("en-US", { maximumFractionDigits: 6 });
+  }
+
+  /* ---------------- left table ---------------- */
+  function renderGrid() {
+    var html = "<thead><tr><th>gpm</th>";
+    F.SCH40.forEach(function (s) {
+      html += "<th data-size='" + s[0] + "'>" + s[0] + "<span class='sub'>" + s[1].toFixed(3) + "</span></th>";
+    });
+    html += "</tr></thead><tbody>";
+    ROWS.forEach(function (q) {
+      html += "<tr data-q='" + q + "'><td class='gpm'>" + q.toLocaleString("en-US") + "</td>";
+      F.SCH40.forEach(function (s) {
+        var V = P.velocity(q, s[1]);
+        var ok = V >= 1 && V <= 15;
+        html += "<td data-size='" + s[0] + "'>" + (ok ? num(P.hwPer100(q, s[1], 100), 2) : "—") + "</td>";
+      });
+      html += "</tr>";
+    });
+    $("pipe-grid").innerHTML = html + "</tbody>";
+    updateGridHighlight();
+  }
+  function updateGridHighlight() {
+    var Q = val("in-q");
+    Array.prototype.forEach.call($("pipe-grid").querySelectorAll("tbody tr"), function (tr) {
+      tr.classList.toggle("on", isFinite(Q) && Math.abs(parseFloat(tr.dataset.q) - Q) < 1e-9);
+    });
+    Array.prototype.forEach.call($("pipe-grid").querySelectorAll("[data-size]"), function (c) {
+      c.classList.toggle("col-on", c.dataset.size === state.size);
+    });
+  }
+  function renderCList() {
+    var html = "";
+    HAND_C.forEach(function (r) {
+      html += "<div class='c-row" + (r[0] === state.C ? " on" : "") + "' data-c='" + r[0] + "'><span class='c'>" + r[0] + "</span><span>" + r[1] + "</span></div>";
+    });
+    $("c-list").innerHTML = html;
+  }
+  function renderSelects() {
+    var html = "<option value=''>—</option>";
+    F.SCH40.forEach(function (s) { html += "<option value='" + s[0] + "'" + (s[0] === state.size ? " selected" : "") + ">" + s[0] + " in. (ID " + s[1].toFixed(3) + ")</option>"; });
+    $("in-size").innerHTML = html;
+    html = "";
+    [150, 140, 130, 120, 110, 100, 90, 80, 70, 60].forEach(function (c) {
+      html += "<option value='" + c + "'" + (c === state.C ? " selected" : "") + ">" + c + "</option>";
+    });
+    $("in-c").innerHTML = html;
+  }
+
+  /* ---------------- solver ---------------- */
+  function val(id) {
+    var raw = $(id).value.trim();
+    if (raw === "") return NaN;
+    var v = parseFloat(raw);
+    return isFinite(v) ? v : NaN;
+  }
+  function clearOut() {
+    ["r-id", "r-size", "r-v", "r-re", "r-hw", "r-psi", "r-tot", "r-psitot", "r-fit"].forEach(function (id) { $(id).innerHTML = "—"; });
+    ["r-row-tot", "r-row-psitot", "r-row-fit", "r-row-size"].forEach(function (id) { $(id).classList.add("row-hidden"); });
+    $("cmp-hw").innerHTML = "—"; $("cmp-d").innerHTML = "—";
+    $("cmp-callout").hidden = true; $("cmp-note").hidden = true;
+  }
+  function setMsg(msg, err) {
+    var r = $("regime"); r.textContent = msg; r.className = "regime" + (err ? " err" : "");
+  }
+  function updateFields() {
+    var loss = state.mode === "loss";
+    $("f-size").style.display = loss ? "" : "none";
+    $("f-len").style.display = loss ? "" : "none";
+    $("f-k").style.display = loss ? "" : "none";
+    $("f-max").style.display = loss ? "none" : "";
+    $("r-id-k").textContent = loss ? "Inside diameter" : "Minimum inside diameter";
+    $("r-hw-k").textContent = loss ? "Head loss" : "Head loss, selected size";
+    $("r-psi-k").textContent = loss ? "Pressure loss" : "Pressure loss, selected size";
+  }
+  function solve() {
+    clearOut();
+    updateGridHighlight();
+    var Q = val("in-q"), C = state.C, L = val("in-len"), K = val("in-k");
+    if (!isFinite(Q)) { setMsg("Enter a flow rate in gpm.", true); return; }
+    if (Q <= 0) { setMsg("Flow must be greater than zero.", true); return; }
+    var D, res, r, nominal;
+    if (state.mode === "loss") {
+      if (!state.size) { setMsg("Choose a nominal pipe size.", true); return; }
+      var s = P.sch40ById(state.size);
+      nominal = s[0]; D = s[1];
+      r = P.solve(Q, D, C, isFinite(L) ? L : 0, isFinite(K) ? K : 0);
+      $("r-row-id").classList.remove("row-hidden");
+      $("r-id-k").textContent = "Inside diameter";
+      $("r-id").innerHTML = num(D, 3) + " <small>in.</small>";
+      $("r-v").innerHTML = num(r.V, 2) + " <small>fps</small>";
+      $("r-re").innerHTML = (r.Re >= 1e5 ? sig(r.Re / 1e5, 4) + " &times; 10<sup>5</sup>" : num(r.Re, 0)) + " <small>" + r.regime + "</small>";
+      $("r-hw").innerHTML = num(r.hw100, 2) + " <small>ft/100 ft</small>";
+      $("r-psi").innerHTML = num(r.hwPSI100, 2) + " <small>psi/100 ft</small>";
+      if (isFinite(L) && L > 0) {
+        $("r-row-tot").classList.remove("row-hidden");
+        $("r-tot").innerHTML = num(r.hfTotal, 1) + " <small>ft</small>";
+        $("r-row-psitot").classList.remove("row-hidden");
+        $("r-psitot").innerHTML = num(r.psiTotal, 2) + " <small>psi</small>";
+        if (isFinite(K) && K > 0) {
+          $("r-row-fit").classList.remove("row-hidden");
+          $("r-fit").innerHTML = num(r.minor, 2) + " <small>ft</small> · total with fittings " + num(r.totalWithFittings, 1) + " ft";
+        }
+      } else if (isFinite(K) && K > 0) {
+        $("r-row-fit").classList.remove("row-hidden");
+        $("r-fit").innerHTML = num(r.minor, 2) + " <small>ft</small> <small>(enter length for total)</small>";
+      }
+      var extra = (r.V < 1 || r.V > 15) ? " Velocity is outside the handbook table band (1–15 fps), so this point is off the printed grid." : "";
+      setMsg("C = " + C + (isFinite(L) && L > 0 ? " · " + num(L, 0) + " ft" : "") + ". " + r.regime + "." + extra, false);
+      showComparison(Q, D, C, r);
+    } else {
+      var maxL = val("in-max");
+      if (!isFinite(maxL) || maxL <= 0) { setMsg("Enter the maximum allowable head loss in ft per 100 ft.", true); return; }
+      var Dmin = P.diameterForLoss(Q, maxL, C);
+      var pick = P.sizeForLoss(Q, maxL, C);
+      $("r-row-id").classList.remove("row-hidden");
+      $("r-id-k").textContent = "Minimum inside diameter";
+      $("r-id").innerHTML = num(Dmin, 3) + " <small>in.</small>";
+      if (!pick) {
+        setMsg("No Schedule 40 size up to 12 in. meets " + num(maxL, 2) + " ft/100 ft at " + num(Q, 0) + " gpm with C = " + C + ".", true);
+        return;
+      }
+      $("r-row-size").classList.remove("row-hidden");
+      $("r-size").innerHTML = pick.nominal + " <small>in. (ID " + pick.D.toFixed(3) + ")</small>";
+      var r2 = P.solve(Q, pick.D, C, 0, 0);
+      $("r-v").innerHTML = num(r2.V, 2) + " <small>fps</small>";
+      $("r-re").innerHTML = (r2.Re >= 1e5 ? sig(r2.Re / 1e5, 4) + " &times; 10<sup>5</sup>" : num(r2.Re, 0)) + " <small>" + r2.regime + "</small>";
+      $("r-hw").innerHTML = num(r2.hw100, 2) + " <small>ft/100 ft</small>";
+      $("r-psi").innerHTML = num(r2.hwPSI100, 2) + " <small>psi/100 ft</small>";
+      state.size = pick.nominal;
+      renderSelects(); updateGridHighlight();
+      setMsg("Smallest Schedule 40 size with loss at or below " + num(maxL, 2) + " ft/100 ft: " + pick.nominal + " in.", false);
+      showComparison(Q, pick.D, C, r2);
+    }
+  }
+  function showComparison(Q, D, C, r) {
+    $("cmp-hw-k").textContent = "Hazen-Williams, C = " + C;
+    $("cmp-hw").innerHTML = num(r.hwPSI100, 2) + " <small>psi/100 ft</small>";
+    $("cmp-d").innerHTML = num(r.darcyPSI100, 2) + " <small>psi/100 ft</small>";
+    var d = r.diffPct;
+    var word = d >= 0 ? "more" : "less";
+    $("cmp-callout").hidden = false;
+    $("cmp-callout").innerHTML = "At C = " + C + ", Hazen-Williams predicts <b>" + num(Math.abs(d), 0) + "% " + word + "</b> loss than Darcy-Weisbach at commercial steel (&epsilon; = 0.00015 ft) for this flow and size.";
+    if (C === 100) {
+      $("cmp-callout").innerHTML = "C = 100 overstates loss by <b>" + num(Math.abs(d), 0) + "%</b> vs commercial steel at this point. The handbook table offers one C; the tool shows both.";
+    }
+    var epsFt = P.impliedRoughness(Q, D, C);
+    $("cmp-note").hidden = false;
+    $("cmp-note").innerHTML = "Hazen-Williams has no viscosity term, so a C does not map to a single roughness. At this size and flow, C = " + C +
+      " implies &epsilon; &asymp; " + num(epsFt * 304.8, 2) + " mm. Across the C = 100 table the implied roughness drifts roughly 0.4&ndash;1.2 mm (aged or cast iron, not new steel). New commercial steel behaves like C &asymp; 135.";
+  }
+
+  /* ---------------- controls ---------------- */
+  $("mode-seg").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-mode]"); if (!b) return;
+    state.mode = b.dataset.mode;
+    Array.prototype.forEach.call($("mode-seg").children, function (x) { x.classList.toggle("active", x === b); });
+    updateFields(); solve();
+  });
+  $("pipe-grid").addEventListener("click", function (e) {
+    var td = e.target.closest("td"); if (!td) return;
+    var tr = td.closest("tr[data-q]"); if (!tr) return;
+    if (td.classList.contains("gpm")) {
+      $("in-q").value = tr.dataset.q;
+    } else if (td.dataset.size) {
+      $("in-q").value = tr.dataset.q;
+      state.size = td.dataset.size;
+      renderSelects();
+      if (state.mode === "size") { $("mode-seg").querySelector("[data-mode='loss']").click(); return; }
+    } else return;
+    updateGridHighlight();
+    solve();
+  });
+  $("c-list").addEventListener("click", function (e) {
+    var row = e.target.closest(".c-row"); if (!row) return;
+    state.C = parseInt(row.dataset.c, 10);
+    renderCList(); renderSelects(); solve();
+  });
+  $("in-size").addEventListener("change", function () { state.size = this.value; updateGridHighlight(); solve(); });
+  $("in-c").addEventListener("change", function () { state.C = parseInt(this.value, 10); renderCList(); solve(); });
+  ["in-q", "in-max", "in-len", "in-k"].forEach(function (id) { $(id).addEventListener("input", solve); });
+  $("example").addEventListener("click", function () {
+    if (state.mode === "size") {
+      $("in-q").value = "400"; $("in-max").value = "5"; state.C = 100;
+    } else {
+      $("in-q").value = "400"; state.size = "4"; $("in-len").value = "250"; $("in-k").value = "0"; state.C = 100;
+    }
+    renderCList(); renderSelects(); solve();
+    var wrap = document.querySelector(".grid-wrap"), sel = $("pipe-grid").querySelector("tr.on");
+    if (wrap && sel) wrap.scrollTop = Math.max(0, sel.offsetTop - wrap.clientHeight / 2 + sel.offsetHeight / 2);
+    updateGridHighlight();
+  });
+  $("btn-print").addEventListener("click", function () { window.print(); });
+
+  if (/selftest/.test(location.search)) {
+    var res = P.selftest();
+    var box = document.createElement("div");
+    box.style.cssText = "position:fixed;inset:0;z-index:99;background:#fff;padding:24px;font:12px/1.6 monospace;overflow:auto;white-space:pre";
+    box.textContent = "SELFTEST  " + res.ok + " passed, " + res.bad + " failed\n\n" + res.lines.join("\n");
+    document.body.appendChild(box);
+  }
+
+  renderGrid(); renderCList(); renderSelects(); updateFields(); solve();
+})();
+</script>
+</body>
+</html>
