@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tools | Mechanical PE Exam Prep</title>
-<meta name="description" content="Mechanical PE exam tools: psychrometric chart and calculator, Moody diagram and friction factor, and IAPWS-IF97 steam tables with T-s, P-h and h-s diagrams.">
+<meta name="description" content="Mechanical PE exam tools: psychrometric chart and calculator, Moody diagram and friction factor, IAPWS-IF97 steam tables with T-s, P-h and h-s diagrams, Schedule 40 steel pipe friction tables, and refrigerant P-h charts with saturation tables.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -23,10 +23,12 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:30px 24px 36px}
 .hero{text-align:center;max-width:780px;margin:0 auto 24px}
 h1{font-family:Oswald,"Segoe UI",Arial,sans-serif;font-weight:600;font-size:38px;line-height:1.1;letter-spacing:.3px;color:var(--navy);margin:0 0 8px}
 .hero p{margin:0 auto;color:#4d5764;font-size:14.5px;max-width:620px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.tool{display:flex;flex-direction:column;background:var(--panel);border:1px solid rgba(32,51,100,.12);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 8px rgba(16,24,40,.06);transition:transform .15s ease,box-shadow .15s ease}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.tool{grid-column:span 2;display:flex;flex-direction:column;background:var(--panel);border:1px solid rgba(32,51,100,.12);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 8px rgba(16,24,40,.06);transition:transform .15s ease,box-shadow .15s ease}
 a.tool,a.tool:link,a.tool:visited,a.tool:hover,a.tool:focus{color:inherit!important;text-decoration:none!important}
 .tool:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(16,24,40,.12)}
+.tool:nth-child(4){grid-column:2 / span 2}
+.tool:nth-child(5){grid-column:4 / span 2}
 .thumb{height:150px;background:#f7f8fb;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:10px 14px}
 .thumb svg{width:100%;height:100%;display:block}
 .tool-body{padding:15px 18px 16px;display:flex;flex-direction:column;flex:1}
@@ -44,6 +46,7 @@ footer.site{background:#000;color:#fff;text-align:left;flex:none}
 .copyright{margin:6px 0 0;font-size:13px;color:#fff}
 @media (max-width:900px){
   .grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .tool,.tool:nth-child(4),.tool:nth-child(5){grid-column:auto}
   h1{font-size:32px}
   main{padding:22px 16px 30px}
   .header-inner{padding:10px 16px}
@@ -140,6 +143,85 @@ footer.site{background:#000;color:#fff;text-align:left;flex:none}
       <div class="tool-body">
         <h2>Steam Tables &amp; Steam Property Diagrams</h2>
         <p>IAPWS-IF97 steam tables with a state solver and T&ndash;s, P&ndash;h and h&ndash;s (Mollier) diagrams, in I-P or SI units.</p>
+        <span class="open">Open tool <span class="arrow">&rarr;</span></span>
+      </div>
+    </a>
+    <a class="tool" href="https://mechanicalpeexamprep.com/steel-pipe-friction/">
+      <div class="thumb">
+        <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <clipPath id="tblclip"><rect x="34" y="18" width="252" height="110" rx="6"/></clipPath>
+          </defs>
+          <g clip-path="url(#tblclip)">
+            <!-- selected column (4 in) -->
+            <rect x="203" y="18" width="42" height="110" fill="#dde8f4"/>
+            <!-- selected row (400 gpm, 4th data row) -->
+            <rect x="34" y="83" width="252" height="15" fill="#d3e1f1"/>
+            <!-- header -->
+            <rect x="34" y="18" width="252" height="20" fill="#203364"/>
+            <!-- grid lines -->
+            <g stroke="#c9d4e1" stroke-width="1.1">
+              <path d="M34 53 H286 M34 68 H286 M34 83 H286 M34 98 H286 M34 113 H286"/>
+              <path d="M80 38 V128 M121 38 V128 M162 38 V128 M203 38 V128 M245 38 V128"/>
+            </g>
+            <!-- selected cell -->
+            <rect x="203" y="83" width="42" height="15" fill="#dd2743"/>
+          </g>
+          <!-- header pipe cross-sections, growing with size -->
+          <g fill="none" stroke="#f7f8fb" stroke-width="1.7">
+            <circle cx="100.5" cy="28" r="3.2"/>
+            <circle cx="141.5" cy="28" r="3.9"/>
+            <circle cx="182.5" cy="28" r="4.6"/>
+            <circle cx="224"   cy="28" r="5.3"/>
+            <circle cx="265.5" cy="28" r="5.9"/>
+          </g>
+          <!-- header corner: flow arrow -->
+          <path d="M48 28 H64 M59 23.5 L64 28 L59 32.5" fill="none" stroke="#f7f8fb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- row flow ticks, growing with gpm -->
+          <g fill="none" stroke="#7f9ab8" stroke-width="2" stroke-linecap="round">
+            <path d="M46 45.5 H54"/>
+            <path d="M46 60.5 H58"/>
+            <path d="M46 75.5 H62"/>
+            <path d="M46 90.5 H66"/>
+            <path d="M46 105.5 H70"/>
+            <path d="M46 120.5 H73"/>
+          </g>
+          <!-- outer border -->
+          <rect x="34" y="18" width="252" height="110" rx="6" fill="none" stroke="#203364" stroke-width="1.7"/>
+          <!-- selected-cell ring (pipe cross-section) -->
+          <circle cx="224" cy="90.5" r="4.6" fill="none" stroke="#fff" stroke-width="1.8"/>
+        </svg>
+      </div>
+      <div class="tool-body">
+        <h2>Steel Pipe Friction Table &amp; Calculator</h2>
+        <p>Read Hazen-Williams friction loss for Schedule 40 steel pipe, size a line for a target loss, and compare against Darcy-Weisbach.</p>
+        <span class="open">Open tool <span class="arrow">&rarr;</span></span>
+      </div>
+    </a>
+    <a class="tool" href="https://mechanicalpeexamprep.com/refrigerant-p-h/">
+      <div class="thumb">
+        <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M22 132 V12 M22 132 H302" fill="none" stroke="#203364" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- saturation dome -->
+          <path d="M40 126 C 70 112, 100 60, 134 34 C 140 29, 150 29, 158 34 C 190 58, 214 100, 236 126 Z" fill="#edf2f8" stroke="none"/>
+          <!-- isotherms: flat across the dome, falling away in the superheated region -->
+          <g fill="none" stroke-linecap="round">
+            <path d="M124 46 H 170 C 212 46, 248 62, 280 88" stroke="#b9c9db" stroke-width="1.5"/>
+            <path d="M80 86 H 204 C 230 86, 256 98, 284 116" stroke="#9db4cc" stroke-width="1.6"/>
+          </g>
+          <!-- dome outline -->
+          <path d="M40 126 C 70 112, 100 60, 134 34 C 140 29, 150 29, 158 34 C 190 58, 214 100, 236 126" fill="none" stroke="#203364" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- vapor-compression cycle: 1-2 compression, 2-3 condensation, 3-4 expansion, 4-1 evaporation -->
+          <path d="M262 56 L112 56 L112 116 L228 116 Z" fill="rgba(221,39,67,.07)" stroke="#dd2743" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="262" cy="56"  r="5.2" fill="#dd2743" stroke="#fff" stroke-width="1.8"/>
+          <circle cx="112" cy="56"  r="5.2" fill="#dd2743" stroke="#fff" stroke-width="1.8"/>
+          <circle cx="112" cy="116" r="5.2" fill="#dd2743" stroke="#fff" stroke-width="1.8"/>
+          <circle cx="228" cy="116" r="5.2" fill="#dd2743" stroke="#fff" stroke-width="1.8"/>
+        </svg>
+      </div>
+      <div class="tool-body">
+        <h2>Refrigerant P&ndash;h Chart &amp; Saturation Tables</h2>
+        <p>Explore pressure&ndash;enthalpy charts and saturation tables for six common refrigerants, with a state solver and cycle points.</p>
         <span class="open">Open tool <span class="arrow">&rarr;</span></span>
       </div>
     </a>

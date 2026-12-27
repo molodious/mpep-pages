@@ -10,5 +10,7 @@
   "psychrometrics.html": { "wp_id": 3901, "url": "/psychrometrics/", "title": "Psychrometric Chart & Calculator" },
   "moody.html": { "wp_id": 3918, "url": "/moody-diagram/", "title": "Moody Diagram & Friction Factor Calculator" },
   "steam.html": { "wp_id": 3922, "url": "/steam-tables/", "title": "Steam Tables & Steam Property Diagrams" },
+  "steel-pipe.html": { "wp_id": 3939, "url": "/steel-pipe-friction/", "title": "Steel Pipe Friction Table & Calculator" },
+  "refrigerant.html": { "wp_id": 3940, "url": "/refrigerant-p-h/", "title": "Refrigerant P–h Chart & Saturation Tables" },
   "tools.html": { "wp_id": 3929, "url": "/tools/", "title": "Tools" }
 }
