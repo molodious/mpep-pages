@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tools | Mechanical PE Exam Prep</title>
-<meta name="description" content="Mechanical PE exam tools: psychrometric chart and calculator, Moody diagram and friction factor, IAPWS-IF97 steam tables with T-s, P-h and h-s diagrams, Schedule 40 steel pipe friction tables, and refrigerant P-h charts with saturation tables.">
+<meta name="description" content="Mechanical PE exam tools: psychrometric chart and calculator, Moody diagram and friction factor, IAPWS-IF97 steam tables with T-s, P-h and h-s diagrams, Schedule 40 steel pipe friction tables, refrigerant P-h charts with saturation tables, and a duct friction chart and sizing calculator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -27,8 +27,6 @@ h1{font-family:Oswald,"Segoe UI",Arial,sans-serif;font-weight:600;font-size:38px
 .tool{grid-column:span 2;display:flex;flex-direction:column;background:var(--panel);border:1px solid rgba(32,51,100,.12);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 8px rgba(16,24,40,.06);transition:transform .15s ease,box-shadow .15s ease}
 a.tool,a.tool:link,a.tool:visited,a.tool:hover,a.tool:focus{color:inherit!important;text-decoration:none!important}
 .tool:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(16,24,40,.12)}
-.tool:nth-child(4){grid-column:2 / span 2}
-.tool:nth-child(5){grid-column:4 / span 2}
 .thumb{height:150px;background:#f7f8fb;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:10px 14px}
 .thumb svg{width:100%;height:100%;display:block}
 .tool-body{padding:15px 18px 16px;display:flex;flex-direction:column;flex:1}
@@ -36,7 +34,6 @@ a.tool,a.tool:link,a.tool:visited,a.tool:hover,a.tool:focus{color:inherit!import
 .tool p{margin:0 0 14px;color:#5c6673;font-size:12.8px;line-height:1.6;flex:1}
 .open{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;color:var(--red)}
 .open .arrow{font-size:15px;line-height:1}
-.coming{margin:26px auto 0;text-align:center;font-size:12px;color:#7b8390}
 
 footer.site{background:#000;color:#fff;text-align:left;flex:none}
 .foot-inner{max-width:1180px;margin:0 auto;padding:16px 24px 14px}
@@ -46,7 +43,7 @@ footer.site{background:#000;color:#fff;text-align:left;flex:none}
 .copyright{margin:6px 0 0;font-size:13px;color:#fff}
 @media (max-width:900px){
   .grid{grid-template-columns:minmax(0,1fr);gap:16px}
-  .tool,.tool:nth-child(4),.tool:nth-child(5){grid-column:auto}
+  .tool{grid-column:auto}
   h1{font-size:32px}
   main{padding:22px 16px 30px}
   .header-inner{padding:10px 16px}
@@ -225,9 +222,44 @@ footer.site{background:#000;color:#fff;text-align:left;flex:none}
         <span class="open">Open tool <span class="arrow">&rarr;</span></span>
       </div>
     </a>
-  </div>
 
-  <p class="coming">More tools are on the way&hellip;</p>
+    <!-- Duct Friction Chart & Sizing -->
+    <a class="tool" href="https://mechanicalpeexamprep.com/duct-friction/">
+      <div class="thumb">
+        <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- axes -->
+          <path d="M22 132 V12 M22 132 H302" fill="none" stroke="#203364" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- constant-velocity family (dashed, down-right) -->
+          <g fill="none" stroke="#b9c9db" stroke-width="1.4" stroke-dasharray="4 4" stroke-linecap="round">
+            <path d="M30 34 L206 132"/>
+            <path d="M118 16 L302 118"/>
+            <path d="M188 16 L302 79"/>
+          </g>
+          <!-- constant-diameter family (solid, up-right) -->
+          <g fill="none" stroke="#7f9ab8" stroke-width="1.5" stroke-linecap="round">
+            <path d="M36 132 L134 22"/>
+            <path d="M58 132 L156 22"/>
+            <path d="M82 132 L180 22"/>
+            <path d="M150 132 L248 22"/>
+            <path d="M186 132 L284 22"/>
+            <path d="M226 132 L300 49"/>
+            <path d="M268 132 L302 94"/>
+          </g>
+          <!-- selected diameter line and velocity line through the point -->
+          <path d="M112 132 L210 22" fill="none" stroke="#203364" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M68 24 L262 132" fill="none" stroke="#7f9ab8" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round"/>
+          <!-- crosshairs: airflow from x, friction rate from y -->
+          <path d="M162 76 V132 M22 76 H162" fill="none" stroke="#dd2743" stroke-width="1.1" stroke-dasharray="3 3" opacity=".55"/>
+          <circle cx="162" cy="76" r="5.5" fill="#dd2743" stroke="#fff" stroke-width="1.8"/>
+        </svg>
+      </div>
+      <div class="tool-body">
+        <h2>Duct Friction Chart &amp; Sizing</h2>
+        <p>Read friction rate on the handbook round-duct chart, solve duct size for a target loss, and convert between round and rectangular ducts.</p>
+        <span class="open">Open tool <span class="arrow">&rarr;</span></span>
+      </div>
+    </a>
+  </div>
 </main>
 
 <footer class="site">
